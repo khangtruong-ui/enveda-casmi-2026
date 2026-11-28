@@ -106,7 +106,7 @@ When your best pipeline is validated, you **must produce the submission-ready Ka
      - **Outcome:** Promoted to final pipeline / discarded / pivoted.
    - **GPU Utilization Telemetry Summary:** Table of GPU stats (`mean`, `std`, `p10/p50/p90`, `<=5%` fraction, peak VRAM) verifying smooth, non-erratic GPU utilization across pilots and full runs, plus any bottleneck fixes made if erratic 0%/100% usage occurred.
    - **Kaggle Notebook (`submission.ipynb`) Summary & Verification:** Summary of changes made to `submission.ipynb`, runtime/VRAM expectations on Kaggle, and verification results for `submission.csv`.
-5. **Destroy the running instance:** On Kaggle: Stop the shutdown-blocking binary by running either:
+5. **Destroy the running instance:** On Kaggle: Sleep for 1 minute to finish the agent generation, then stop the shutdown-blocking binary by running either:
 `pkill kaggle-blocker`
 or
 `kaggle-ssh-blocker --stop`
