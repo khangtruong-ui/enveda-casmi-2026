@@ -1,0 +1,168 @@
+{
+  "arch": "transformer",
+  "fold": 0,
+  "n_params": 22601536,
+  "best_val_soft_tani": 0.39936,
+  "epochs": [
+    {
+      "epoch": 1,
+      "lr": 0.0009847,
+      "epoch_sec": 735.5,
+      "train": {
+        "loss": 0.9601,
+        "bce": 0.15133,
+        "soft_tani": 0.29669,
+        "nce": 1.76423,
+        "desc": 0.16057
+      },
+      "val_ema": {
+        "loss": 0.70416,
+        "bce": 0.12487,
+        "tani_loss": 0.67675,
+        "soft_tani": 0.32325,
+        "nce": 0.91547,
+        "desc": 0.12044
+      }
+    },
+    {
+      "epoch": 2,
+      "lr": 0.0008946,
+      "epoch_sec": 750.5,
+      "train": {
+        "loss": 0.55999,
+        "bce": 0.12481,
+        "soft_tani": 0.35736,
+        "nce": 0.41379,
+        "desc": 0.10411
+      },
+      "val_ema": {
+        "loss": 0.58645,
+        "bce": 0.1263,
+        "tani_loss": 0.64109,
+        "soft_tani": 0.35891,
+        "nce": 0.51995,
+        "desc": 0.09621
+      }
+    },
+    {
+      "epoch": 3,
+      "lr": 0.000738,
+      "epoch_sec": 750.0,
+      "train": {
+        "loss": 0.50833,
+        "bce": 0.12048,
+        "soft_tani": 0.37933,
+        "nce": 0.27432,
+        "desc": 0.08936
+      },
+      "val_ema": {
+        "loss": 0.54798,
+        "bce": 0.12548,
+        "tani_loss": 0.62724,
+        "soft_tani": 0.37276,
+        "nce": 0.40105,
+        "desc": 0.0862
+      }
+    },
+    {
+      "epoch": 4,
+      "lr": 0.0005413,
+      "epoch_sec": 751.2,
+      "train": {
+        "loss": 0.47375,
+        "bce": 0.11664,
+        "soft_tani": 0.39835,
+        "nce": 0.19382,
+        "desc": 0.07836
+      },
+      "val_ema": {
+        "loss": 0.52633,
+        "bce": 0.12487,
+        "tani_loss": 0.61758,
+        "soft_tani": 0.38242,
+        "nce": 0.33855,
+        "desc": 0.08039
+      }
+    },
+    {
+      "epoch": 5,
+      "lr": 0.0003377,
+      "epoch_sec": 752.0,
+      "train": {
+        "loss": 0.44887,
+        "bce": 0.11322,
+        "soft_tani": 0.41544,
+        "nce": 0.14569,
+        "desc": 0.06948
+      },
+      "val_ema": {
+        "loss": 0.51604,
+        "bce": 0.12474,
+        "tani_loss": 0.61018,
+        "soft_tani": 0.38982,
+        "nce": 0.31412,
+        "desc": 0.07681
+      }
+    },
+    {
+      "epoch": 6,
+      "lr": 0.0001614,
+      "epoch_sec": 753.1,
+      "train": {
+        "loss": 0.42948,
+        "bce": 0.11023,
+        "soft_tani": 0.43019,
+        "nce": 0.11249,
+        "desc": 0.06231
+      },
+      "val_ema": {
+        "loss": 0.51061,
+        "bce": 0.12479,
+        "tani_loss": 0.60486,
+        "soft_tani": 0.39514,
+        "nce": 0.30369,
+        "desc": 0.0747
+      }
+    },
+    {
+      "epoch": 7,
+      "lr": 4.21e-05,
+      "epoch_sec": 753.5,
+      "train": {
+        "loss": 0.41604,
+        "bce": 0.10805,
+        "soft_tani": 0.44103,
+        "nce": 0.09122,
+        "desc": 0.05705
+      },
+      "val_ema": {
+        "loss": 0.50796,
+        "bce": 0.12498,
+        "tani_loss": 0.60171,
+        "soft_tani": 0.39829,
+        "nce": 0.29907,
+        "desc": 0.07357
+      }
+    },
+    {
+      "epoch": 8,
+      "lr": 2e-05,
+      "epoch_sec": 752.8,
+      "train": {
+        "loss": 0.40988,
+        "bce": 0.10703,
+        "soft_tani": 0.44594,
+        "nce": 0.08145,
+        "desc": 0.05465
+      },
+      "val_ema": {
+        "loss": 0.50742,
+        "bce": 0.12515,
+        "tani_loss": 0.60064,
+        "soft_tani": 0.39936,
+        "nce": 0.2985,
+        "desc": 0.0733
+      }
+    }
+  ]
+}

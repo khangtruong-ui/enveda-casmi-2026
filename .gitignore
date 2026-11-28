@@ -1,0 +1,22 @@
+# Large data, binary caches, checkpoints, and logs
+*.parquet
+*.npy
+*.npz
+*.pt
+*.pth
+*.pkl
+*.bin
+*.zip
+*.tar.gz
+*.log
+*.csv
+!results/*.csv
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.DS_Store
+data/
+work/
+models/
+logs/
+catboost_info/

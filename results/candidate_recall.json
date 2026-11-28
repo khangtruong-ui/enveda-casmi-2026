@@ -1,0 +1,22 @@
+{
+  "val_panel": {
+    "n_queries": 5000,
+    "n_unique_candidates": 1425600,
+    "n_edges": 1962716,
+    "mean_candidates_per_query": 392.5,
+    "elapsed_sec": 2123.1,
+    "recall_train_only": 0.0,
+    "recall_coco_or_np": 0.0402,
+    "recall_pubchem": 0.1578,
+    "recall_full_pool_all": 0.1816,
+    "recall_full_pool_5ppm": 0.1788,
+    "recall_full_pool_10ppm": 0.1802
+  },
+  "test_set": {
+    "n_queries": 400,
+    "n_unique_candidates": 553701,
+    "n_edges": 595689,
+    "mean_candidates_per_query": 1489.2,
+    "elapsed_sec": 789.6
+  }
+}

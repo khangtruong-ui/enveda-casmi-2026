@@ -1,0 +1,19 @@
+{
+  "n_rows": 400,
+  "avg_candidates_per_mol": 25.0,
+  "min_candidates": 25,
+  "pct_full_25": 100.0,
+  "top1_tier_breakdown": {
+    "train_ref": 238,
+    "coconut": 0,
+    "np_table": 0,
+    "pubchem_only": 162
+  },
+  "top1_final_score_stats": {
+    "min": 2.3462,
+    "median": 4.5913,
+    "mean": 4.7677,
+    "max": 8.9318
+  },
+  "elapsed_sec": 2.56
+}

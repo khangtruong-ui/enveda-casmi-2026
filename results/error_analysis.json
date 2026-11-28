@@ -1,0 +1,124 @@
+{
+  "sample_failures": [
+    {
+      "molecule_id": "val_62",
+      "true_ik14": "AACYBGHKLHTHHO",
+      "neutral_mass": 415.1997,
+      "failure_type": "not_in_stage1_top200",
+      "top1_pred_ik14": "NLJUWKREJFIEKR",
+      "top1_score": 4.2819
+    },
+    {
+      "molecule_id": "val_152",
+      "true_ik14": "AAIIULWEQWNLSR",
+      "neutral_mass": 350.1837,
+      "failure_type": "not_in_stage1_top200",
+      "top1_pred_ik14": "IHAMFGIFZSKTBT",
+      "top1_score": 6.5802
+    },
+    {
+      "molecule_id": "val_202",
+      "true_ik14": "AAKOIQXLGBQXRS",
+      "neutral_mass": 301.1233,
+      "failure_type": "not_in_stage1_top200",
+      "top1_pred_ik14": "DCWKAHRSINMQQT",
+      "top1_score": 5.2557
+    },
+    {
+      "molecule_id": "val_293",
+      "true_ik14": "AAQBESYIHQZUAO",
+      "neutral_mass": 225.1357,
+      "failure_type": "not_in_stage1_top200",
+      "top1_pred_ik14": "SAEURQISOJPHGQ",
+      "top1_score": 5.9335
+    },
+    {
+      "molecule_id": "val_294",
+      "true_ik14": "AAQCMZVIQHLXPK",
+      "neutral_mass": 299.1634,
+      "failure_type": "not_in_stage1_top200",
+      "top1_pred_ik14": "BXEIBUSBJXFFBU",
+      "top1_score": 7.1945
+    },
+    {
+      "molecule_id": "val_330",
+      "true_ik14": "AASMLLDKMITLRF",
+      "neutral_mass": 283.1048,
+      "failure_type": "not_in_stage1_top200",
+      "top1_pred_ik14": "URRYBBQEGYFFMC",
+      "top1_score": 8.5456
+    },
+    {
+      "molecule_id": "val_436",
+      "true_ik14": "AAZKSBHBMPNGIS",
+      "neutral_mass": 360.0761,
+      "failure_type": "not_in_stage1_top200",
+      "top1_pred_ik14": "GEQFMWHDSFNYLE",
+      "top1_score": 6.5925
+    },
+    {
+      "molecule_id": "val_567",
+      "true_ik14": "ABHPWDORHHCHDL",
+      "neutral_mass": 408.2274,
+      "failure_type": "not_in_stage1_top200",
+      "top1_pred_ik14": "MEAJOFLBWLYRRP",
+      "top1_score": 4.3958
+    },
+    {
+      "molecule_id": "val_771",
+      "true_ik14": "ABVFVJRTKMVJMV",
+      "neutral_mass": 408.0207,
+      "failure_type": "not_in_stage1_top200",
+      "top1_pred_ik14": "OWYZHSMETVQDGH",
+      "top1_score": 5.4433
+    },
+    {
+      "molecule_id": "val_848",
+      "true_ik14": "ACAIOSQAEAUJLZ",
+      "neutral_mass": 408.1693,
+      "failure_type": "not_in_stage1_top200",
+      "top1_pred_ik14": "YVPHVIGZIFGDBI",
+      "top1_score": 6.0908
+    },
+    {
+      "molecule_id": "val_879",
+      "true_ik14": "ACCFLVVUVBJNGT",
+      "neutral_mass": 406.2007,
+      "failure_type": "not_in_stage1_top200",
+      "top1_pred_ik14": "LKDAYTAXNUOYEO",
+      "top1_score": 4.9923
+    },
+    {
+      "molecule_id": "val_894",
+      "true_ik14": "ACCYVPOSZYCNET",
+      "neutral_mass": 286.1436,
+      "failure_type": "not_in_stage1_top200",
+      "top1_pred_ik14": "WHZXJMBRADDNDJ",
+      "top1_score": 4.8644
+    },
+    {
+      "molecule_id": "val_914",
+      "true_ik14": "ACDYXUWIKNGGPI",
+      "neutral_mass": 283.1902,
+      "failure_type": "not_in_stage1_top200",
+      "top1_pred_ik14": "BGPPJJNDCAAYJP",
+      "top1_score": 4.5284
+    },
+    {
+      "molecule_id": "val_1072",
+      "true_ik14": "ACNGTJSRIRKXED",
+      "neutral_mass": 426.1613,
+      "failure_type": "not_in_stage1_top200",
+      "top1_pred_ik14": "NZYMUQWKLVGXOP",
+      "top1_score": 3.2731
+    },
+    {
+      "molecule_id": "val_1162",
+      "true_ik14": "ACSCBJGPOIIRMA",
+      "neutral_mass": 322.1436,
+      "failure_type": "not_in_stage1_top200",
+      "top1_pred_ik14": "OEKNOZMRKZXGDO",
+      "top1_score": 3.5348
+    }
+  ]
+}

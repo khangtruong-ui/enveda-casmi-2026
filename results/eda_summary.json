@@ -1,0 +1,590 @@
+{
+  "train_schema": {
+    "path": "/kaggle/working/casmi26_data/competition/train.parquet",
+    "num_rows": 2539608,
+    "num_row_groups": 21,
+    "columns": [
+      {
+        "name": "ingest_lib",
+        "type": "string"
+      },
+      {
+        "name": "normalized_smiles",
+        "type": "string"
+      },
+      {
+        "name": "inchikey",
+        "type": "string"
+      },
+      {
+        "name": "inchikey14",
+        "type": "string"
+      },
+      {
+        "name": "molecular_formula",
+        "type": "string"
+      },
+      {
+        "name": "ionization_mode",
+        "type": "string"
+      },
+      {
+        "name": "instrument_type",
+        "type": "string"
+      },
+      {
+        "name": "adduct",
+        "type": "string"
+      },
+      {
+        "name": "adduct_orig",
+        "type": "string"
+      },
+      {
+        "name": "precursor_mz",
+        "type": "double"
+      },
+      {
+        "name": "precursor_error_ppm",
+        "type": "double"
+      },
+      {
+        "name": "ms2_mzs",
+        "type": "list<element: double>"
+      },
+      {
+        "name": "ms2_normalized_intensities",
+        "type": "list<element: double>"
+      },
+      {
+        "name": "num_peaks",
+        "type": "int64"
+      },
+      {
+        "name": "base_peak_intensity",
+        "type": "double"
+      },
+      {
+        "name": "collision_energy_ev",
+        "type": "list<element: double>"
+      },
+      {
+        "name": "collision_energy_orig",
+        "type": "string"
+      },
+      {
+        "name": "collision_energy_orig_units",
+        "type": "string"
+      }
+    ]
+  },
+  "test_schema": {
+    "path": "/kaggle/working/casmi26_data/competition/test.parquet",
+    "num_rows": 1213,
+    "num_row_groups": 1,
+    "columns": [
+      {
+        "name": "molecule_id",
+        "type": "large_string"
+      },
+      {
+        "name": "spectrum_id",
+        "type": "large_string"
+      },
+      {
+        "name": "ms2_mzs",
+        "type": "list<element: double>"
+      },
+      {
+        "name": "ms2_normalized_intensities",
+        "type": "list<element: double>"
+      },
+      {
+        "name": "base_peak_intensity",
+        "type": "double"
+      },
+      {
+        "name": "adduct",
+        "type": "large_string"
+      },
+      {
+        "name": "ionization_mode",
+        "type": "large_string"
+      },
+      {
+        "name": "instrument_type",
+        "type": "large_string"
+      },
+      {
+        "name": "precursor_mz",
+        "type": "double"
+      },
+      {
+        "name": "collision_energy_orig",
+        "type": "large_string"
+      },
+      {
+        "name": "collision_energy_ev",
+        "type": "list<element: double>"
+      },
+      {
+        "name": "collision_energy_orig_units",
+        "type": "large_string"
+      }
+    ]
+  },
+  "coco_schema": {
+    "path": "/kaggle/working/casmi26_data/coconut/coco_candidates.parquet",
+    "num_rows": 436389,
+    "num_row_groups": 1,
+    "columns": [
+      {
+        "name": "inchikey14",
+        "type": "large_string"
+      },
+      {
+        "name": "smiles",
+        "type": "large_string"
+      },
+      {
+        "name": "monoisotopic_mass",
+        "type": "double"
+      }
+    ]
+  },
+  "sample_submission": {
+    "rows": 400,
+    "columns": [
+      "molecule_id",
+      "smiles"
+    ],
+    "head": [
+      {
+        "molecule_id": "m_005e53",
+        "smiles": "CCO;CCO;CCO;CCO;CCO;CCO;CCO;CCO;CCO;CCO;CCO;CCO;CCO;CCO;CCO;CCO;CCO;CCO;CCO;CCO;CCO;CCO;CCO;CCO;CCO"
+      },
+      {
+        "molecule_id": "m_006153",
+        "smiles": "CCO;CCO;CCO;CCO;CCO;CCO;CCO;CCO;CCO;CCO;CCO;CCO;CCO;CCO;CCO;CCO;CCO;CCO;CCO;CCO;CCO;CCO;CCO;CCO;CCO"
+      },
+      {
+        "molecule_id": "m_00b5aa",
+        "smiles": "CCO;CCO;CCO;CCO;CCO;CCO;CCO;CCO;CCO;CCO;CCO;CCO;CCO;CCO;CCO;CCO;CCO;CCO;CCO;CCO;CCO;CCO;CCO;CCO;CCO"
+      }
+    ]
+  },
+  "test_nulls": {
+    "molecule_id": 0,
+    "spectrum_id": 0,
+    "ms2_mzs": 0,
+    "ms2_normalized_intensities": 0,
+    "base_peak_intensity": 0,
+    "adduct": 0,
+    "ionization_mode": 0,
+    "instrument_type": 0,
+    "precursor_mz": 0,
+    "collision_energy_orig": 0,
+    "collision_energy_ev": 0,
+    "collision_energy_orig_units": 0
+  },
+  "test_stats": {
+    "n_spectra": 1213,
+    "n_unique_molecules": 400,
+    "adduct_counts": {
+      "[M+H]+": 959,
+      "[M-H]-": 193,
+      "[M+CH2O2-H]-": 31,
+      "[M+Na]+": 22,
+      "[M+NH4]+": 4,
+      "[M+K]+": 2,
+      "[M+Cl]-": 2
+    },
+    "ionization_mode_counts": {
+      "negative": 226,
+      "positive": 987
+    },
+    "instrument_type_counts": {
+      "timsTOF": 1213
+    },
+    "precursor_mz_stats": {
+      "min": 245.0931,
+      "p5": 270.1163,
+      "median": 329.1978,
+      "mean": 327.90894798021435,
+      "p95": 395.1278,
+      "max": 460.1554
+    },
+    "collision_energy_ev_stats": {
+      "dtype": "List(Float64)",
+      "nulls": 0,
+      "mean_list_mean": 42.85243198680956,
+      "median_list_mean": 40.0,
+      "sample": [
+        [
+          20.0,
+          40.0,
+          60.0
+        ],
+        [
+          40.0
+        ],
+        [
+          60.0
+        ],
+        [
+          60.0
+        ],
+        [
+          20.0
+        ]
+      ]
+    },
+    "spectra_per_molecule": {
+      "min": 1,
+      "median": 3.0,
+      "mean": 3.0325,
+      "p90": 5.0,
+      "max": 9,
+      "frac_multi": 0.8625
+    },
+    "peak_len_stats": {
+      "min": 4,
+      "median": 230.0,
+      "mean": 330.34377576257214,
+      "p90": 712.0,
+      "p99": 1611.0,
+      "max": 3259
+    }
+  },
+  "train_nulls": {
+    "ingest_lib": 0,
+    "normalized_smiles": 0,
+    "inchikey": 0,
+    "inchikey14": 0,
+    "molecular_formula": 0,
+    "ionization_mode": 0,
+    "instrument_type": 33053,
+    "adduct": 0,
+    "adduct_orig": 0,
+    "precursor_mz": 0,
+    "precursor_error_ppm": 4286,
+    "num_peaks": 0,
+    "base_peak_intensity": 1163138,
+    "collision_energy_ev": 337443
+  },
+  "train_stats": {
+    "n_spectra": 2539608,
+    "n_unique_inchikey14": 275810,
+    "n_unique_smiles": 277566,
+    "ingest_lib_counts": {
+      "enveda-180": 1153785,
+      "pluskal_ms2": 527581,
+      "riken": 347171,
+      "gnps": 220849,
+      "massbank": 101727,
+      "mona": 92416,
+      "spectraverse": 50933,
+      "msdial": 40765,
+      "drug_plus": 2545,
+      "enveda-np-examples": 1184,
+      "masaryk": 652
+    },
+    "adduct_counts_top20": {
+      "[M+H]+": 1324585,
+      "[M-H]-": 465688,
+      "[2M+Na]+": 190033,
+      "[M+Na]+": 178092,
+      "[2M+H]+": 92041,
+      "[M+CH2O2-H]-": 83188,
+      "[2M-H]-": 56172,
+      "[M+NH4]+": 53452,
+      "[M+Cl]-": 27511,
+      "[M-H2O+H]+": 21682,
+      "[M+K]+": 18955,
+      "[M]+": 8818,
+      "[M+C2H4O2-H]-": 7436,
+      "[M-2H2O+H]+": 3439,
+      "[M+2H]2+": 1717,
+      "[2M+Na-2H]-": 1431,
+      "[2M+CH2O2-H]-": 665,
+      "[M-H2O]+": 624,
+      "[M-CH3]-": 619,
+      "[M-2H]-": 454
+    },
+    "ionization_mode_counts": {
+      "positive": 1899640,
+      "negative": 639968
+    },
+    "instrument_type_counts": {
+      "timsTOF": 1154969,
+      "Orbitrap": 745562,
+      "QTOF": 125936,
+      "LC-ESI-QTOF": 104482,
+      "ESI-QFT": 77342,
+      "LC-ESI-QFT": 55024,
+      "LC-ESI-ITFT": 45109,
+      "qTof": 33777,
+      "None": 33053,
+      "ToF": 26535,
+      "qtof": 26111,
+      "LC-ESI-QQ": 19283,
+      "orbitrap": 15361,
+      "Linear Ion Trap": 10241,
+      "Hybrid FT": 9137,
+      "Flow-injection QqQ/MS": 8721,
+      "iontrap": 8595,
+      "Maxis II HD Q-TOF Bruker": 7589,
+      "ESI-QTOF": 5708,
+      "LC-ESI-QQQ": 3097,
+      "qToF": 2853,
+      "Ion Trap": 1958,
+      "LC-ESI-IT": 1714,
+      "LC-ESI-TOF": 1321,
+      "QQQ": 1281,
+      "QIT": 1261,
+      "ESI-TOF": 1219,
+      "LC-Q-TOF/MS": 1006,
+      "LC-APPI-QQ": 986,
+      "nan": 972,
+      "QqQ": 733,
+      "Quattro_QQQ:10eV": 728,
+      "Quattro_QQQ:25eV": 722,
+      "Quattro_QQQ:40eV": 715,
+      "LC-ESI-QIT": 620,
+      "LC-ESI-Orbitrap": 531,
+      "Q-Exactive Plus": 401,
+      "LC-QTOF": 388,
+      "N/A": 376,
+      "LC-Orbitrap MS": 347,
+      "FAB-EBEB": 340,
+      "": 297,
+      "impact HD": 284,
+      "Q-Exactive Plus Orbitrap Res 70k": 277,
+      "APCI-ITFT": 276,
+      "Maxis HD qTOF": 252,
+      "LC-ESI-QEHF": 238,
+      "Q-TOF": 203,
+      "Q-Exactive Plus Orbitrap Res 14k": 200,
+      "qTOF": 161,
+      "LC-APCI-ITFT": 153,
+      "LC-ESI-FT": 152,
+      "LC-ESI-ITTOF": 146,
+      "ESI-ITFT": 140,
+      "LC-APCI-QFT": 130,
+      "ESI-FT": 122,
+      "LC-ESI-Q-Orbitrap": 111,
+      "GC-APCI-QTOF": 78,
+      "LC-ESI-Q": 57,
+      "MALDI-TOFTOF": 46,
+      "in source CID": 42,
+      "GC-EI-Q": 35,
+      "MALDI-QITTOF": 22,
+      "LIT": 11,
+      "Qtof": 10,
+      "ESI-ITTOF": 9,
+      "SYNAPT QTOF, Waters": 8,
+      "LC-Orbitrap MSLC-Orbitrap MS": 8,
+      "Q Exactive HF": 7,
+      "ESI-QQ": 6,
+      "Hybrid Ft": 5,
+      "LC-ESI-HRMS-FT": 3,
+      "APCI-ITTOF": 3,
+      "MALDI-QIT": 2,
+      "Q Exactive Focus Hybrid Quadrupole Orbitrap Mass Spectrometer (Thermo Fisher Scientific)": 2,
+      "SI-BE": 1,
+      "QIT-FT": 1,
+      "FAB-BE": 1,
+      "Q-Exactive": 1,
+      "Waters SYNAPT": 1,
+      "LC-ESI-HRMS": 1,
+      "DIRECT INFUSION NANOESI-ION TRAP": 1,
+      "Thermo LTQ": 1
+    },
+    "precursor_mz_stats": {
+      "min": 2.0,
+      "p5": 204.0655,
+      "median": 350.1088,
+      "mean": 419.76956263107,
+      "p95": 775.466,
+      "max": 2430333.0
+    },
+    "precursor_error_ppm_stats": {
+      "nulls": 4286,
+      "p1": 0.030027940129221928,
+      "p5": 0.1544534770100728,
+      "median": 1.5121131845173392,
+      "mean": 1845.7264643721887,
+      "p95": 17.18147446000583,
+      "p99": 2884.419097807446
+    },
+    "collision_energy_ev_stats": {
+      "dtype": "List(Float64)",
+      "nulls": 337443,
+      "mean_list_mean": 36.693655587418135,
+      "median_list_mean": 40.0,
+      "sample": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "num_peaks_stats": {
+      "min": 1,
+      "median": 42.0,
+      "mean": 158.21584787888526,
+      "p90": 416.0,
+      "p99": 1347.0,
+      "max": 73318
+    },
+    "spectra_per_inchikey14": {
+      "min": 1,
+      "median": 6.0,
+      "mean": 9.207816975454117,
+      "p90": 14.0,
+      "max": 1468,
+      "frac_multi": 0.9382437185018673
+    }
+  },
+  "adduct_mass_audit": {
+    "[2M+H]+": {
+      "count_in_30k": 1091,
+      "median_pmz_minus_exactmw": 341.186517,
+      "iqr_da": 42.004799
+    },
+    "[2M+Na-2H]-": {
+      "count_in_30k": 18,
+      "median_pmz_minus_exactmw": 206.524949,
+      "iqr_da": 103.095463
+    },
+    "[2M+Na]+": {
+      "count_in_30k": 2234,
+      "median_pmz_minus_exactmw": 354.127771,
+      "iqr_da": 38.928187
+    },
+    "[2M-H]-": {
+      "count_in_30k": 693,
+      "median_pmz_minus_exactmw": 330.079549,
+      "iqr_da": 37.993802
+    },
+    "[M+2H]2+": {
+      "count_in_30k": 17,
+      "median_pmz_minus_exactmw": -482.709985,
+      "iqr_da": 350.254807
+    },
+    "[M+C2H4O2-H]-": {
+      "count_in_30k": 68,
+      "median_pmz_minus_exactmw": 59.013859,
+      "iqr_da": 9.5e-05
+    },
+    "[M+CH2O2-H]-": {
+      "count_in_30k": 997,
+      "median_pmz_minus_exactmw": 44.998211,
+      "iqr_da": 7.4e-05
+    },
+    "[M+Cl]-": {
+      "count_in_30k": 335,
+      "median_pmz_minus_exactmw": 34.969404,
+      "iqr_da": 6e-05
+    },
+    "[M+H]+": {
+      "count_in_30k": 15428,
+      "median_pmz_minus_exactmw": 1.007639,
+      "iqr_da": 0.000811
+    },
+    "[M+K]+": {
+      "count_in_30k": 239,
+      "median_pmz_minus_exactmw": 38.963153,
+      "iqr_da": 0.000116
+    },
+    "[M+NH4]+": {
+      "count_in_30k": 668,
+      "median_pmz_minus_exactmw": 18.033826,
+      "iqr_da": 8.5e-05
+    },
+    "[M+Na]+": {
+      "count_in_30k": 2122,
+      "median_pmz_minus_exactmw": 22.989242,
+      "iqr_da": 0.00266
+    },
+    "[M-2H2O+H]+": {
+      "count_in_30k": 37,
+      "median_pmz_minus_exactmw": -35.013859,
+      "iqr_da": 0.000184
+    },
+    "[M-H2O+H]+": {
+      "count_in_30k": 263,
+      "median_pmz_minus_exactmw": -17.003297,
+      "iqr_da": 0.000317
+    },
+    "[M-H]-": {
+      "count_in_30k": 5605,
+      "median_pmz_minus_exactmw": -1.007256,
+      "iqr_da": 0.000302
+    },
+    "[M]+": {
+      "count_in_30k": 126,
+      "median_pmz_minus_exactmw": -3.4e-05,
+      "iqr_da": 0.000549
+    }
+  },
+  "external_datasets": {
+    "coco_rows": 436389,
+    "coco_unique_ik14": 436389,
+    "coco_mass_shape": [
+      436389
+    ],
+    "coco_fp_shape": [
+      436389,
+      867
+    ],
+    "np_rows": 153964,
+    "np_columns": [
+      "ik14",
+      "scorer_key",
+      "smiles",
+      "formula",
+      "mono_mass",
+      "n_heavy",
+      "in_lotus",
+      "in_npatlas",
+      "in_casmi_pool",
+      "in_casmi_train",
+      "np_pathway",
+      "np_superclass",
+      "np_class",
+      "n_organisms",
+      "n_references",
+      "n_stereoisomers",
+      "kingdoms",
+      "top_families",
+      "top_genera",
+      "npatlas_id",
+      "npatlas_name",
+      "npatlas_origin",
+      "npatlas_genera",
+      "npatlas_first_year",
+      "pubchem_cid",
+      "pubchem_substances",
+      "pubmed_articles",
+      "patents"
+    ],
+    "np_ik_col": "ik14",
+    "np_unique_ik14": 153964,
+    "pc_mass_shape": [
+      105875489
+    ],
+    "pc_off_shape": [
+      105875490
+    ],
+    "pc_smiles_shape": [
+      5520120062
+    ],
+    "train_in_coco_count": 0,
+    "train_in_coco_pct": 0.0,
+    "train_in_np_count": 11945,
+    "train_in_np_pct": 4.33
+  },
+  "elapsed_sec": 3.17
+}
