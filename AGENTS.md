@@ -37,6 +37,7 @@ See `METHODOLOGY.md` (especially Section 8) for the detailed error analysis and 
 2. **Never Tune on `test.parquet`:** Public `test.parquet` is a placeholder overlapping `train.parquet`. All modeling, retrieval, and ensembling decisions must be driven by identity-disjoint validation.
 3. **Avoid Known Database Leakage Traps:** `coco_candidates.parquet` has `0.00%` overlap with `train.parquet`, and `in_train_ref` is always `0` for unseen validation folds. Never include `in_coconut`, `in_train_ref`, or `in_pubchem` as Stage-2 GBDT features unless explicitly validated against leakage.
 4. **Always Report Unconditional & Conditional Metrics:** Report `val_all` MRR@25, `val_np_lib` MRR@25, `val_in_pool` MRR@25 (plus R@1, R@5, R@25), and the **Stage-0 pool recall ceiling** so candidate retrieval gains and reranking gains are never conflated.
+5. **Study More:** It is possible to look at shared notebooks.
 
 ---
 
