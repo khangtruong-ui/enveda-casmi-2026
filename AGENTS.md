@@ -88,7 +88,7 @@ When your best pipeline is validated, you **must produce the submission-ready Ka
    - Keep dependency requirements explicit at the top cell (e.g., `rdkit`) and avoid hardcoded local paths (like `/root/...` or `/home/dev/...`).
    - Respect Kaggle runtime and GPU VRAM limits (include memory cleanup `gc.collect()` / `torch.cuda.empty_cache()` and chunked scoring where needed).
 3. **End-to-End Verification:**
-   - Before main code execution, the notebook should include verification if required data sources are included in the notebook input. 
+   - Before main code execution, the notebook should include verification if required data sources are included in the notebook input. Note the data sources' links if possible.
    - Verify the notebook structure is valid JSON (`.ipynb`), executes cleanly without errors, and keeps all helper/model code in sync with `src/`.
    - Confirm the produced `submission.csv` passes all `src/verify_submission.py` checks: exact `molecule_id` alignment with `sample_submission.csv`, zero empty/NaN entries, valid RDKit-canonicalized SMILES, and up to 25 strictly unique `inchikey14` structures per row.
 
