@@ -128,5 +128,241 @@
       "vram_used_mb_mean": 3.0,
       "power_draw_w_mean": 9.87
     }
+  },
+  "phase2_trial0_smoke": {
+    "gpu_0": {
+      "n_samples": 73,
+      "gpu_util_mean": 28.52,
+      "gpu_util_std": 43.76,
+      "gpu_util_p10": 0.0,
+      "gpu_util_p50": 0.0,
+      "gpu_util_p90": 100.0,
+      "gpu_util_le_5pct_frac": 0.6986,
+      "vram_used_mb_peak": 1381.0,
+      "vram_used_mb_mean": 496.0,
+      "power_draw_w_mean": 42.14
+    },
+    "gpu_1": {
+      "n_samples": 73,
+      "gpu_util_mean": 28.74,
+      "gpu_util_std": 44.04,
+      "gpu_util_p10": 0.0,
+      "gpu_util_p50": 0.0,
+      "gpu_util_p90": 99.0,
+      "gpu_util_le_5pct_frac": 0.6986,
+      "vram_used_mb_peak": 1893.0,
+      "vram_used_mb_mean": 556.7,
+      "power_draw_w_mean": 41.53
+    }
+  },
+  "phase2_eval_neural_pass": {
+    "gpu_0": {
+      "n_samples": 42,
+      "gpu_util_mean": 87.24,
+      "gpu_util_std": 31.81,
+      "gpu_util_p10": 11.8,
+      "gpu_util_p50": 99.0,
+      "gpu_util_p90": 100.0,
+      "gpu_util_le_5pct_frac": 0.119,
+      "vram_used_mb_peak": 1381.0,
+      "vram_used_mb_mean": 1151.2,
+      "power_draw_w_mean": 62.31
+    },
+    "gpu_1": {
+      "n_samples": 42,
+      "gpu_util_mean": 85.5,
+      "gpu_util_std": 33.73,
+      "gpu_util_p10": 1.9,
+      "gpu_util_p50": 99.0,
+      "gpu_util_p90": 100.0,
+      "gpu_util_le_5pct_frac": 0.119,
+      "vram_used_mb_peak": 1893.0,
+      "vram_used_mb_mean": 1356.3,
+      "power_draw_w_mean": 61.63
+    }
+  },
+  "phase2_sim_pilot": {
+    "gpu_0": {
+      "n_samples": 25,
+      "gpu_util_mean": 1.4,
+      "gpu_util_std": 5.32,
+      "gpu_util_p10": 0.0,
+      "gpu_util_p50": 0.0,
+      "gpu_util_p90": 0.0,
+      "gpu_util_le_5pct_frac": 0.92,
+      "vram_used_mb_peak": 725.0,
+      "vram_used_mb_mean": 142.0,
+      "power_draw_w_mean": 20.0
+    },
+    "gpu_1": {
+      "n_samples": 25,
+      "gpu_util_mean": 10.96,
+      "gpu_util_std": 29.53,
+      "gpu_util_p10": 0.0,
+      "gpu_util_p50": 0.0,
+      "gpu_util_p90": 51.8,
+      "gpu_util_le_5pct_frac": 0.88,
+      "vram_used_mb_peak": 2391.0,
+      "vram_used_mb_mean": 427.8,
+      "power_draw_w_mean": 23.31
+    }
+  },
+  "phase2_trial4_spec2mol": {
+    "gpu_0": {
+      "n_samples": 102,
+      "gpu_util_mean": 0.25,
+      "gpu_util_std": 0.48,
+      "gpu_util_p10": 0.0,
+      "gpu_util_p50": 0.0,
+      "gpu_util_p90": 1.0,
+      "gpu_util_le_5pct_frac": 1.0,
+      "vram_used_mb_peak": 287.0,
+      "vram_used_mb_mean": 286.4,
+      "power_draw_w_mean": 33.76
+    },
+    "gpu_1": {
+      "n_samples": 102,
+      "gpu_util_mean": 0.0,
+      "gpu_util_std": 0.0,
+      "gpu_util_p10": 0.0,
+      "gpu_util_p50": 0.0,
+      "gpu_util_p90": 0.0,
+      "gpu_util_le_5pct_frac": 1.0,
+      "vram_used_mb_peak": 3.0,
+      "vram_used_mb_mean": 3.0,
+      "power_draw_w_mean": 10.14
+    }
+  },
+  "phase2_trial5_simulators": {
+    "gpu_0": {
+      "n_samples": 449,
+      "gpu_util_mean": 13.99,
+      "gpu_util_std": 20.34,
+      "gpu_util_p10": 0.0,
+      "gpu_util_p50": 0.0,
+      "gpu_util_p90": 48.0,
+      "gpu_util_le_5pct_frac": 0.6414,
+      "vram_used_mb_peak": 1519.0,
+      "vram_used_mb_mean": 681.3,
+      "power_draw_w_mean": 39.13
+    },
+    "gpu_1": {
+      "n_samples": 449,
+      "gpu_util_mean": 73.06,
+      "gpu_util_std": 31.84,
+      "gpu_util_p10": 15.0,
+      "gpu_util_p50": 84.0,
+      "gpu_util_p90": 100.0,
+      "gpu_util_le_5pct_frac": 0.078,
+      "vram_used_mb_peak": 11745.0,
+      "vram_used_mb_mean": 9637.6,
+      "power_draw_w_mean": 60.03
+    }
+  },
+  "phase2_trial5b_iceberg_ext": {
+    "gpu_0": {
+      "n_samples": 45,
+      "gpu_util_mean": 51.29,
+      "gpu_util_std": 45.45,
+      "gpu_util_p10": 0.0,
+      "gpu_util_p50": 82.0,
+      "gpu_util_p90": 100.0,
+      "gpu_util_le_5pct_frac": 0.3778,
+      "vram_used_mb_peak": 8823.0,
+      "vram_used_mb_mean": 5570.2,
+      "power_draw_w_mean": 50.54
+    },
+    "gpu_1": {
+      "n_samples": 45,
+      "gpu_util_mean": 54.36,
+      "gpu_util_std": 41.0,
+      "gpu_util_p10": 0.0,
+      "gpu_util_p50": 63.0,
+      "gpu_util_p90": 100.0,
+      "gpu_util_le_5pct_frac": 0.2889,
+      "vram_used_mb_peak": 7239.0,
+      "vram_used_mb_mean": 5291.0,
+      "power_draw_w_mean": 47.62
+    }
+  },
+  "phase2_submission_e2e": {
+    "gpu_0": {
+      "n_samples": 152,
+      "gpu_util_mean": 8.32,
+      "gpu_util_std": 24.56,
+      "gpu_util_p10": 0.0,
+      "gpu_util_p50": 0.0,
+      "gpu_util_p90": 21.9,
+      "gpu_util_le_5pct_frac": 0.875,
+      "vram_used_mb_peak": 6739.0,
+      "vram_used_mb_mean": 808.2,
+      "power_draw_w_mean": 33.73
+    },
+    "gpu_1": {
+      "n_samples": 152,
+      "gpu_util_mean": 7.86,
+      "gpu_util_std": 24.72,
+      "gpu_util_p10": 0.0,
+      "gpu_util_p50": 0.0,
+      "gpu_util_p90": 10.7,
+      "gpu_util_le_5pct_frac": 0.8816,
+      "vram_used_mb_peak": 7161.0,
+      "vram_used_mb_mean": 826.2,
+      "power_draw_w_mean": 34.06
+    }
+  },
+  "phase2_submission_e2e_active_gpu_phase": {
+    "gpu_0": {
+      "n_active_samples": 19,
+      "total_samples": 152,
+      "gpu_util_mean": 66.32,
+      "gpu_util_p50": 81.0,
+      "gpu_util_p90": 100.0,
+      "vram_used_mb_peak": 6739.0
+    },
+    "gpu_1": {
+      "n_active_samples": 18,
+      "total_samples": 152,
+      "gpu_util_mean": 66.11,
+      "gpu_util_p50": 87.0,
+      "gpu_util_p90": 100.0,
+      "vram_used_mb_peak": 7161.0
+    }
+  },
+  "phase2_trial5_simulators_active": {
+    "gpu_0": {
+      "n_active_samples": 161,
+      "total_samples": 449,
+      "gpu_util_mean": 38.89,
+      "gpu_util_p50": 40.0,
+      "gpu_util_p90": 56.0,
+      "vram_used_mb_peak": 1519.0
+    },
+    "gpu_1": {
+      "n_active_samples": 414,
+      "total_samples": 449,
+      "gpu_util_mean": 79.17,
+      "gpu_util_p50": 86.0,
+      "gpu_util_p90": 100.0,
+      "vram_used_mb_peak": 11745.0
+    }
+  },
+  "phase2_trial0_smoke_active": {
+    "gpu_0": {
+      "n_active_samples": 22,
+      "total_samples": 73,
+      "gpu_util_mean": 94.64,
+      "gpu_util_p50": 99.0,
+      "gpu_util_p90": 100.0,
+      "vram_used_mb_peak": 1381.0
+    },
+    "gpu_1": {
+      "n_active_samples": 22,
+      "total_samples": 73,
+      "gpu_util_mean": 95.36,
+      "gpu_util_p50": 99.0,
+      "gpu_util_p90": 100.0,
+      "vram_used_mb_peak": 1893.0
+    }
   }
 }

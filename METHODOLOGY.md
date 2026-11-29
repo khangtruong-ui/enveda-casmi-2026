@@ -186,3 +186,48 @@ Continuous 10-second `nvidia-smi` logging confirmed smooth, non-erratic GPU satu
    - Add bond-dissociation / subformula-tree peak matching features (MIST/ICEBERG-style) in Stage-2 to resolve the ~13% of structural isomers that currently tie on coarse Morgan/MACCS bits.
 5. **Deploy Offline Kaggle Notebook:**
    - Upload trained EMA checkpoints + GBDT rankers + offline PubChem/COCONUT/NP indices as private Kaggle Datasets and run `src/kaggle_inference.py` in a Kaggle submission notebook.
+
+---
+
+## 9. Phase 2: Pretrained Multi-Stage SOTA Baseline (`exp/pretrained-sota-baseline`)
+
+With explicit permission to leverage shared public Kaggle checkpoints, datasets, and forward fragmentation simulators, Phase 2 systematically diagnosed and upgraded every stage of the retrieve-and-rerank pipeline within a 6-hour budget — lifting held-out unseen natural-product performance (`ext_unseen_np`) from **`0.1422 -> 0.3910` MRR@25 (`2.75x`)** and DB-dropped `np_hold` (`c3_np`) from **`0.2010 -> 0.7307` MRR@25**, while delivering an offline-ready Kaggle submission notebook in [submission.ipynb](submission.ipynb).
+
+### 9.1 Zero-Leakage Validation Design (`src/eval_pretrained_pipeline.py`)
+Because public checkpoints (`v4b`, `D2`, `full1`, `hardneg`, `spec2mol`, `GLACIER`, `ICEBERG`) were trained on overlapping subsets of `train.parquet`, we built three strictly leak-clean evaluation suites:
+1. **Benchmark 1 (Holdout Panel, `N = 300`):** Holdout-clean models (`A/B/D` `v4b` Trio + `fold0..4` + 5-fold structure-grouped OOF LightGBM `oof_lgb_160`) across `np_hold` (`120`), `nplib_hold` (`100`), and `syn_hold` (`80`) evaluated in three regimes: `c1` (library-present), `c2` (library-blinded / pool-present), and `c3` (DB-dropped simulated unseen).
+2. **Benchmark 2 (100% Externally Unseen Spectra, `N = 219`):** Zero `inchikey14` / `score_key` overlap with `train.parquet`, leak-free for ALL pretrained models:
+   - `ext_unseen_np` (`N = 69`): Unseen external NP reference compounds (`external_delta.parquet`).
+   - `e180_unseen` (`N = 150`): Unseen `enveda-180` compounds (`e180_not_in_train.parquet`; `0` in `v2_pool`, `93.3%` present in PubChem `+-10 ppm`).
+3. **Benchmark 3 (NP Panel Replay, `N = 250`):** Re-confirms public popularity prior calibration on natural products (`0.5115` `fz` only -> `0.9481` `+0.15 pop` -> `0.9690` `+0.25 pop`).
+
+### 9.2 Complete Phase-2 Experimental Trial Log
+
+| Trial | Component / Hypothesis Tested | Scale | Key Metrics (`mrr25`) & Delta vs. Baseline | Outcome |
+| :--- | :--- | :---: | :--- | :--- |
+| **Trial 0** | Infrastructure smoke + dual-GPU GLACIER/ICEBERG `--any-rdkit` compatibility (`src/smoke_pilot.py`) | Pilot | `710,701` pool aligned; 11 FP ckpts finite; GLACIER `22.8 pred/s`, ICEBERG `16.1 pred/s` (`5/5` mols) | **Promoted** |
+| **Trial 1** | `v4b` Baseline (`A+B+D`, `V1FE` 160 feats, `ranker_v4b` vs `oof_lgb_160`) (`src/run_ablation_trials.py`) | Full B1/B2 | `ranker_v4b`: `c1_np=0.9095`, `c2_np=0.9368`, `c3_np=0.2010`, `ext=0.1422`, `e180=0.0022` | **Baseline** |
+| **Trial 1b** | Test `-1.5 ppm` timsTOF drift correction | Diagnostic | Empirical `median_ppm`: `-0.145` (`np_hold`), `+0.497` (`e180_unseen`), `-0.244` (`ext`) (`0/150` >10 ppm) | **Discarded** |
+| **Trial 2a** | Upgraded FP bank (`D2`, `full1`, `hardneg`, `fold0..4`) blend `w_ens_fz` on `ranker_v4b` | Full B1/B2 | `w_ens=0.25` diluted `c2_np` (`0.9368 -> 0.9218`), tiny `ext` bump (`0.1422 -> 0.1463`) | **Discarded `w_ens>0`** |
+| **Trial 2b** | Pool popularity prior `mu_pool_pop` on `v4b` (`w_ens=0.0`) | Full B1/B2 | `mu=0.15`: `c2_np` `0.9368 -> 0.9572` (`+0.0204`), `ext` `0.1422 -> 0.1615` (`+0.0193`) | **Promoted (`mu=0.15`)** |
+| **Trial 3** | PubChem 106M (`pop_only_0.15/0.25`, `pop_np_0.20/0.25`) + gated merge | Full B1/B2 | `pop_np_0.25`: `c3_np` `0.2010 -> 0.5133`, `c3_nplib` `0.1199 -> 0.2667`, `ext` `0.1615 -> 0.2698` | **Promoted (`pop_np_0.25`)** |
+| **Trial 3b** | ChEBI + LIPID MAPS (`bio_structures.parquet`) extra recall check | Full B1/B2 | `1/1` (`c3_np`), `3/27` (`c3_nplib`), `0/21` (`ext`), `0/142` (`e180`) | **Logged only** |
+| **Trial 3c** | Merge threshold sweep (`default_s6_pop5` vs `strict_s6.5_pop6` vs `relaxed_s5.5_pop4`) | Full B1/B2 | `relaxed_s5.5_pop4`: `c3_np` `0.5133 -> 0.6020` (`+0.0887`), `ext` `0.2698 -> 0.2771`, `c1/c2` unchanged (`0.9506`/`0.9569`) | **Promoted** |
+| **Trial 3d** | Full-window PubChem probe (`e180_unseen`, `N=30`, `n_win<=12000`, `ABD_3models` vs `11models`) (`src/probe_e180_fullwindow.py`) | Pilot (`N=30`) | `ABD_3models | pop_np_0.25`: `mrr25=0.1464`, `r1=13.3%`, `r25=20.0%` vs `11models` `0.1192` (`-0.0272`) | **Promoted `A+B+D` Trio** |
+| **V1FE MP** | 1-worker sequential vs 2-worker `fork` V1FE benchmark | Pilot (`N=20`) | 2-worker `fork()` deadlocked on OpenMP/LightGBM `futex_do_wait`; sequential clean in ~90s | **Discarded MP (`seq` kept)** |
+| **Trial 4/4b** | Cross-modal `spec2mol` + `spec2mol-r` Top-60/45 reranking + non-GLACIER fallback | Full B1/B2 | `spec2mol` hurt `c2_np` or failed to beat `GLACIER`; non-GL fallback dropped `ext` `0.3671 -> 0.3491` | **Discarded** |
+| **Trial 5** | Parallel `GLACIER` (`gpu0`, 376.7s, `298/298`) + `ICEBERG` (`gpu1`, 900.9s budget, `84/298`) with dummy ranks `60..1` | Full B1/B2 | `GLACIER` pushed `c3_np=0.6814, ext=0.3653`; linear rank overwrite dropped `c2_np` `0.9569 -> 0.9099` | **Root-caused & fixed** |
+| **Trial 5b** | Continuous `raw_scores` vs `cont_scores` + `lib_max` gating + **Dual-GPU Sharded `ICEBERG`** (`src/run_trial4b_5b_score_fix.py`) | Full + `ext` (`N=69`) | `raw_scores` `GLACIER` (`top40_gl0.5`): `c2_np=0.9440, c3_np=0.7307, ext=0.3671`; **Sharded `GLACIER+ICEBERG` (`top40, 0.5/0.5`, 89.9s)**: **`ext=0.3910` (`r1=29.0%, r5=53.6%`)** | **Promoted (`top40, 0.5/0.5`)** |
+| **Trial 6** | Principled z-fusion vs 5-fold GroupKFold `Ridge` meta-reranker | Full B1/B2 | Principled z-fusion (`0.3441` ext) beat OOF Ridge (`0.3277` ext) | **Promoted z-fusion** |
+
+### 9.3 Critical Engineering Bugs Caught by End-to-End Verification
+1. **`FingerprintIndex` Symlink Escape on Kaggle:** Passing a symlinked directory to `FingerprintIndex` fails `p.is_relative_to(self.root)`. `PubChemChannel` now resolves `fp_index_dir` to its real directory and streams `tier_rows` in 16,384-row chunks.
+2. **Linear Rank Overwrite Before Simulators (`Trial 5 -> 5b`):** Replacing ranker/PubChem margin scores with dummy ranks `[60..1]` erased confident `ranker_v4b` margins on `c2_np`. Keeping `raw_scores` lifted `c2_np` (`0.9099 -> 0.9523` @ `top30`) AND `c3_np` (`0.6813 -> 0.7307`).
+3. **Zero-Mean Logit Subtraction Bug (`submission.ipynb` Smoke Test Catch):** Centering `z_trio` to zero mean destroyed negative log-odds sparsity bias (`f @ z`) and calibrated `rel_th` thresholds, dropping `ext_unseen_np_25` from `0.2269` -> `0.0867`. Matching `query_logit_vec` (`v / std` scaled to `(A, B)` reference std) restored and boosted E2E `ext_unseen_np_25` to **`0.2869` (`r1=24%, r5=36%, r25=44%`)** (`results/submission_smoke_test.json`).
+4. **Kaggle `sample_submission.csv` Header & Runtime APIs:** Verified `smiles` (not `predicted_smiles`), `fpnet6.ModelBank`, `Pool.smiles` / `C.smiles`, and `LookupBank.logits_el` directly against live competition schema and `src/verify_submission.py`.
+
+### 9.4 Phase-2 GPU Utilization Telemetry (`results/gpu_telemetry_summary.json`)
+- **Batched FP Pass (`phase2_eval_neural_pass`, 519 queries, 82.4s):** GPU 0 `mean=87.24%, p50=99.0%, p90=100.0%, peak=1,381 MB`; GPU 1 `mean=85.50%, p50=99.0%, p90=100.0%, peak=1,893 MB`.
+- **Sharded Dual-GPU `ICEBERG` (`phase2_trial5b_iceberg_ext`, 44 covered queries, 89.9s):** GPU 0 `p50=82.0%, p90=100.0%, peak=8,823 MB`; GPU 1 `p50=63.0%, p90=100.0%, peak=7,239 MB`.
+- **E2E `submission.ipynb` Active GPU Windows (`phase2_submission_e2e_active_gpu_phase`, 50 queries):** GPU 0 `mean=66.32%, p50=81.0%, p90=100.0%, peak=6,739 MB`; GPU 1 `mean=66.11%, p50=87.0%, p90=100.0%, peak=7,161 MB` (full notebook runtime `296.1s` including CPU `V1FE` extraction `197.7s`, Stage 1 `4.17s`, and dual-GPU sharded `ICEBERG` `52.7s`).
+
