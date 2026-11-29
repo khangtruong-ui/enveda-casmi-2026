@@ -15,7 +15,21 @@ A modular, end-to-end two-stage **retrieve-and-rerank** prototype for Kaggle's [
    - Multi-task loss (`src/losses.py`): `BCE + Soft-Tanimoto + molecule-masked InfoNCE + Descriptor Huber`.
 4. **Stage-2 GBDT Reranker (`src/reranker.py`):** 5-fold `GroupKFold(inchikey14)` ensemble of **LightGBM `LambdaRank`** + **CatBoost `YetiRank`** over **88 features** (sub-FPs, OOF CSI:FingerID Bayesian LLR, Dual-Encoder cosines, listwise z-scores/gaps, descriptor residuals, neutral-loss SMARTS consistency, GPU spectral analog networking, and NP priors).
 
-## Headline Validation Results (Fold 0 Identity-Disjoint Panel, `N = 5,000`)
+## Headline Validation Results
+
+### Phase 2: Pretrained Multi-Stage SOTA Baseline (`exp/pretrained-sota-baseline`, [`submission.ipynb`](./submission.ipynb))
+Leveraging public CASMI26 pretrained checkpoints, 106M PubChem popularity priors, and dual-GPU forward fragmentation simulators (`GLACIER` + `ICEBERG`), evaluated strictly on leak-free identity-disjoint and 100%-unseen test splits:
+
+| Benchmark Split | `v4b` Baseline | `+ Pool Pop (0.15)` | `+ PubChem 106M & Relaxed Merge` | **+ Sharded `GLACIER` + `ICEBERG`** |
+| :--- | :---: | :---: | :---: | :---: |
+| **`ext_unseen_np` (`N=69`, 100% unseen)** | `0.1422` | `0.1615` | `0.2771` | **`0.3910` MRR@25 (`2.75×`, R@1 29.0% / R@5 53.6%)** |
+| **`c3_np` (`np_hold`, DB-dropped unseen)** | `0.2010` | — | `0.6020` | **`0.7307` MRR@25 (`+0.5297`, `GLACIER`)** |
+| **`c2_np` (`np_hold`, pool-present)** | `0.9368` | `0.9572` | `0.9569` | **`0.9440–0.9523` MRR@25** |
+| **`e180_unseen` (local capped vs full-window probe)** | `0.0022` | `0.0022` | `0.0092` | `0.0261` local / **`0.1464` full-window (`N=30`)** |
+
+*E2E offline verification of [`submission.ipynb`](./submission.ipynb) on a 50-molecule unseen smoke test passed `src/verify_submission.py` (`50/50` rows, `25.00` valid unique SMILES/mol, `296.1s` runtime) and scored **`0.2869` MRR@25** (`r1=24.0%, r5=36.0%, r25=44.0%`) on `ext_unseen_np_25` despite local CPU PubChem scan caps.*
+
+### Phase 1: From-Scratch Prototype v1 (Fold 0 Identity-Disjoint Panel, `N = 5,000`)
 
 | Method | `val_all` MRR@25 | `val_np_lib` MRR@25 | `val_in_pool` MRR@25 (`N=908`) | `val_in_pool` R@1 / R@5 / R@25 |
 | :--- | :---: | :---: | :---: | :---: |

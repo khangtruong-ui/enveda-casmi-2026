@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 import sys
 from pathlib import Path
 
@@ -15,8 +16,13 @@ SUB_PATH = Path("/kaggle/working/casmi26_work/submission.csv")
 
 
 def main() -> int:
-    sample = pd.read_csv(SAMPLE_SUB)
-    sub = pd.read_csv(SUB_PATH)
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--submission", type=Path, default=SUB_PATH)
+    ap.add_argument("--sample", type=Path, default=SAMPLE_SUB)
+    args = ap.parse_args()
+
+    sample = pd.read_csv(args.sample)
+    sub = pd.read_csv(args.submission)
 
     assert list(sub.columns) == list(sample.columns), f"Columns mismatch: {sub.columns} vs {sample.columns}"
     assert len(sub) == len(sample), f"Row count mismatch: {len(sub)} vs {len(sample)}"
