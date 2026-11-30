@@ -231,3 +231,80 @@ Because public checkpoints (`v4b`, `D2`, `full1`, `hardneg`, `spec2mol`, `GLACIE
 - **Sharded Dual-GPU `ICEBERG` (`phase2_trial5b_iceberg_ext`, 44 covered queries, 89.9s):** GPU 0 `p50=82.0%, p90=100.0%, peak=8,823 MB`; GPU 1 `p50=63.0%, p90=100.0%, peak=7,239 MB`.
 - **E2E `submission.ipynb` Active GPU Windows (`phase2_submission_e2e_active_gpu_phase`, 50 queries):** GPU 0 `mean=66.32%, p50=81.0%, p90=100.0%, peak=6,739 MB`; GPU 1 `mean=66.11%, p50=87.0%, p90=100.0%, peak=7,161 MB` (full notebook runtime `296.1s` including CPU `V1FE` extraction `197.7s`, Stage 1 `4.17s`, and dual-GPU sharded `ICEBERG` `52.7s`).
 
+
+
+---
+
+## 10. Phase 3: Dual-Engine SOTA (`0.509` Lineage), Bug Remediation, Multi-Layer Reranking & Offline Kaggle Pipeline (`exp/phase3-sota-051-pipeline`)
+
+Building on Phase 2 (`0.337` Kaggle LB on PR #1), Phase 3 audited high-scoring public `0.50+` notebooks, diagnosed three concrete bottlenecks holding back PR #1, and systematically engineered, benchmarked, and assembled an 8-stage dual-engine + multi-layer reranking architecture on branch `exp/phase3-sota-051-pipeline`.
+
+### 10.1 Lineage Audit & PR #1 Root-Causes (`src/run_phase3_engine1_fixes.py`)
+1. **Un-locked `pool_pop` on Library Hits (`P3-1a` -> `P3-1b`):** PR #1 added `mu_pool_pop=0.15` even when Engine 1's spectral library search (`c1/c2/c3` overlap) already had high confidence, slightly shifting top library margins and distorting DB-dropped PubChem merges. Enabling `lock_pool_pop_on_lib=True` + Bug #1 (`rel_th=150`, `w_lsyn=0.5`, 6 interleave slots) lifted `np_hold_c3` from `0.5265 -> 0.7428` (`+0.2163`), `ext_unseen_large` from `0.4091 -> 0.4473` (`+0.0382`), and overall `LB_PROXY` from `0.7220 -> 0.7631`.
+2. **Engine-1 Candidate Pool Recall Ceiling (`25.0%`):** On the expanded `ext_unseen_large` panel (`N = 276`), Engine 1's native pool covered only `69/276` (`25.0%`), leaving `75.0%` of unseen molecules dependent on capped PubChem streaming or zero-coverage (`ext_c4 = 47/276 = 17.0%`). Adding **Engine 2** (`B4+`: `COCONUT + ChEBI/LMSD + PubChemLite CC0 + Train`, `1.14M` compounds) raised candidate coverage from **`25.0% -> 65.9%` (`182/276`)** before PubChem (`223/276 = 80.8%` union).
+3. **Engine 2 Pool Composition Check (`P3-2a`):** Swapping Engine 2's pool from `B4+` (`ChEBI/LMSD + PubChemLite`) to a `COCONUT + Train`-only blend collapsed `ext_unseen_large` from `0.4323 -> 0.1778` and `np_hold_c2` from `0.5788 -> 0.0497`, proving `ChEBI/LMSD + PubChemLite` coverage in `B4+` is essential (`8 pv + 12 ours` `HistGradientBoostingClassifier` rankers with `wpv=0.88`).
+
+### 10.2 Leak-Free Multi-Regime Validation Suite (`src/eval_v2_suite.py`)
+`work/v2_eval_cache/queries.pkl` (`zero_overlap_verified: true`) contains **`746` queries (`5,033` spectra)** across four distinct validation panels:
+- **`np_hold` (`N = 120`):** Evaluated in `c1` (library-present), `c2` (library-blinded / pool-present), and `c3` (DB-dropped simulated unseen).
+- **`nplib_hold` (`N = 100`):** Evaluated in `c1` and `c2`.
+- **`timstof_np_250` (`N = 250`):** Public timsTOF NP panel calibration check.
+- **`ext_unseen_large` (`N = 276`, 0.00% `train.parquet` overlap):** `ext_unseen_np` (`69`) + `massbank_unseen` (`107`) + `fraghub_unseen` (`100`). Partitioned by Stage-0 retrieval coverage: `ext_c2` (`185` in Engine 1/2 pools, `67.0%`), `ext_c3` (`44` in PubChem 106M only, `15.9%`), and `ext_c4` (`47` outside both pools, `17.0%`).
+
+**Strict Leakage Hygiene:**
+- **Clean `ExtLib` (`src/post_layers.py`):** Excludes NIST entries (`117` dropped from `198,327` GNPS spectra) and **excludes MassBank (`89,958` spectra) whenever evaluating `massbank_unseen`** so self-matches never inflate validation.
+- **Model Scope Distinction:** Neural scorers `v8`, `own`, `x1full` and `FR 3-25` are full-train refits — their true generalization signal is measured strictly on 100%-unseen `ext_unseen_large`, whereas `timstof` (`val_identity_fold=0`) is holdout-clean across all panels. Dual tracks (**Track A** Algorithmic Core without `ExtLib` vs. **Track B** Full Production with Clean `ExtLib`) isolate neural/reranking gains from spectral-library lookup gains.
+- **`APRIOR` / `NPX` Holdout Exclusion (`src/chemical_priors.py`):** 220 `np_hold`/`nplib_hold` `sid`s and 496 `ik14` keys are excluded before fitting meta-priors.
+
+### 10.3 Headline Progression & Dual-Track Cumulative Ablation (`results/phase3_trials.json`)
+
+| Trial / Stage | `np_hold_c1` | `np_hold_c2` | `np_hold_c3` | `nplib_hold_c2` | `ext_unseen_large` (`N=276`) | `ext69` | `mb` | `fh` | `ext_c4` | `LB_PROXY` |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`P3-1a_PR1_exact_repro`** (PR #1 Baseline) | 0.9374 | 0.9336 | 0.5265 | 0.7713 | 0.4091 `[0.359, 0.458]` | 0.3486 | — | — | 0.0000 | **0.7220** |
+| `P3-1b_fix_bug1_bug2_lock` | 0.9498 | 0.9028 | 0.7052 | 0.7708 | 0.4198 | 0.3688 | — | — | 0.0000 | 0.7543 |
+| `P3-1c_trio_rel150_syn05_6slots` | 0.9442 | 0.8888 | 0.7428 | 0.7502 | 0.4473 | 0.3807 | — | — | 0.0000 | 0.7631 |
+| `P3-2a_E2_coco_train_blend` (Negative) | 0.0494 | 0.0497 | 0.0080 | 0.4975 | 0.1778 | — | — | — | 0.0000 | 0.0733 |
+| `P3-2a_E2_B4plus_pv` | 0.8196 | 0.5788 | 0.0076 | 0.7875 | 0.4323 | — | — | — | 0.0000 | 0.4881 |
+| `P3-2c_Fused_gl_ice_avg_w05` (`a=0.60`, `+mf015` = `0.5078`) | 0.9424 | 0.8786 | 0.5218 | 0.8412 | 0.5059 | 0.4545 | 0.6634 | 0.3727 | 0.0000 | 0.7300 |
+| **`P3-2e_adapt_e2_035_gen_a060_085`** (Adaptive-$\alpha$) | 0.9397 | 0.8930 | 0.6618 | 0.8262 | 0.4984 | 0.4336 | 0.6600 | 0.3701 | 0.0000 | 0.7598 |
+| **Track A:** `+ NeuralEns4 (lam=0.6)` | 0.9390 | 0.8940 | 0.6931 | 0.8710 | 0.5096 | 0.4222 | 0.6738 | 0.3941 | 0.0000 | 0.7690 |
+| **Track A:** `+ D-L1 Network (lock=1)` | 0.9382 | 0.8933 | 0.6949 | 0.8745 | 0.5116 | 0.4219 | 0.6775 | 0.3960 | 0.0000 | 0.7694 |
+| **Track A:** `+ FR 3-25 (W=2.0, keep1)` | 0.9373 | 0.8986 | 0.6917 | 0.8787 | 0.5230 | 0.4298 | 0.6842 | 0.4148 | 0.0000 | 0.7730 |
+| **Track A:** `+ Formula Guard (P,S,F,Cl,Br,I)` | 0.9415 | 0.9028 | 0.6959 | 0.8787 | 0.5239 | 0.4322 | 0.6850 | 0.4149 | 0.0000 | 0.7764 |
+| **Track A:** `+ E180X 1.1` | 0.9422 | 0.9035 | 0.6962 | 0.8837 | 0.5240 | 0.4323 | 0.6850 | 0.4149 | 0.0000 | 0.7768 |
+| **Track A Final (`StackA_NoExtLib_8_UNIQ11`)** | **0.9422** | **0.9035** | **0.6962** | **0.8837** | **0.5258** `[0.470, 0.580]` | **0.4323** | **0.6896** | **0.4149** | 0.0000 | **0.7773** |
+| **Track B:** `+ Clean ExtLib (0.85/0.75/ov0.95)` | 0.9397 | 0.9097 | 0.7379 | 0.8454 | 0.6644 | 0.6698 | 0.6581 | 0.6673 | 0.5106 | 0.8215 |
+| **Track B:** `+ NeuralEns4 (lam=0.4)` | 0.9392 | 0.9137 | 0.7485 | 0.8701 | 0.6662 | 0.6492 | 0.6654 | 0.6789 | 0.5000 | 0.8252 |
+| **Track B:** `+ D-L1 Network (lock=1)` | 0.9383 | 0.9114 | 0.7534 | 0.8740 | 0.6698 | 0.6582 | 0.6680 | 0.6797 | 0.5000 | 0.8261 |
+| **Track B:** `+ FR 3-25 (W=2.0, keep1)` | 0.9413 | 0.9165 | 0.7453 | 0.8765 | 0.6786 | 0.6517 | 0.6790 | 0.6967 | 0.5000 | 0.8290 |
+| **Track B:** `+ Formula Guard` | 0.9413 | 0.9165 | 0.7453 | 0.8765 | 0.6798 | 0.6530 | 0.6808 | 0.6972 | 0.5000 | 0.8293 |
+| **Track B:** `+ E180X 1.1` | 0.9417 | 0.9169 | 0.7455 | 0.8815 | 0.6798 | 0.6530 | 0.6808 | 0.6973 | 0.5000 | 0.8295 |
+| **Track B Final (`StackB_FullProd_8_UNIQ11`)** | **0.9413** | **0.9165** | **0.7453** | **0.8765** | **0.6816** `[0.632, 0.731]` | **0.6530** | **0.6855** | **0.6972** | **0.5000** | **0.8297** |
+
+- **Track A Recall Gains (`ext_unseen_large`):** `R@1 28.62% -> 43.12%`, `R@5 56.52% -> 64.86%`, `R@25 64.49% -> 69.20%` (`ext_c2 = 0.7170`, `ext_c3 = 0.2834`).
+- **Track B Recall Gains (`ext_unseen_large`):** `R@1 28.62% -> 59.06%`, `R@5 56.52% -> 78.26%`, `R@25 64.49% -> 83.33%` (`ext_c2 = 0.7486`, `ext_c3 = 0.5940`, `ext_c4 = 0.5000`).
+- *(Note: `submission.ipynb` Stage 6 retains both `E180X 1.1` and `UNIQ 1.1` sequentially.)*
+
+### 10.4 Discarded & Deferred Trials (Verified Negative Results)
+1. **`tims_ft3` ICEBERG Simulator (`src/run_tims_ft3_pilot.py`, `work/v2_eval_cache/_tims_ft3_pilot`):** On `120 np_hold + 69 external_delta` (`sub_in` `0.8786 / 0.3138`), `tims_ft3` regressed or flat-lined `np_hold` (`safe_w0.5 = 0.8776`, `safe_w1.0 = 0.8605`, `free_w0.5 = 0.8665`, `ext69 = 0.3302–0.3592`), underperforming standard sharded `GLACIER + ICEBERG`. **Discarded.**
+2. **`APRIOR` (`P5-A_APRIOR_*`, 9 LightGBM chemical-prior classifiers):** Across `lam in [0.35, 0.70]`, regressed `LB_PROXY` from `0.7576 -> 0.7512 / 0.7449 / 0.7178` (`np_hold_c3` dropped `0.6586 -> 0.6497 / 0.6017`). **Discarded.**
+3. **`NPX` (`P5-B_NPX_*`, 298-dim LightGBM NP probability prior, `auc=0.9938`):** Neither standalone (`LB_PROXY = 0.7575` vs `0.7576`) nor in-stack (`StackA_NoExtLib_7_NPX = 0.7768`, `-0.0002` on `ext`) improved MRR@25 because downstream biological/NP signals were already saturated by `B4+` + `Ranker` + `E180X`. **`NPX` discarded; `E180X 1.1` retained.**
+4. **`VT0 + VTLP` (`47.7M` Virtual Natural Products, `P6-B_VT0_*`):** Pool recall on genuinely outside-pool molecules (`ext_c4 = 47`) was only `1/47` (`0/47` in neural top-10!) and `2/120` on `np_hold_c3` (`0/120` in top-10). Appending VT0 fill candidates diluted R@25 and dropped `ext_unseen_large` `0.4816 -> 0.4602` (`np_hold_c3` `0.6586 -> 0.6471`, `LB_PROXY` `0.7576 -> 0.7500`). **Discarded.**
+5. **`P5 Tail` (`P4-D_P5Tail_Pilot_c3_ext`, `634.2s` for `167` queries):** Lifted `np_hold_c3` (`+0.0097` -> `0.6683`, `R@25 -> 0.9000`) and `ext_unseen_large` (`+0.0019` on `ext_c3`), adding `+0.0019 LB_PROXY` (`0.7595` vs `0.7576`). Omitted from `submission.ipynb` to protect the Kaggle wall-clock safety margin against ~25 min extra Stage-1 re-runs at full competition scale.
+
+### 10.5 GPU Telemetry & Bottleneck Remediation (`results/gpu_telemetry_summary.json`)
+| Stage / Run | GPU | Samples | Mean Util | Std | P10 / P50 / P90 | `<=5%` Frac | Peak VRAM | Mean Power | Notes |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| `phase3_e1_fp_cache` | 0 / 1 | 44 / 44 | 79.5% / 54.3% | 38.5 / 49.0 | 0 / 99 / 100 · 0 / 97 / 100 | 0.136 / 0.432 | 1,381 / 1,323 MB | 60.4 / 49.9 W | E1 FP bank |
+| `phase3_e1_simulators` | 0 / 1 | 1175 / 1175 | 52.5% / 46.8% | 38.9 / 39.1 | 0 / 54 / 100 · 0 / 43 / 100 | 0.250 / 0.306 | 14,087 / 13,605 MB | 54.6 / 47.9 W | Dual-GPU `GLACIER+ICEBERG` |
+| `phase3_fused_delta_sims` | 0 / 1 | 153 / 153 | 48.8% / 43.6% | 34.7 / 36.7 | 0 / 45 / 99 · 0 / 41 / 100 | 0.203 / 0.294 | 7,631 / 8,563 MB | 54.6 / 52.4 W | Delta candidates |
+| `phase6_vt0_pilot` (after `bits_lut` fix) | 0 | 11 | **71.64%** | 32.35 | **28 / 78 / 98** | **0.0909** | 923 MB | 58.3 W | `333,695` pairs in `10.5s` |
+| `phase7_submission_smoke` (full E2E) | 0 / 1 | 577 / 577 | 3.54% / 2.08% | 16.3 / 12.3 | 0 / 0 / 0 · 0 / 0 / 0 | 0.950 / 0.967 | 6,975 / 7,435 MB | 33.1 / 31.3 W | Incl. `547s` CPU GBM fit |
+| `phase7_submission_smoke` (active >0%) | 0 / 1 | 35 / 21 | **58.3% / 57.1%** | — | **55 / 100 · 66 / 99** (p50/p90) | — | **6,975 / 7,435 MB** | — | Active GPU bursts only |
+
+- **Critical GPU Utilization Remediation (`bits_lut` On-GPU Unpacking):** Initial VT0 + neural scorer profiling hit an erratic `0% <-> 100%` GPU stall (`le_5pct_frac = 0.9177`) caused by per-chunk CPU `np.unpackbits` + host-to-device float32 FP transfers (`~3.3 GiB` traffic) and eager RDKit `TautomerEnumerator(maxTautomers=64)` on all `333,695` virtual hits. Replacing CPU unpack with a constant `(256, 8)` `bits_lut` tensor on GPU (`torch.uint8` -> unpacked inside CUDA memory) and deferring canonical tautomer deduplication strictly to top-40 surviving hits eliminated host stalling (`le_5pct_frac: 0.9177 -> 0.0909`, `p50=78%, p90=98%`, `10.5s` GPU pass). `submission.ipynb` Stage 4b uses the same `bits_lut` GPU kernel.
+
+### 10.6 Offline Kaggle `submission.ipynb` E2E Verification (`results/submission_smoke_test.json`)
+`src/build_submission_notebook.py` compiles a self-contained, zero-`/root/`-path 8-cell [`submission.ipynb`](./submission.ipynb) with explicit pre-flight checks across all 17 Kaggle dataset sources (`CASMI_MAX_RUNTIME_S=36000s`). Executing every cell offline inside `work/smoke_e2e_v2` (**30 unseen molecules**, `166` spectra: `10 ext_unseen_np` + `10 fraghub_unseen` + `10 massbank_unseen`) completed cleanly in **`1,158.39s`** (`19.3 min`) and passed `src/verify_submission.py` **`30/30` rows (`750` valid unique SMILES, `25.00/mol`)**:
+- **E2E Unseen Smoke Scores (`results/submission_smoke_test.json`):** **`overall` `MRR@25 = 0.7548` (`R@1 = 70.0%`, `R@5 = 83.33%`, `R@25 = 86.67%`)** — `ext_unseen_np = 0.5144`, `fraghub_unseen = 0.7500`, `massbank_unseen = 1.0000` *(noting production MassBank ExtLib lookup is enabled during `submission.ipynb` inference, vs. withheld on `massbank_unseen` in Track B's `0.6855` leak-free eval)*.
+- **Stage Runtime Breakdown & Kaggle Projection:** `preflight 0.32s` + `stage1_e1_pubchem 150.52s` + `stage2_engine2 697.07s` (`1.7s` GPU FPNet + `547.2s` CPU 20-GBM fit) + `stage3_fusion_sims 98.04s` + `stage4a_extlib 13.69s` + `stage4b_neural_scorers 12.27s` + `stage5a_dl1 148.73s` + `stage5b_fr325 11.47s` + `stage6_hygiene_write 23.50s`. Because Engine 2's 20-GBM fit (`547s`), `D-L1` cache build (`~135s`), and model initialization (`~75s`) are fixed one-time costs (`~758s`), conservative linear extrapolation for 400 molecules estimates **`~5,758s` (`~96.0 min`)** — well inside Kaggle's 12-hour GPU quota (`7,435 MB` peak VRAM < `15 GB` T4 limit).
