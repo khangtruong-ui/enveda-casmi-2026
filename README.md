@@ -1,21 +1,29 @@
-# Enveda CASMI 2026 — Molecule ID From Mass Spectra (Prototype v1)
+# Enveda CASMI 2026 — Molecule ID From Mass Spectra
 
-A modular, end-to-end two-stage **retrieve-and-rerank** prototype for Kaggle's [Enveda CASMI 2026](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra) (`MRR@25`), trained strictly from scratch on `train.parquet` using 2× NVIDIA Tesla T4 GPUs.
+A modular multi-stage **dual-engine retrieve, forward-simulate, and multi-layer rerank** pipeline for Kaggle's [Enveda CASMI 2026](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra) (`MRR@25`), validated on leak-free identity-disjoint and 100%-unseen multi-library benchmarks (`2× NVIDIA Tesla T4`).
 
 👉 **Full technical write-up, equations, failures/pivots, error analysis, and GPU telemetry:** [METHODOLOGY.md](./METHODOLOGY.md)
 
-## Pipeline Architecture
+## Pipeline Architecture (Phase 3 Production — [`submission.ipynb`](./submission.ipynb))
 
-1. **Identity-Disjoint Validation & Caching (`src/prepare_data.py`):** Stratifies `275,810` unique `inchikey14` molecules (`2,539,608` spectra) into 5 identity-disjoint folds and caches top-96 peaks + `3,239`-bit composite fingerprints (Morgan r=2 + Morgan r=3 + MACCS) + `24` RDKit descriptors + `12` neutral-loss SMARTS flags.
-2. **Tiered Exact-Mass Candidate Retrieval (`src/candidates.py`):** Queries Train Reference, COCONUT 2.0 (`436k`), Natural Products Knowledge Table (`154k`), and memmapped PubChem 106M (`105.88M`) via exact adduct mass physics (`29` adducts in `src/chemistry.py`).
-3. **Stage-1 Neural Models & Cross-Spectrum Fusion (`src/models.py`, `src/train_neural.py`, `src/multi_spec_net.py`):**
-   - `SpecBinResNet` (16.09M params, 0.25 Da GPU-scattered fragment + neutral-loss ResNet-1D with SE).
-   - `PeakSetTransformer` (22.60M params, continuous milli-Dalton Fourier mass-defect Set Transformer).
-   - `MultiSpecSetNet` (2-layer cross-spectrum Transformer fusing multiple spectra/adducts/CEs per molecule).
-   - Multi-task loss (`src/losses.py`): `BCE + Soft-Tanimoto + molecule-masked InfoNCE + Descriptor Huber`.
-4. **Stage-2 GBDT Reranker (`src/reranker.py`):** 5-fold `GroupKFold(inchikey14)` ensemble of **LightGBM `LambdaRank`** + **CatBoost `YetiRank`** over **88 features** (sub-FPs, OOF CSI:FingerID Bayesian LLR, Dual-Encoder cosines, listwise z-scores/gaps, descriptor residuals, neutral-loss SMARTS consistency, GPU spectral analog networking, and NP priors).
+1. **Identity-Disjoint Validation & Phase 3 Multi-Regime Suite (`src/prepare_data.py`, `src/eval_v2_suite.py`):** Stratifies `275,810` molecules (`2,539,608` spectra) into 5 identity-disjoint folds and benchmarks on **`746` leak-free queries (`5,033` spectra)** (`np_hold`, `nplib_hold`, `timstof_np_250`, and `276`-molecule 100%-unseen `ext_unseen_large`).
+2. **Engine 1 + PR #1 Fixes (`src/run_phase3_engine1_fixes.py`, `src/pubchem_channel.py`):** `A+B+D` FP Trio -> `V1FE + ranker_v4b` -> `106M` PubChem `FingerprintIndex` (`lock_pool_pop_on_lib=True`, `rel_th=150`, `w_lsyn=0.5`, 6 interleave slots, continuous margin preservation).
+3. **Engine 2 on `B4+` Pool (`src/engine2.py`):** Dual-GPU FPNet + `8 pv` & `12 ours` `HistGradientBoostingClassifier` rankers across `1.14M` `COCONUT + ChEBI/LMSD + PubChemLite CC0 + Train` structures (lifting `ext_unseen_large` pool recall from `25.0%` -> `65.9%`, `80.8%` with PubChem).
+4. **Adaptive-$\alpha$ RRF + Dual-GPU `GLACIER`/`ICEBERG` + Uncovered MetFrag (`src/fusion.py`, `src/run_phase3_engine2_fusion.py`):** Dynamically weights Engine 1 at $\alpha=0.85$ when generative (`|gen`) or uncertain Engine-2 queries appear (else $\alpha=0.60$), reranks Top-40 with sharded dual-GPU `GLACIER + ICEBERG` (`gl_ice_avg`), and breaks ties with MetFrag-lite on simulator-uncovered (`[M-H]-`-only) spectra.
+5. **Clean `ExtLib` + 4× Cross-Modal Neural Scorers + `D-L1` + `FR 3-25` + Chemical Hygiene (`src/post_layers.py`, `src/neural_scorers.py`, `src/chemical_priors.py`):** NIST-free GNPS + MassBank overlay (`0.85/0.75/ov0.95`, self-held-out during `massbank_unseen` evaluation), GPU `bits_lut` 4-model neural ensemble (`v8`, `own`, `x1full`, `timstof`), `D-L1` spectral network propagation, `FR 3-25` GPU fragment re-ranker (`W=2.0`), `Formula Guard`, `E180X 1.1`, `UNIQ 1.1`, and dual-IK14 canonical deduplication.
 
 ## Headline Validation Results
+
+### Phase 3: Dual-Engine SOTA + Multi-Layer Reranking (`exp/phase3-sota-051-pipeline`, [`submission.ipynb`](./submission.ipynb))
+
+| Pipeline Stage / Variant | `np_hold_c2` | `np_hold_c3` | `nplib_hold_c2` | `ext_unseen_large` (`N=276`) | `ext_c4` | `LB_PROXY` |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `P3-1a` PR #1 Exact Repro (`0.337` LB baseline) | 0.9336 | 0.5265 | 0.7713 | `0.4091` (`R@1=28.6%, R@25=64.5%`) | 0.0000 | `0.7220` |
+| `P3-2e` Adaptive-$\alpha$ Dual-Engine (`GLACIER+ICEBERG`) | 0.8930 | 0.6618 | 0.8262 | `0.4984` (`R@1=42.4%, R@25=67.8%`) | 0.0000 | `0.7598` |
+| **Track A Final (No `ExtLib`, Pure Algorithmic Core)** | **0.9035** | **0.6962** | **0.8837** | **`0.5258` (`R@1=43.1%, R@25=69.2%`)** | 0.0000 | **`0.7773`** |
+| **Track B Final (Full Production + Clean `ExtLib`)** | **0.9165** | **0.7453** | **0.8765** | **`0.6816` (`R@1=59.1%, R@25=83.3%`)** | **0.5000** | **`0.8297`** |
+
+*E2E offline execution of rebuilt 8-cell [`submission.ipynb`](./submission.ipynb) on a **30-molecule (`166`-spectra) unseen smoke test** (`results/submission_smoke_test.json`) finished cleanly in `1,158.4s` (`7.44 GB` peak VRAM), passed `src/verify_submission.py` (`30/30` rows, `750` unique valid SMILES, `25.00/mol`), and scored **`0.7548` MRR@25 (`R@1=70.0%`, `R@5=83.3%`, `R@25=86.7%`)** (`ext_unseen_np=0.5144`, `fraghub_unseen=0.7500`, `massbank_unseen=1.0000`).*
 
 ### Phase 2: Pretrained Multi-Stage SOTA Baseline (`exp/pretrained-sota-baseline`, [`submission.ipynb`](./submission.ipynb))
 Leveraging public CASMI26 pretrained checkpoints, 106M PubChem popularity priors, and dual-GPU forward fragmentation simulators (`GLACIER` + `ICEBERG`), evaluated strictly on leak-free identity-disjoint and 100%-unseen test splits:
@@ -47,33 +55,30 @@ Leveraging public CASMI26 pretrained checkpoints, 106M PubChem popularity priors
 ```text
 ├── README.md
 ├── METHODOLOGY.md
+├── submission.ipynb               # Self-contained offline Kaggle SOTA inference notebook (8 cells)
 ├── results/
-│   ├── eda_summary.json
-│   ├── candidate_recall.json
-│   ├── metrics.json
-│   ├── train_history_{resnet,transformer}_fold0.json
-│   ├── reranker_feature_importance.csv
-│   ├── error_analysis.json
-│   ├── gpu_telemetry_summary.json
-│   └── test_submission_stats.json
+│   ├── phase3_trials.json         # Complete 121-entry Phase 3–6 ablation & dual-track ledger
+│   ├── submission_smoke_test.json # 30-molecule unseen E2E smoke test & stage runtime verification
+│   ├── gpu_telemetry_summary.json # Continuous nvidia-smi telemetry across Phases 1–7
+│   ├── pretrained_trials.json     # Phase 2 baseline trials
+│   ├── metrics.json               # Prototype v1 identity-disjoint validation metrics
+│   ├── eda_summary.json / candidate_recall.json / error_analysis.json
+│   └── train_history_{resnet,transformer}_fold0.json / reranker_feature_importance.csv
 └── src/
-    ├── chemistry.py           # Adduct mass physics, 3239-bit FPs, 24 descriptors, 12 NL SMARTS
-    ├── metrics.py             # Deduplication & MRR@25 evaluation (+ self-tests)
-    ├── eda.py                 # Fast Polars/PyArrow EDA
-    ├── prepare_data.py        # Identity-disjoint 5-fold split & binary peak caching
-    ├── candidates.py          # Tiered exact-mass candidate engine (Train/COCONUT/NP/PubChem)
-    ├── baselines.py           # Mass+NP prior & GPU 1-Da spectral analog consensus FP
-    ├── dataset.py             # In-memory vectorized batch sampler
-    ├── losses.py              # Multi-task BCE + Soft-Tanimoto + masked InfoNCE + Huber
-    ├── models.py              # SpecBinResNet & PeakSetTransformer + MoleculeTower
-    ├── train_neural.py        # AMP FP16 + EMA neural trainer
-    ├── infer_neural.py        # Pooling, Dual-Encoder, OOF Bayesian LLR & ensemble ablations
-    ├── multi_spec_net.py      # Cross-spectrum Set Transformer fusion
-    ├── reranker.py            # 88-feature Stage-2 LightGBM + CatBoost reranker
-    ├── predict.py             # Generates verified submission.csv
-    ├── verify_submission.py   # Strict RDKit, IK14 uniqueness & alignment checks
-    ├── gpu_monitor.py         # nvidia-smi telemetry logger & summarizer
-    └── kaggle_inference.py    # Offline Kaggle Notebook submission template
+    ├── fetch_v2_assets.py         # Offline asset locator & verifier across 17+ Kaggle datasets
+    ├── eval_v2_suite.py           # 746-query / 5,033-spectra zero-overlap multi-regime validator
+    ├── run_phase3_engine1_fixes.py# PR #1 reproduction, bug fixes (#1/#2/pop-lock) & E1 simulators
+    ├── engine2.py                 # B4+ 1.14M pool, dual-GPU FPNet & 20 LightGBM rankers (pv+ours)
+    ├── fusion.py                  # Adaptive-alpha RRF fusion & simulator score/MetFrag integration
+    ├── run_phase3_engine2_fusion.py# Phase 3B dual-engine fusion & delta simulator sweep
+    ├── post_layers.py             # Clean ExtLib, D-L1 spectral network & FR 3-25 fragment re-ranker
+    ├── chemical_priors.py         # 298-dim RDKit/SMARTS featurizer, Formula Guard, E180X 1.1 & UNIQ 1.1
+    ├── neural_scorers.py          # GPU bits_lut 4-model neural scorers (v8/own/x1full/timstof) & VT0 pilot
+    ├── run_phase4_5_6_layers.py   # Orchestrator for Phases 3b, 4, 5, 6 & Dual-Track A/B cumulative stack
+    ├── build_submission_notebook.py# Reproducible generator for offline Kaggle submission.ipynb
+    ├── verify_submission.py       # Strict RDKit, IK14 uniqueness & alignment checks
+    ├── gpu_monitor.py             # nvidia-smi telemetry logger & summarizer
+    └── ...                        # Phase 1 & Phase 2 modules (chemistry, candidates, models, pretrained_pipeline)
 ```
 
 ## Quick Reproduction

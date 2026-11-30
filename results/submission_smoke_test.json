@@ -1,35 +1,120 @@
 {
-  "all_50": {
-    "n": 50,
-    "mrr25": 0.1701,
-    "mrr25_ci95": [
-      0.0858,
-      0.2608
-    ],
-    "r1": 0.12,
-    "r5": 0.24,
-    "r25": 0.28
+  "smoke_test_dir": "work/smoke_e2e_v2",
+  "n_molecules": 30,
+  "n_spectra": 166,
+  "verify_submission": {
+    "status": "PASSED",
+    "rows": 30,
+    "mean_candidates": 25.0,
+    "unique_valid_smiles": 750
   },
-  "ext_unseen_np_25": {
-    "n": 25,
-    "mrr25": 0.2869,
-    "mrr25_ci95": [
-      0.1256,
-      0.4567
-    ],
-    "r1": 0.24,
-    "r5": 0.36,
-    "r25": 0.44
+  "overall": {
+    "n": 30,
+    "mrr25": 0.7548,
+    "r1": 0.7,
+    "r5": 0.8333,
+    "r25": 0.8667
   },
-  "e180_unseen_25": {
-    "n": 25,
-    "mrr25": 0.0533,
-    "mrr25_ci95": [
-      0.0,
-      0.12
-    ],
-    "r1": 0.0,
-    "r5": 0.12,
-    "r25": 0.12
+  "by_subsplit": {
+    "ext_unseen_np": {
+      "n": 10,
+      "mrr25": 0.5144,
+      "r1": 0.4,
+      "r5": 0.7,
+      "r25": 0.8
+    },
+    "fraghub_unseen": {
+      "n": 10,
+      "mrr25": 0.75,
+      "r1": 0.7,
+      "r5": 0.8,
+      "r25": 0.8
+    },
+    "massbank_unseen": {
+      "n": 10,
+      "mrr25": 1.0,
+      "r1": 1.0,
+      "r5": 1.0,
+      "r25": 1.0
+    }
+  },
+  "by_regime": {
+    "ext_c2": {
+      "n": 25,
+      "mrr25": 0.7858,
+      "r1": 0.72,
+      "r5": 0.88,
+      "r25": 0.92
+    },
+    "ext_c3": {
+      "n": 2,
+      "mrr25": 0.5,
+      "r1": 0.5,
+      "r5": 0.5,
+      "r25": 0.5
+    },
+    "ext_c4": {
+      "n": 3,
+      "mrr25": 0.6667,
+      "r1": 0.6667,
+      "r5": 0.6667,
+      "r25": 0.6667
+    }
+  },
+  "runtime_stats_sec": {
+    "preflight": 0.32,
+    "stage1_e1_pubchem": 150.52,
+    "stage2_engine2": 697.07,
+    "stage3_fusion_sims": 98.04,
+    "stage4a_extlib": 13.69,
+    "stage4b_neural_scorers": 12.27,
+    "stage5a_dl1": 148.73,
+    "stage5b_fr325": 11.47,
+    "stage6_hygiene_write": 23.5,
+    "total_s": 1158.39
+  },
+  "projected_400mol_kaggle_sec_est": 5758.0,
+  "projected_400mol_kaggle_min_est": 96.0,
+  "gpu_telemetry_full_e2e": {
+    "gpu_0": {
+      "n_samples": 577,
+      "gpu_util_mean": 3.54,
+      "gpu_util_std": 16.28,
+      "gpu_util_p10": 0.0,
+      "gpu_util_p50": 0.0,
+      "gpu_util_p90": 0.0,
+      "gpu_util_le_5pct_frac": 0.9497,
+      "vram_used_mb_peak": 6975.0,
+      "vram_used_mb_mean": 533.6,
+      "power_draw_w_mean": 33.05
+    },
+    "gpu_1": {
+      "n_samples": 577,
+      "gpu_util_mean": 2.08,
+      "gpu_util_std": 12.33,
+      "gpu_util_p10": 0.0,
+      "gpu_util_p50": 0.0,
+      "gpu_util_p90": 0.0,
+      "gpu_util_le_5pct_frac": 0.9671,
+      "vram_used_mb_peak": 7435.0,
+      "vram_used_mb_mean": 516.0,
+      "power_draw_w_mean": 31.31
+    }
+  },
+  "gpu_telemetry_active_windows": {
+    "gpu_0": {
+      "n_active_samples": 35,
+      "active_util_mean": 58.34,
+      "active_util_p50": 55.0,
+      "active_util_p90": 100.0,
+      "peak_vram_mb": 6975.0
+    },
+    "gpu_1": {
+      "n_active_samples": 21,
+      "active_util_mean": 57.05,
+      "active_util_p50": 66.0,
+      "active_util_p90": 99.0,
+      "peak_vram_mb": 7435.0
+    }
   }
 }
