@@ -1,0 +1,103 @@
+{
+  "label": "P4-6_overlay_formula_consensus_s1.35",
+  "mode": "formula_consensus",
+  "scale": 1.35,
+  "diag": {
+    "method": "formula_consensus",
+    "rows": 271,
+    "changed_lists": 258,
+    "changed_leaders": 14,
+    "matched_structures": 3219,
+    "unique_structures": 6582,
+    "neutral_mass_rows": 271
+  },
+  "metrics": {
+    "overall": {
+      "n": 271,
+      "mrr25": 0.666,
+      "mrr25_ci95": [
+        0.6192,
+        0.7196
+      ],
+      "r1": 0.5756,
+      "r5": 0.7897,
+      "r25": 0.8524
+    },
+    "by_cohort": {
+      "ext_unseen_np": {
+        "n": 65,
+        "mrr25": 0.5058,
+        "mrr25_ci95": [
+          0.401,
+          0.6069
+        ],
+        "r1": 0.3846,
+        "r5": 0.6769,
+        "r25": 0.7692
+      },
+      "fraghub_unseen": {
+        "n": 100,
+        "mrr25": 0.6369,
+        "mrr25_ci95": [
+          0.5523,
+          0.7154
+        ],
+        "r1": 0.58,
+        "r5": 0.72,
+        "r25": 0.75
+      },
+      "massbank_unseen": {
+        "n": 106,
+        "mrr25": 0.7918,
+        "mrr25_ci95": [
+          0.7262,
+          0.8549
+        ],
+        "r1": 0.6887,
+        "r5": 0.9245,
+        "r25": 1.0
+      }
+    },
+    "by_regime": {
+      "ext_c2": {
+        "n": 136,
+        "mrr25": 0.7378,
+        "mrr25_ci95": [
+          0.6749,
+          0.7939
+        ],
+        "r1": 0.625,
+        "r5": 0.8824,
+        "r25": 0.9853
+      },
+      "ext_c3": {
+        "n": 58,
+        "mrr25": 0.5372,
+        "mrr25_ci95": [
+          0.4261,
+          0.6521
+        ],
+        "r1": 0.431,
+        "r5": 0.7069,
+        "r25": 0.7586
+      },
+      "ext_c4": {
+        "n": 77,
+        "mrr25": 0.6364,
+        "mrr25_ci95": [
+          0.526,
+          0.7381
+        ],
+        "r1": 0.5974,
+        "r5": 0.6883,
+        "r25": 0.6883
+      }
+    },
+    "pool_recall_ceiling": {
+      "in_e1_pool": 0.1919,
+      "in_e2_pool": 0.4982,
+      "in_e1_or_e2": 0.5018,
+      "in_pubchem_or_pool": 0.7159
+    }
+  }
+}

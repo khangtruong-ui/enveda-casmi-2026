@@ -1,0 +1,157 @@
+{
+  "winner_tag": "P4-2_best_pre_vt",
+  "winner_sub": "/workspace/enveda-casmi-2026/work/p4_best_pre_vt/submission_before_vt.csv",
+  "vs_final_0512": {
+    "overall": {
+      "n": 271,
+      "ref_mrr25": 0.6495,
+      "best_mrr25": 0.6843,
+      "delta": 0.0348,
+      "delta_ci95": [
+        0.0194,
+        0.0523
+      ],
+      "p_le_0": 0.0
+    },
+    "non_extlib": {
+      "n": 174,
+      "ref_mrr25": 0.6141,
+      "best_mrr25": 0.6379,
+      "delta": 0.0237,
+      "delta_ci95": [
+        0.0114,
+        0.0381
+      ],
+      "p_le_0": 0.0
+    },
+    "cohorts": {
+      "massbank_unseen": {
+        "n": 106,
+        "ref_mrr25": 0.7747,
+        "best_mrr25": 0.8093,
+        "delta": 0.0346,
+        "delta_ci95": [
+          0.0171,
+          0.0561
+        ],
+        "p_le_0": 0.0
+      },
+      "fraghub_unseen": {
+        "n": 100,
+        "ref_mrr25": 0.6226,
+        "best_mrr25": 0.6586,
+        "delta": 0.036,
+        "delta_ci95": [
+          0.0053,
+          0.0729
+        ],
+        "p_le_0": 0.0075
+      },
+      "ext_unseen_np": {
+        "n": 65,
+        "ref_mrr25": 0.4867,
+        "best_mrr25": 0.5199,
+        "delta": 0.0331,
+        "delta_ci95": [
+          0.0091,
+          0.0615
+        ],
+        "p_le_0": 0.002
+      }
+    },
+    "regimes": {
+      "ext_c2": {
+        "n": 136,
+        "ref_mrr25": 0.7083,
+        "best_mrr25": 0.7417,
+        "delta": 0.0334,
+        "delta_ci95": [
+          0.0168,
+          0.0529
+        ],
+        "p_le_0": 0.0
+      },
+      "ext_c3": {
+        "n": 58,
+        "ref_mrr25": 0.5517,
+        "best_mrr25": 0.57,
+        "delta": 0.0184,
+        "delta_ci95": [
+          -0.0041,
+          0.0499
+        ],
+        "p_le_0": 0.063
+      },
+      "ext_c4": {
+        "n": 77,
+        "ref_mrr25": 0.6193,
+        "best_mrr25": 0.6688,
+        "delta": 0.0495,
+        "delta_ci95": [
+          0.0119,
+          0.0967
+        ],
+        "p_le_0": 0.0015
+      }
+    }
+  },
+  "vs_before_vt_0512": {
+    "overall": {
+      "n": 271,
+      "ref_mrr25": 0.6648,
+      "best_mrr25": 0.6843,
+      "delta": 0.0194,
+      "delta_ci95": [
+        0.0084,
+        0.0316
+      ],
+      "p_le_0": 0.0005
+    },
+    "non_extlib": {
+      "n": 174,
+      "ref_mrr25": 0.6233,
+      "best_mrr25": 0.6379,
+      "delta": 0.0145,
+      "delta_ci95": [
+        0.0043,
+        0.0268
+      ],
+      "p_le_0": 0.001
+    },
+    "cohorts": {
+      "massbank_unseen": {
+        "n": 106,
+        "ref_mrr25": 0.787,
+        "best_mrr25": 0.8093,
+        "delta": 0.0222,
+        "delta_ci95": [
+          0.0097,
+          0.0395
+        ],
+        "p_le_0": 0.0
+      },
+      "fraghub_unseen": {
+        "n": 100,
+        "ref_mrr25": 0.6372,
+        "best_mrr25": 0.6586,
+        "delta": 0.0214,
+        "delta_ci95": [
+          -0.0015,
+          0.049
+        ],
+        "p_le_0": 0.0395
+      },
+      "ext_unseen_np": {
+        "n": 65,
+        "ref_mrr25": 0.508,
+        "best_mrr25": 0.5199,
+        "delta": 0.0119,
+        "delta_ci95": [
+          -0.004,
+          0.0309
+        ],
+        "p_le_0": 0.0745
+      }
+    }
+  }
+}

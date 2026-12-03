@@ -308,3 +308,20 @@ Building on Phase 2 (`0.337` Kaggle LB on PR #1), Phase 3 audited high-scoring p
 `src/build_submission_notebook.py` compiles a self-contained, zero-`/root/`-path 8-cell [`submission.ipynb`](./submission.ipynb) with explicit pre-flight checks across all 17 Kaggle dataset sources (`CASMI_MAX_RUNTIME_S=36000s`). Executing every cell offline inside `work/smoke_e2e_v2` (**30 unseen molecules**, `166` spectra: `10 ext_unseen_np` + `10 fraghub_unseen` + `10 massbank_unseen`) completed cleanly in **`1,158.39s`** (`19.3 min`) and passed `src/verify_submission.py` **`30/30` rows (`750` valid unique SMILES, `25.00/mol`)**:
 - **E2E Unseen Smoke Scores (`results/submission_smoke_test.json`):** **`overall` `MRR@25 = 0.7548` (`R@1 = 70.0%`, `R@5 = 83.33%`, `R@25 = 86.67%`)** — `ext_unseen_np = 0.5144`, `fraghub_unseen = 0.7500`, `massbank_unseen = 1.0000` *(noting production MassBank ExtLib lookup is enabled during `submission.ipynb` inference, vs. withheld on `massbank_unseen` in Track B's `0.6855` leak-free eval)*.
 - **Stage Runtime Breakdown & Kaggle Projection:** `preflight 0.32s` + `stage1_e1_pubchem 150.52s` + `stage2_engine2 697.07s` (`1.7s` GPU FPNet + `547.2s` CPU 20-GBM fit) + `stage3_fusion_sims 98.04s` + `stage4a_extlib 13.69s` + `stage4b_neural_scorers 12.27s` + `stage5a_dl1 148.73s` + `stage5b_fr325 11.47s` + `stage6_hygiene_write 23.50s`. Because Engine 2's 20-GBM fit (`547s`), `D-L1` cache build (`~135s`), and model initialization (`~75s`) are fixed one-time costs (`~758s`), conservative linear extrapolation for 400 molecules estimates **`~5,758s` (`~96.0 min`)** — well inside Kaggle's 12-hour GPU quota (`7,435 MB` peak VRAM < `15 GB` T4 limit).
+
+---
+
+## 11. Phase 4: Physics-Aware Multi-View `vNext` Scorers & Zero-Overlap Ablation Audit
+
+### 11.1 `vNext` Architecture & Zero-Stall On-GPU Training (`src/vnext_model.py`, `src/train_vnext_scorer.py`)
+- **Physics-Aware Peak & Pairwise Neutral-Loss Transformer:** Replaces discrete 10-octave binary frequencies with 16 log-spaced continuous Fourier features (`0.005–500.0 Da`) for `m/z` and neutral loss, exact mass-defect `sin/cos` embeddings, precursor-normalized `m/z` & squared relative intensity, and a 15-neutral-loss RBF pairwise `|m/z_i - m/z_j|` attention bias (`CH2`, `CH3`, `NH3`, `H2O`, `CO`, `CH4O`, `C2H2O`, `CO2`, `HCOOH`, `SO3`, `HPO3`, `Pentose`, `Deoxyhexose`, `Hexose`, `Glucuronide`), followed by `[CLS]`+attention pooling and a residual molecule tower trained with InfoNCE + BCE + Soft-Tanimoto loss.
+- **GPU Bottleneck Remediation:** Eliminated host-to-device batch loop stalls (`gpu_util_mean = 27.94%`, `p50 = 19.0%`, `le_5pct_frac = 0.3695`) by keeping compact fp16 peaks, metadata, CSR molecule->spectrum offsets, and hard-negative pools resident on GPU (`~2.01 GB` base) with 100% vectorized GPU sampling, reaching `p50 = 94.0%` (`le_5pct_frac = 0.0142`) for `vNext-A` and `p50 = 95.0%` (`le_5pct_frac = 0.0086`) for `vNext-B`.
+
+### 11.2 Zero-Overlap Benchmark (`ext_unseen_300`, `N = 271`) & Paired Bootstrap (`results/p4_8_final_audit.json`)
+| Configuration | Overall `MRR@25` | `massbank_unseen` (`106`) | `fraghub_unseen` (`100`) | `ext_unseen_np` (`65`) | Non-ExtLib (`174`) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| `P4-0_full_0512` (Reproduced `0.512`) | `0.6495` | `0.7747` | `0.6226` | `0.4867` | `0.6141` |
+| `P4-0` `17_before_vt` | `0.6648` | `0.7870` | `0.6372` | `0.5080` | `0.6233` |
+| `P4-1e` (`0.5*vNextA + 0.5*vNextB`, full post) | `0.6770` | `0.8030` | `0.6468` | `0.5181` | — |
+| **`P4-2_best_pre_vt` (`ENABLE_NPX=False`, `VT_ENABLE=False`)** | **`0.6843`** | **`0.8093`** | **`0.6586`** | **`0.5199`** | **`0.6379`** |
+| **Paired Delta vs `P4-0_full_0512` (95% CI)** | **`+0.0348`** `[+0.0194, +0.0523]` | **`+0.0346`** | **`+0.0360`** | **`+0.0331`** | **`+0.0237`** |
