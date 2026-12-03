@@ -99,3 +99,18 @@ python3 -m src.multi_spec_net --backbone transformer --epochs 4 --gpu 0
 python3 -m src.reranker
 python3 -m src.predict && python3 -m src.verify_submission
 ```
+
+---
+
+## Phase 4: `vNext-A + vNext-B` Physics-Aware Multi-View Neural Ensemble (`0.512` -> Phase 4)
+
+Building on the `0.512` Parent-Spectrum Evidence layered pipeline, Phase 4 introduced two diverse from-scratch physics-aware spectrum-structure neural scorers (`src/vnext_model.py`, `src/train_vnext_scorer.py`) trained on `2,430,332` spectra (`273,833` molecules) with zero-stall 100% on-GPU batching (`gpu_1` `p50=94–95%`, `<=5%` idle `< 1.5%`):
+- **`vNext-A` (`width=384, layers=6, embedding=384, np_sample_weight=2.0`):** `diag_mrr25 = 0.75596`, `np_holdout_mrr25 = 0.69957`.
+- **`vNext-B` (`width=384, layers=8, embedding=512, mol_hidden=1536, n_views=2, T=0.07, soft_tani=0.50`):** `diag_mrr25 = 0.77914`, `np_holdout_mrr25 = 0.71582`.
+- **`0.50*vNext-A + 0.50*vNext-B` Holdout Ensemble:** `diag_mrr25 = 0.78312` (`top1 = 67.0%`), `np_holdout_mrr25 = 0.72236`.
+
+On our strict zero-overlap external benchmark (`ext_unseen_300`, `N = 271` molecules across `massbank_unseen=106`, `fraghub_unseen=100`, `ext_unseen_np=65`, with MassBank validation molecules withheld from ExtLib):
+- **`0.512` Reproduced Baseline (`P4-0_full_0512`):** `MRR@25 = 0.6495` (`mb=0.7747`, `fh=0.6226`, `np=0.4867`, `non_extlib=0.6141`).
+- **Phase 4 Winning Stack (`P4-2_best_pre_vt`: `0.50*z(vNext-A) + 0.50*z(vNext-B)`, `ENABLE_NPX=False`, `VT_ENABLE=False`):** **`MRR@25 = 0.6843`** (`+0.0348`, `95% CI [+0.0194, +0.0523]`, `p <= 0 = 0.0000`), lifting all three cohorts (`mb=0.8093`, `fh=0.6586`, `np=0.5199`) and non-ExtLib molecules (`0.6379`, `+0.0237`).
+
+Full trial logs and GPU telemetry are recorded in [`results/phase4_trials.json`](./results/phase4_trials.json), [`results/p4_8_final_audit.json`](./results/p4_8_final_audit.json), and [`results/gpu_telemetry_summary.json`](./results/gpu_telemetry_summary.json), and deployed in [`submission.ipynb`](./submission.ipynb).
