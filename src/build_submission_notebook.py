@@ -43,12 +43,11 @@ from pathlib import Path
 INPUT_ROOT = Path('/kaggle/input')
 REQUIRED_SOURCES = [
     ('Competition data', 'enveda-CASMI26-molecule-id-mass-spectra', 'https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra'),
-    ('vNext scorers (A+B)', 'casmi26-vnext-scorers', 'https://www.kaggle.com/datasets/khangtruong1108/casmi26-vnext-scorers'),
-    ('v80 scorer fallback', 'casmi26-scorer-train-v80', 'https://www.kaggle.com/code/popwenman/casmi26-scorer-train-v80'),
+    ('RDKit 2026.3.3 wheel', 'rdkit-2026-3-3-wheel', 'https://www.kaggle.com/datasets/metric/rdkit-2026-3-3-wheel'),
+    ('v80 scorer', 'casmi26-scorer-train-v80', 'https://www.kaggle.com/code/popwenman/casmi26-scorer-train-v80'),
     ('v1 spectrum model', 'casmi-spectrum-model-v1', 'https://www.kaggle.com/datasets/sanpier/casmi-spectrum-model-v1'),
     ('v2 scorer', 'casmi26-scorer-v2-model', 'https://www.kaggle.com/datasets/bgunshui/casmi26-scorer-v2-model'),
     ('x1full scorer', 'casmi-scorer-x1full', 'https://www.kaggle.com/datasets/ishankarnick/casmi-scorer-x1full'),
-    ('v8 scorer', 'casmi26-scorer-v8-model', 'https://www.kaggle.com/datasets/bgunshui/casmi26-scorer-v8-model'),
     ('PubChem popularity prior', 'casmi26-pubchem-popularity-prior', 'https://www.kaggle.com/datasets/dmitriigluzdov/casmi26-pubchem-popularity-prior'),
     ('V4G reproduction assets', 'casmi26-attributed-v4g-reproduction-assets', 'https://www.kaggle.com/datasets/dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets'),
     ('ExtLib GNPS full', 'casmi26-extlib-gnps-full', 'https://www.kaggle.com/datasets/taeyangg4/casmi26-extlib-gnps-full'),
@@ -57,25 +56,78 @@ REQUIRED_SOURCES = [
     ('FR 3-25 ranker', 'casmi26-fr3to25-clean', 'https://www.kaggle.com/datasets/taeyangg4/casmi26-fr3to25-clean'),
     ('NP knowledge table', 'casmi26-natural-product-knowledge-table', 'https://www.kaggle.com/datasets/dmitriigluzdov/casmi26-natural-product-knowledge-table'),
     ('NP panel benchmark', 'casmi26-natural-product-panel-benchmark', 'https://www.kaggle.com/datasets/dmitriigluzdov/casmi26-natural-product-panel-benchmark'),
-    ('VT0 / VTLP / VTPID', 'casmi26-vt0', 'https://www.kaggle.com/datasets/ishankarnick/casmi26-vt0'),
+    ('VT0 (optional; VT_ENABLE=False)', 'casmi26-vt0', 'https://www.kaggle.com/datasets/ishankarnick/casmi26-vt0'),
 ]
+
+
+def _shallow_dirs(root: Path, max_depth: int = 3):
+    found = []
+    stack = [(root, 0)]
+    while stack:
+        cur, depth = stack.pop()
+        if depth >= max_depth:
+            continue
+        try:
+            with os.scandir(cur) as it:
+                for entry in it:
+                    if entry.is_dir(follow_symlinks=False):
+                        found.append(entry.path)
+                        if depth + 1 < max_depth:
+                            stack.append((Path(entry.path), depth + 1))
+        except OSError:
+            pass
+    return found
+
 
 def verify_kaggle_inputs(root=INPUT_ROOT):
     root = Path(root)
     if not root.exists():
         print(f'[verify] input root missing: {root}')
         return {}
-    dirs = [str(p) for p in root.rglob('*') if p.is_dir()]
+    dirs = _shallow_dirs(root, max_depth=3)
     status = {}
     for label, slug, url in REQUIRED_SOURCES:
         found = any(slug in d for d in dirs)
         status[slug] = found
         mark = 'OK' if found else 'MISSING'
-        print(f'  [{mark:<7s}] {label:<28s} ({slug}) -> {url}')
+        print(f'  [{mark:<7s}] {label:<32s} ({slug}) -> {url}')
     return status
+
+
+def _ensure_offline_rdkit(root=INPUT_ROOT):
+    import importlib.metadata
+    import subprocess
+    import sys
+    try:
+        installed = importlib.metadata.version('rdkit')
+    except importlib.metadata.PackageNotFoundError:
+        installed = ''
+    if installed.replace('.03.', '.3.') == '2026.3.3':
+        return
+    root = Path(root)
+    if not root.exists():
+        return
+    tag = f'cp{sys.version_info.major}{sys.version_info.minor}'
+    pat = f'rdkit-2026.3.3-{tag}-*.whl'
+    wheels = []
+    for d in _shallow_dirs(root, max_depth=3):
+        if 'rdkit-2026-3-3-wheel' in d or 'rdkit' in Path(d).name.lower():
+            wheels.extend(sorted(Path(d).glob(pat)))
+    if not wheels:
+        wheels = sorted(root.rglob(pat))
+    if wheels:
+        print(f'[env] Installing offline RDKit wheel: {wheels[0].name}', flush=True)
+        subprocess.check_call(
+            [sys.executable, '-m', 'pip', 'install', '--no-index', '--no-deps', '-q', str(wheels[0])],
+            env={**os.environ, 'PYTHONHASHSEED': '0'},
+        )
+    else:
+        print(f'[env] RDKit 2026.3.3 wheel for {tag} not found under {root}', flush=True)
+
 
 _INPUT_STATUS = verify_kaggle_inputs()
 try:
+    _ensure_offline_rdkit()
     import torch, rdkit
     print(f'[env] torch={torch.__version__} cuda={torch.cuda.is_available()} rdkit={rdkit.__version__}')
 except Exception as _e:
@@ -309,6 +361,7 @@ def main() -> None:
         for c in nb.cells:
             c.pop("id", None)
 
+    nb.metadata.pop("kaggle", None)
     nbformat.validate(nb)
     nbformat.write(nb, OUT_NB)
     print(f"Wrote {OUT_NB} ({len(nb.cells)} cells, {OUT_NB.stat().st_size/1024:.1f} KB)")
