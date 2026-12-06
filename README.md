@@ -114,3 +114,29 @@ On our strict zero-overlap external benchmark (`ext_unseen_300`, `N = 271` molec
 - **Phase 4 Winning Stack (`P4-2_best_pre_vt`: `0.50*z(vNext-A) + 0.50*z(vNext-B)`, `ENABLE_NPX=False`, `VT_ENABLE=False`):** **`MRR@25 = 0.6843`** (`+0.0348`, `95% CI [+0.0194, +0.0523]`, `p <= 0 = 0.0000`), lifting all three cohorts (`mb=0.8093`, `fh=0.6586`, `np=0.5199`) and non-ExtLib molecules (`0.6379`, `+0.0237`).
 
 Full trial logs and GPU telemetry are recorded in [`results/phase4_trials.json`](./results/phase4_trials.json), [`results/p4_8_final_audit.json`](./results/p4_8_final_audit.json), and [`results/gpu_telemetry_summary.json`](./results/gpu_telemetry_summary.json), and deployed in [`submission.ipynb`](./submission.ipynb).
+
+---
+
+## Phase 5: Forensic Public-Notebook Audit & Stratum-Aware Late Reranking (`P5_CombF`, [`submission.ipynb`](./submission.ipynb))
+
+Forensically decompressed, audited (`sha_mismatches=0`), and empirically benchmarked **`xuchentao/casmi26-0524-strat-nobg`** (`0.524` LB), **`banany338/casmi26-v66ag-explained-public-inputs-only`** (`0.522` LB), and the prior repo **`submission.ipynb`** (`0.502` LB) on our strict zero-overlap NP-aware benchmark (`N = 271` molecules, `1,219` MS/MS spectra, `106` true Natural Products, `massbank_no_val` held-out library):
+
+| Pipeline / Reference Notebook | `val_all` MRR@25 | `val_true_np` (`106`) | `ext_unseen_np` (`65`) | `weak` / `nonweak` | Paired Δ vs `0.524` (`p`) |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| `repo_0502` effective (`ENABLE_NPX=False, VT_ENABLE=False`) | `0.6777` *(synthetic skew)* | `0.6583` | `0.5082` | `0.6703 / 0.6825` | Disqualified (silent `vnext` fallback + lost LB biological recall) |
+| `banany338_0522` (`0.522` LB) | `0.6436` | `0.6338` | `0.4702` | `0.6631 / 0.6308` | `-0.0009` (`p = 0.594`) |
+| `xuchentao_0524` (`0.524` LB, chosen base) | `0.6445` | `0.6356` | `0.4728` | `0.6631 / 0.6323` | Reference |
+| **`Phase 5 P5_CombF` ([`submission.ipynb`](./submission.ipynb))** | **`0.6589`** | **`0.6500`** | **`0.4942`** | **`0.6727 / 0.6500`** | **`+0.0145` (`95% CI [+0.0044, +0.0264]`, `p = 0.0035`)** |
+
+### Key Upgrades in [`submission.ipynb`](./submission.ipynb)
+- **Clean, De-Obfuscated Offline Packaging (`1,030,084` B < 1 MB):** Replaced all 21 `_v66ag_lz` cells with readable AST-verified Python (`0` obfuscated cells), added preflight `REQUIRED_SOURCES` / `verify_kaggle_inputs()` dataset checks & offline RDKit installer, and kept compact size via `FROZEN_LZ_B85` + `MODULES_LZ_B85` + `analog_ranker3` tree compression (`SHA-256` verified).
+- **Stratum-Aware Late Reranking (`P5_CombF`):** Eliminated `STRAT`'s destructive rollback on `weak` molecules (`keep1=True` in `ICE+GL` reranks Ranks 2–25 while locking Rank 1, `+0.0096`), replaced `formula_consensus` Overlay on `nonweak` with strict Rank-1-preserving `source_agreement` + `AN2` Rank-2 analog insertion, and added numba-accelerated `frag_rescore` (`lam=0.25`) fallback strictly on GL-uncovered (`< 2` candidates) molecules.
+- **GPU Engineering:** Fork-safe `vt_fpnet_sub.py` CUDA subprocess + post-fork CUDA `VT0` neural reranking, dual-GPU (`cuda:0` ICE / `cuda:1` GL) + 1-GPU sequential fallback with explicit `torch.cuda.empty_cache()`, and `_analog_logits` zero-std guard.
+- **Verification:** Passed `validate_notebook_offline.py` (`passed=True`), `N=271` late-stage notebook parity (`0.6589`, exact `+0.0000` delta vs `P5_CombF`), and full offline `smoke24` E2E (`verify_submission PASSED: 24 molecules, 600 valid unique SMILES`, `val_all=0.6146`, `1,365.3s`).
+
+### Reusable Workspace Agent Skills (`.agents/skills/`)
+- [`kaggle-notebook-audit`](./.agents/skills/kaggle-notebook-audit/SKILL.md) — Lossless lzma/base85 inspection, SHA-256 verification, and Kaggle leakage/architecture auditing (`scripts/audit_kaggle_notebook.py`).
+- [`casmi-zero-leak-eval`](./.agents/skills/casmi-zero-leak-eval/SKILL.md) — Identity-disjoint & MassBank-held-out 2,000-resample paired bootstrap evaluator (`scripts/compare_submissions_bootstrap.py`).
+- [`gpu-telemetry-guard`](./.agents/skills/gpu-telemetry-guard/SKILL.md) — `nvidia-smi` active-window saturation & peak VRAM audit (`scripts/check_gpu_health.py`).
+- [`kaggle-offline-packaging`](./.agents/skills/kaggle-offline-packaging/SKILL.md) — Checks `< 1 MB` source limit, zero obfuscated cells, AST syntax, preflight verification, and zero local paths (`scripts/validate_notebook_offline.py`).
+

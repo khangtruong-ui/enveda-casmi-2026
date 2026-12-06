@@ -325,3 +325,50 @@ Building on Phase 2 (`0.337` Kaggle LB on PR #1), Phase 3 audited high-scoring p
 | `P4-1e` (`0.5*vNextA + 0.5*vNextB`, full post) | `0.6770` | `0.8030` | `0.6468` | `0.5181` | — |
 | **`P4-2_best_pre_vt` (`ENABLE_NPX=False`, `VT_ENABLE=False`)** | **`0.6843`** | **`0.8093`** | **`0.6586`** | **`0.5199`** | **`0.6379`** |
 | **Paired Delta vs `P4-0_full_0512` (95% CI)** | **`+0.0348`** `[+0.0194, +0.0523]` | **`+0.0346`** | **`+0.0360`** | **`+0.0331`** | **`+0.0237`** |
+
+---
+
+## 12. Phase 5: Forensic Verification of Public Notebooks (`0.502` vs `0.522` vs `0.524`) & Stratum-Aware Late Reranking (`P5_CombF`)
+
+### 12.1 Forensic Notebook Comparison (`results/notebook_verification_report.json`)
+All 21 `_v66ag_body` lzma+base85-compressed code cells in both public reference notebooks (`nb_xu_0524.ipynb` and `nb_ba_0522.ipynb`) were losslessly expanded and SHA-256 verified (`sha_mismatches = 0`) using `src/audit_notebooks.py` and `.agents/skills/kaggle-notebook-audit`:
+
+1. **`repo_0502` (Existing repo `submission.ipynb`, `0.502` Public LB — Disqualified as LB base):**
+   - `_discover_vnext_bundles` searched `/kaggle/input` for un-uploaded `vnext_full_a/b` checkpoints and silently fell back to `0.5*v1 + 0.5*v80`.
+   - `ENABLE_NPX=False` and `VT_ENABLE=False` were tuned on a validation panel where ~61% of unseen structures skewed synthetic/non-NP (`fraghub_unseen`), stripping real biological-extract recall (`ext_unseen_np` / `VT0`), and omitted the entire `0.512 -> 0.524` stack (Analog channel, `VT x Analog`, Overlay, `AN2`, `ICE+GL`, `STRAT`).
+   - Consequently it scores high on synthetic-heavy local replay (`val_all=0.6777`, `fraghub_unseen=0.6617`) while underperforming by `-0.022` on Kaggle hidden biological extracts (`0.502` vs `0.524` LB).
+2. **`banany338/casmi26-v66ag-explained-public-inputs-only` (`0.522` Public LB):**
+   - 100% public inputs, zero label leakage, identical through `Cell 33`. However, it contains three regressions relative to `xuchentao_0524`: (a) re-introduces `casmi26-scorer-v2-model` (`0.125`) inside CPU `VT0`; (b) locks Rank 1 in Cell 40 (`ICEGL_KEEP1=True`) even on `nonweak` molecules; and (c) stores `AN2` winners in an **unkeyed global set** `_AN2_SET` (raw SMILES colliding across `molecule_id`) with `AN2_LOSER_TO_END=True` demoting non-AN2 Rank-2 candidates to Rank 25 (`val_all=0.6436`, `val_true_np=0.6338`, `nonweak=0.6308`).
+3. **`xuchentao/casmi26-0524-strat-nobg` (`0.524` Public LB — Chosen Base):**
+   - Reliable, 100% public inputs, zero leakage, clean `nobg` `VT0` (`x1full 0.50 + v80 0.15`). Remaining flaws diagnosed: (a) 21 obfuscated `_v66ag_lz` cells and missing preflight input check; (b) CPU `VT0` FPNet/neural scoring and sequential single-GPU `ICE+GL`; (c) `_analog_logits` divides by zero when reference std is `0`; (d) crude all-or-nothing `STRAT` rollback discarding beneficial `ICE+GL` Ranks 2–25 isomer reranking on `weak` molecules (`-0.0096` loss on `weak`); and (e) unconditional `formula_consensus` Overlay hurting `nonweak` (`-0.0129`).
+
+### 12.2 Zero-Overlap NP-Aware Benchmark (`ext_unseen_300`, `N = 271` / `1,219` spectra, `massbank_no_val`)
+Strict identity-disjoint validation (`106` true natural products: `ext_unseen_np=65`, `massbank_unseen=39`, `fraghub_unseen=2`; strata `weak=107`, `nonweak=164`; with all `1,508` MassBank validation rows removed from MassBank `spectra.parquet`):
+
+| Pipeline | `val_all` | `val_true_np` (`106`) | `val_in_pool` (`194`) | `ext_unseen_np` (`65`) | `ext_c3` (`58`) | `ext_c4` (`77`) | `weak` (`107`) | `nonweak` (`164`) | Paired Δ vs `0.524` (95% CI, `p`) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| `banany338_0522` | `0.6436` | `0.6338` | `0.6588` | `0.4702` | `0.5294` | `0.6052` | `0.6631` | `0.6308` | `-0.0009` (`p=0.594`) |
+| `xuchentao_0524` | `0.6445` | `0.6356` | `0.6627` | `0.4728` | `0.5328` | `0.5986` | `0.6631` | `0.6323` | Reference |
+| `P5_CombE` (`corroborated_challenger`) | `0.6570` | **`0.6520`** | **`0.6793`** | **`0.4983`** | **`0.5623`** | `0.6007` | **`0.6727`** | `0.6467` | `+0.0125` `[+0.0043, +0.0224]` (`p=0.0000`) |
+| **`P5_CombF` (Promoted Final)** | **`0.6589`** | **`0.6500`** | `0.6767` | **`0.4942`** | **`0.5574`** | **`0.6143`** | **`0.6727`** | **`0.6500`** | **`+0.0145` `[+0.0044, +0.0264]` (`p=0.0035`)** |
+
+*Vs `banany338_0522`: `P5_CombF` achieves `+0.0154` `val_all` (`95% CI [+0.0060, +0.0264]`, `p=0.0000`) and `+0.0162` `val_true_np` (`p=0.0120`), winning every single cohort and stratum (`R@1=58.7%`, `R@5=75.3%`, `R@25=85.2%`). Live notebook late-stage execution (`work/full271_nb_parity`) matched `P5_CombF` to exact `0.0000` delta (`val_all=0.6589`, `val_true_np=0.6500`).*
+
+### 12.3 Complete Phase-5 Experimental Ledger & Negative Results (`results/phase5_trials.json`)
+Across `41` documented entries in `results/phase5_trials.json`:
+- **Kept Upgrades:**
+  1. `E1a_weak_keep1_icegl` (`0.6482`, `+0.0038`, `p=0.0005`): On `weak`, retain `submission_pre_overlay.csv` and run `ICE+GL` with Rank-1 locked (`keep1=True`) instead of `STRAT` discarding Ranks 2–25 (`+0.0096` on `weak`).
+  2. `E1d2_nonweak_ov_srcagree` (`0.6545`, `+0.0100`, `p=0.0255`; alternative `E1d_nonweak_ov_corrob` `0.6526`, `+0.0081`): Replace `formula_consensus` Overlay on `nonweak` with strict Rank-1-preserving `source_agreement` (`assert order[0] == 0`), plus `AN2` Rank-2 insertion (`nonweak` only).
+  3. `E2c_frag_gluncov_l0.25` (`0.6451`, `+0.0007`, `p=0.023`; `+0.0007` when added cleanly on top of `CombB -> CombF`, `p=0.0035`): Apply `frag_rescore` (`lam=0.25`, numba-accelerated subformula matching) strictly as a fallback on GL-uncovered (`<2` scored candidates) molecules rather than diluting already-covered `ICE+GL` (`CombC`/`CombD` regressed `-0.0029`/`-0.0026` vs `CombA`/`CombB`).
+- **Discarded Trials (Evidence-Gated):**
+  - `E1b/E1b2` (`an3` on weak: `-0.0001`), `E1c` (keyed AN2 Rank-6 challenger: `true_np -0.0008`), `E1e` (`nonweak keep1=True`: `-0.0015`).
+  - `E2a_N1 / H1N1` GLACIER `[M+NH4]+/[M-H2O+H]+` proxy relabelling (`+0.0000` across all 271 benchmark molecules).
+  - `E3a_v1_v80_x1full_eq`: Promising isolated Stage-2 gain (`+0.0034`), **rejected in full E2E verification (`src/run_phase5_e3a_e2e.py`, with `p5tail` properly applied)** because `P5_E3a_CombF` scored `0.6584` (`-0.0006` vs 2-scorer `P5_CombF=0.6589`) while adding inference runtime.
+  - `E4a_agree_tower` (`+0.0000`) & `E4b_vt_3scorers` (`-0.0001`).
+  - `E5a_weak_free_icegl` (`val_all=0.6602` overall, **rejected** by multi-cohort NP gate because `val_true_np` regressed `-0.0011` and `ext_unseen_np` regressed `-0.0019`), `E5b_weak_conc_r1_t0.02/0.05` (`0` swaps triggered), `E6a` rank decay `k=1.5/2.0` (`-0.0045`/`-0.0084`), `E6b` `AN2_TOP_SHARE=0.35/0.65` (`true_np +0.0000`, `p=0.383`).
+
+### 12.4 Clean Packaging, Agent Skills & GPU Telemetry (`results/gpu_telemetry_summary.json`)
+- **Rebuilt [`submission.ipynb`](./submission.ipynb):** `1,030,084 bytes` (`< 1,048,576 B` Kaggle limit), `34` cells (`32` code, `0` obfuscated `_v66ag_lz` cells, `Cell 1` preflight `REQUIRED_SOURCES` + offline RDKit check), fork-safe pre-fork `vt_fpnet_sub.py` CUDA subprocess + post-fork CUDA VT0 neural reranking, dual-GPU (`cuda:0` ICE / `cuda:1` GL) + 1-GPU sequential fallback, and postflight invariance audit. Passed `validate_notebook_offline.py`, `N=271` late-stage parity (`0.6589`, exact `+0.0000` diff), and full cell-by-cell offline `smoke24` E2E (`1,365.3s`, `verify_submission PASSED: 24 molecules, 600 valid unique SMILES`, `val_all=0.6146`).
+- **Workspace Agent Skills (`.agents/skills/`):** Added `kaggle-notebook-audit`, `casmi-zero-leak-eval`, `gpu-telemetry-guard`, and `kaggle-offline-packaging`.
+- **GPU Telemetry:** Continuous `nvidia-smi` monitoring across `phase5_full271_0524` (`1,037` samples, peak `14,965 MB` VRAM), `phase5_e3a_e2e_clean` (peak `6,022 MB`), `phase5_final_nb_parity271_late` (`active_mean=51.58%`, `p90=95.0%`, `active_le_5pct_frac=0.0208`, peak `9,652 MB`), and `phase5_final_nb_smoke24` (peak `7,619 MB`).
+
