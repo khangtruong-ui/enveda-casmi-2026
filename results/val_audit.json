@@ -1,0 +1,321 @@
+{
+  "lb_concordance": {
+    "points": [
+      {
+        "label": "lineage 01 baseline_0465",
+        "local": 0.4369,
+        "lb": 0.465
+      },
+      {
+        "label": "lineage 02 public_0466",
+        "local": 0.4361,
+        "lb": 0.466
+      },
+      {
+        "label": "lineage 18 before_agree (0.512 nb)",
+        "local": 0.649,
+        "lb": 0.512
+      },
+      {
+        "label": "lineage 19 pre_overlay (0.517 nb)",
+        "local": 0.649,
+        "lb": 0.517
+      },
+      {
+        "label": "lineage 22 pre_strat (0.521 nb)",
+        "local": 0.651,
+        "lb": 0.521
+      },
+      {
+        "label": "xuchentao 0524 final",
+        "local": 0.6445,
+        "lb": 0.524
+      },
+      {
+        "label": "banany338 0522",
+        "local": 0.6436,
+        "lb": 0.522
+      },
+      {
+        "label": "repo PR3/PR4 submission (0.502)",
+        "local": 0.6777,
+        "lb": 0.502
+      },
+      {
+        "label": "repo PR5 P5_CombF (0.520, user-reported)",
+        "local": 0.6589,
+        "lb": 0.52
+      }
+    ],
+    "all": {
+      "n": 9,
+      "spearman": 0.209,
+      "spearman_p": 0.589,
+      "kendall": 0.085
+    },
+    "post_extlib_only": {
+      "n": 7,
+      "spearman": -0.667,
+      "spearman_p": 0.1019,
+      "kendall": -0.488
+    },
+    "post_extlib_pairwise_sign_agreement": "5/20"
+  },
+  "panel": {
+    "n": 271,
+    "by_cohort": {
+      "massbank_unseen": 106,
+      "fraghub_unseen": 100,
+      "ext_unseen_np": 65
+    },
+    "n_spectra": 1219,
+    "matches_recorded_N271": true
+  },
+  "tautomer": {
+    "truth_canonical_ne_raw": 2,
+    "n": 271
+  },
+  "structure_overlap": {
+    "ext_unseen_np": {
+      "n": 65,
+      "in_gnps_extlib": 13,
+      "in_massbank_full": 23,
+      "in_massbank_no_val": 0,
+      "in_fraghub_refs": 11
+    },
+    "fraghub_unseen": {
+      "n": 100,
+      "in_gnps_extlib": 75,
+      "in_massbank_full": 0,
+      "in_massbank_no_val": 0,
+      "in_fraghub_refs": 100
+    },
+    "massbank_unseen": {
+      "n": 106,
+      "in_gnps_extlib": 37,
+      "in_massbank_full": 106,
+      "in_massbank_no_val": 0,
+      "in_fraghub_refs": 11
+    }
+  },
+  "fraghub_val_spectrum_sources": {
+    "Metaboanalyst_POS.csv": 15,
+    "Metaboanalyst_NEG.csv": 18,
+    "ALL_GNPS.json": 144
+  },
+  "clean_subset": {
+    "n": 146,
+    "by_cohort": {
+      "massbank_unseen": 69,
+      "ext_unseen_np": 52,
+      "fraghub_unseen": 25
+    },
+    "note": "molecules whose truth ik14 is NOT in GNPS ExtLib or massbank_no_val; score late-stage changes on these"
+  },
+  "extlib_emulation": {
+    "ext_unseen_np": {
+      "n": 65,
+      "truth_in_lib": 13,
+      "hit_any_tau80": 16,
+      "hit_truth_tau80": 12,
+      "hit_wrong_tau80": 4,
+      "hit_truth_cos_ge_0p99": 11,
+      "src_of_truth_hits": {
+        "gnps:massbank:MassBank:Qingdao_University": 8,
+        "gnps:gnps2:TUEBINGEN-NATURAL-PRODUCT-COLLECTION": 2,
+        "gnps:gnps2:GNPS-LIBRARY": 1,
+        "gnps:ms2deepscore:negative_training_spectra": 1
+      },
+      "truth_in_lib_frac": 0.2,
+      "hit_any_tau80_frac": 0.2462,
+      "hit_truth_tau80_frac": 0.1846,
+      "hit_wrong_tau80_frac": 0.0615,
+      "hit_truth_cos_ge_0p99_frac": 0.1692
+    },
+    "fraghub_unseen": {
+      "n": 100,
+      "truth_in_lib": 75,
+      "hit_any_tau80": 75,
+      "hit_truth_tau80": 54,
+      "hit_wrong_tau80": 21,
+      "hit_truth_cos_ge_0p99": 50,
+      "src_of_truth_hits": {
+        "gnps:MULTIPLEX-SYNTHESIS-LIBRARY-ALL": 54
+      },
+      "truth_in_lib_frac": 0.75,
+      "hit_any_tau80_frac": 0.75,
+      "hit_truth_tau80_frac": 0.54,
+      "hit_wrong_tau80_frac": 0.21,
+      "hit_truth_cos_ge_0p99_frac": 0.5
+    },
+    "massbank_unseen": {
+      "n": 106,
+      "truth_in_lib": 37,
+      "hit_any_tau80": 45,
+      "hit_truth_tau80": 33,
+      "hit_wrong_tau80": 12,
+      "hit_truth_cos_ge_0p99": 29,
+      "src_of_truth_hits": {
+        "gnps:massbank:MassBank:EAWAG": 16,
+        "gnps:massbank:MassBank:mFam": 7,
+        "gnps:massbank:MassBank:MLU": 5,
+        "gnps:massbank:MassBank:NILU": 5
+      },
+      "truth_in_lib_frac": 0.3491,
+      "hit_any_tau80_frac": 0.4245,
+      "hit_truth_tau80_frac": 0.3113,
+      "hit_wrong_tau80_frac": 0.1132,
+      "hit_truth_cos_ge_0p99_frac": 0.2736
+    },
+    "val_all": {
+      "n": 271,
+      "truth_in_lib": 125,
+      "hit_any_tau80": 136,
+      "hit_truth_tau80": 99,
+      "hit_wrong_tau80": 37,
+      "hit_truth_cos_ge_0p99": 90,
+      "src_of_truth_hits": {
+        "gnps:MULTIPLEX-SYNTHESIS-LIBRARY-ALL": 54,
+        "gnps:massbank:MassBank:EAWAG": 16,
+        "gnps:massbank:MassBank:Qingdao_University": 8,
+        "gnps:massbank:MassBank:mFam": 7,
+        "gnps:massbank:MassBank:MLU": 5,
+        "gnps:massbank:MassBank:NILU": 5,
+        "gnps:gnps2:TUEBINGEN-NATURAL-PRODUCT-COLLECTION": 2,
+        "gnps:gnps2:GNPS-LIBRARY": 1,
+        "gnps:ms2deepscore:negative_training_spectra": 1
+      },
+      "truth_in_lib_frac": 0.4613,
+      "hit_any_tau80_frac": 0.5018,
+      "hit_truth_tau80_frac": 0.3653,
+      "hit_wrong_tau80_frac": 0.1365,
+      "hit_truth_cos_ge_0p99_frac": 0.3321
+    },
+    "proxy_enveda_np_examples": {
+      "n": 250,
+      "truth_in_lib": 215,
+      "hit_any_tau80": 150,
+      "hit_truth_tau80": 139,
+      "hit_wrong_tau80": 11,
+      "hit_truth_cos_ge_0p99": 0,
+      "src_of_truth_hits": {
+        "massbank": 137,
+        "gnps:MULTIPLEX-SYNTHESIS-LIBRARY-ALL": 2
+      },
+      "truth_in_lib_frac": 0.86,
+      "hit_any_tau80_frac": 0.6,
+      "hit_truth_tau80_frac": 0.556,
+      "hit_wrong_tau80_frac": 0.044,
+      "hit_truth_cos_ge_0p99_frac": 0.0
+    },
+    "proxy_enveda180_sample": {
+      "n": 300,
+      "truth_in_lib": 0,
+      "hit_any_tau80": 1,
+      "hit_truth_tau80": 0,
+      "hit_wrong_tau80": 1,
+      "hit_truth_cos_ge_0p99": 0,
+      "src_of_truth_hits": {},
+      "truth_in_lib_frac": 0.0,
+      "hit_any_tau80_frac": 0.0033,
+      "hit_truth_tau80_frac": 0.0,
+      "hit_wrong_tau80_frac": 0.0033,
+      "hit_truth_cos_ge_0p99_frac": 0.0
+    }
+  },
+  "distribution": {
+    "public_test_parquet": {
+      "n_mols": 400,
+      "n_spectra": 1213,
+      "spectra_per_mol_mean": 3.03,
+      "frac_positive": 0.814,
+      "frac_ce_known": 1.0,
+      "peaks_median": 230.0,
+      "prec_mz_median": 329.2,
+      "top_instruments": {
+        "timsTOF": 1213
+      },
+      "top_adducts": {
+        "[M+H]+": 959,
+        "[M-H]-": 193,
+        "[M+CH2O2-H]-": 31,
+        "[M+Na]+": 22
+      }
+    },
+    "proxy_enveda_np_examples": {
+      "n_mols": 250,
+      "n_spectra": 1177,
+      "spectra_per_mol_mean": 4.71,
+      "frac_positive": 0.674,
+      "frac_ce_known": 1.0,
+      "peaks_median": 142.0,
+      "prec_mz_median": 387.3,
+      "top_instruments": {
+        "timsTOF": 1177
+      },
+      "top_adducts": {
+        "[M+H]+": 569,
+        "[M-H]-": 271,
+        "[M+CH2O2-H]-": 105,
+        "[M+NH4]+": 97
+      }
+    },
+    "val/ext_unseen_np": {
+      "n_mols": 65,
+      "n_spectra": 81,
+      "spectra_per_mol_mean": 1.25,
+      "frac_positive": 0.704,
+      "frac_ce_known": 0.21,
+      "peaks_median": 46.0,
+      "prec_mz_median": 350.2,
+      "top_instruments": {
+        "Orbitrap": 56,
+        "QTOF": 16,
+        "unknown": 7,
+        "Ion trap": 2
+      },
+      "top_adducts": {
+        "[M+H]+": 48,
+        "[M-H]-": 22,
+        "[M+NH4]+": 7,
+        "[M+Na]+": 2
+      }
+    },
+    "val/fraghub_unseen": {
+      "n_mols": 100,
+      "n_spectra": 177,
+      "spectra_per_mol_mean": 1.77,
+      "frac_positive": 0.898,
+      "frac_ce_known": 0.0,
+      "peaks_median": 32.0,
+      "prec_mz_median": 360.2,
+      "top_instruments": {
+        "QTOF(assumed)": 177
+      },
+      "top_adducts": {
+        "[M+H]+": 159,
+        "[M-H]-": 18
+      }
+    },
+    "val/massbank_unseen": {
+      "n_mols": 106,
+      "n_spectra": 961,
+      "spectra_per_mol_mean": 9.07,
+      "frac_positive": 0.8,
+      "frac_ce_known": 0.0,
+      "peaks_median": 19.0,
+      "prec_mz_median": 351.2,
+      "top_instruments": {
+        "LC-ESI-QTOF": 485,
+        "LC-ESI-QFT": 459,
+        "ESI-TOF": 14,
+        "GC-APCI-QTOF": 3
+      },
+      "top_adducts": {
+        "[M+H]+": 769,
+        "[M-H]-": 192
+      }
+    }
+  },
+  "elapsed_s": 87.4
+}
