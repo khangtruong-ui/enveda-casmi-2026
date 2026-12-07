@@ -2,7 +2,7 @@
 
 A modular multi-stage **dual-engine retrieve, forward-simulate, and multi-layer rerank** pipeline for Kaggle's [Enveda CASMI 2026](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra) (`MRR@25`), validated on leak-free identity-disjoint and 100%-unseen multi-library benchmarks (`2× NVIDIA Tesla T4`).
 
-> ⚠️ **Validation audit (2026-12-07, [`results/VAL_AUDIT.md`](./results/VAL_AUDIT.md)):** the `ext_unseen_300` panel (N=271) behind the PR #3–#5 gains is **not** leak-free. 33% of its molecules have an identical spectrum in the unfiltered GNPS ExtLib, and 0% are timsTOF. Its `val_all` anti-correlates with the Public LB (post-ExtLib Spearman −0.67): `P5_CombF` scored +0.0145 locally but **0.520 LB** against the 0.524 base. Treat the local numbers below as library-lookup-inflated.
+> ⚠️ **Validation audit (2026-12-07, [`results/VAL_AUDIT.md`](./results/VAL_AUDIT.md)):** the `ext_unseen_300` panel (N=271) behind the PR #3–#5 gains is **not** leak-free. 33% of its molecules have an identical spectrum in the unfiltered GNPS ExtLib, and 0% are timsTOF. Its `val_all` shows no evidence of tracking the Public LB (post-ExtLib Spearman −0.67, p ≈ 0.10): `P5_CombF` scored +0.0145 locally but **0.520 LB** against the 0.524 base. Treat the local numbers below as library-lookup-inflated.
 
 👉 **Full technical write-up, equations, failures/pivots, error analysis, and GPU telemetry:** [METHODOLOGY.md](./METHODOLOGY.md)
 

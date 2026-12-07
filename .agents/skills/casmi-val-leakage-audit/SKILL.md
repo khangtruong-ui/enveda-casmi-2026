@@ -10,7 +10,7 @@ description: >-
 # CASMI Validation Leakage & LB-Concordance Audit
 
 Background: the 2026-12 audit (`results/VAL_AUDIT.md`) found the `ext_unseen_300` panel used in
-PR #3–#5 anti-correlates with the Public LB (post-ExtLib Spearman −0.67). The causes:
+PR #3–#5 shows no evidence of tracking the Public LB (post-ExtLib Spearman −0.67, p ≈ 0.10, n = 7). The causes:
 - 33% of the panel has an identical spectrum (cos ≥ 0.99) in the unfiltered GNPS ExtLib;
 - 0% of the panel is timsTOF;
 - there was heavy multiple-comparison selection on about 146 movable molecules.
@@ -27,8 +27,8 @@ local library). It also writes a rebuilt GT parquet into `--data`.
 
 ## Checklist for ANY validation panel
 1. **Library overlap:** check truth ik14 (raw and canonical) against **every** library searched at inference: GNPS ExtLib Source A, MassBank, ExtLib2, VT parent IDs, and pool metadata. Scrubbing only one library is not enough, because GNPS re-hosts MassBank and FragHub aggregates GNPS.
-2. **Duplicate spectra:** report the fraction of panel molecules with a correct library hit at cosine ≥ 0.99. It should be about 0, matching the enveda-180 proxy.
-3. **Proxy comparison:** compare ExtLib hit rates against `enveda-180` (hidden-test family, 0% hits) and `enveda-np-examples`.
+2. **Duplicate spectra (the key statistic):** report the fraction of panel molecules with a correct library hit at cosine ≥ 0.99. New measurements give about 0%; both timsTOF proxies give 0%. Scrub those library spectra (realistic scrub) rather than whole ik14s, because 0.80–0.99 cross-instrument hits are legitimate.
+3. **Proxy comparison:** use `enveda-np-examples` (legitimate 0.80–0.99 MassBank hits, 55.6%) to judge ExtLib's real value. The `enveda-180` 0% is close to circular, because the GNPS ExtLib is about 97% train-disjoint by construction.
 4. **Distribution:** compare instrument (test is 100% timsTOF), CE availability, peaks per spectrum, and spectra per molecule.
-5. **LB concordance:** a panel must rank known public-LB pipelines in LB order before you trust it. Update `LB_POINTS` in the script whenever a new LB score arrives.
+5. **LB concordance:** a panel must rank known public-LB pipelines in LB order before you trust it. Remember that n is small and the points are non-independent, so report p-values and don't overclaim. Update `LB_POINTS` in the script whenever a new LB score arrives.
 6. **Selection:** report how many variants were tried and how many molecules changed. Treat changes under about ±0.01 on panels of a few hundred molecules as noise unless they replicate on an independent panel.
