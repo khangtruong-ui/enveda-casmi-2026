@@ -9,6 +9,8 @@ description: >-
 
 # CASMI Zero-Leak Evaluation
 
+> **WARNING (2026-12-07 audit):** `ext_unseen_300` is **not** zero-leak. The GNPS ExtLib was never scrubbed, and local `val_all` anti-correlates with the Public LB. Run the `casmi-val-leakage-audit` skill first, and report the clean subset (`results/val_clean_subset_ids.json`). See `results/VAL_AUDIT.md` and traps 6–9 in `references/leakage_traps.md`.
+
 Evaluate any CASMI 2026 pipeline output strictly on unseen molecules with canonical tautomer-free `inchikey14` deduplication and paired-bootstrap statistical testing.
 
 ## Steps
