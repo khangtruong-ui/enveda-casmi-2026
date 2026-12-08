@@ -7,12 +7,21 @@
     "id": "P6-0_0531_base",
     "source": "sanpier/casmi26-lb-0-531-neural-rank-1-swap (V1 scored 0.531; code sha256 07632c133d39...)",
     "lineage": [
-      ["jnliang e160 (6-model KEEP1 isomer fusion + STRAT)", 0.526],
-      ["+ analog TOP_NEIGHBOURS 8 -> 12 (yunlong / dennis6886)", 0.527],
-      ["+ neural rank-1 swap on ICE-blind lists, cap 15 (sanpier)", 0.531]
+      [
+        "jnliang e160 (6-model KEEP1 isomer fusion + STRAT)",
+        0.526
+      ],
+      [
+        "+ analog TOP_NEIGHBOURS 8 -> 12 (yunlong / dennis6886)",
+        0.527
+      ],
+      [
+        "+ neural rank-1 swap on ICE-blind lists, cap 15 (sanpier)",
+        0.531
+      ]
     ],
     "public_lb": 0.531,
-    "repo_previous_lb": 0.520,
+    "repo_previous_lb": 0.52,
     "delta_vs_repo_previous": 0.011,
     "repo_form": "submission.ipynb = base with the swap cell patched to C2_ARMS={'a': 15} (byte-identical output to the scored cell, src/test_phase6_swap.py) + a report-only preflight cell"
   },
@@ -23,8 +32,8 @@
       "change": "swap arm a (ICE-blind lists) cap 15 -> 30",
       "hypothesis": "If the 4-scorer agreement keeps >50% precision beyond the top-15 margins, more swaps add score (dose-response check of the +0.004 that the cap-15 swap gave).",
       "scale": "full hidden-test LB rerun",
-      "public_lb": "pending",
-      "outcome": "pending"
+      "public_lb": "not submitted",
+      "outcome": "deprioritised 2026-12-08 04:03 UTC: Kaggle's multi-day GPU queue outage (sessions QUEUED > 2.5 h, max 2 batch sessions incl. queued) left room for 2 arms only. The kernel was deleted to free its slot for S2, because the same knob is already measured publicly (listenj/casmi26-s2cap30 = cap 30, banany338 = cap 20) while arm b is untested anywhere."
     },
     {
       "id": "P6-S2_a15b15",
@@ -32,7 +41,7 @@
       "change": "keep arm a cap 15; add arm b (ICE-covered lists, all 4 neural scorers agree AND e160 6-model fused margin > 0) cap 15, never on the STRAT weak group",
       "hypothesis": "KEEP1 locks rank 1 on ICE-covered lists even when all six fusion members prefer a same-formula isomer. Outside the weak group the answer is usually in the top 2 (ishankarnick probes), so an agreed swap there is cheap when wrong (1 -> 0.5) and gains when right (0.5 -> 1). The weak group is excluded because STRAT showed that late re-rankers hurt it.",
       "scale": "full hidden-test LB rerun",
-      "public_lb": "pending",
+      "public_lb": "pending (commit run queued at Kaggle)",
       "outcome": "pending"
     },
     {
@@ -41,7 +50,7 @@
       "change": "S1 + S2 combined (arm a cap 30, arm b cap 15 non-weak)",
       "hypothesis": "Completes the 2x2 factorial (a-cap 15/30 x b off/on) with the known 0.531 corner; additive if both components help.",
       "scale": "full hidden-test LB rerun",
-      "public_lb": "pending",
+      "public_lb": "pending (commit run queued at Kaggle)",
       "outcome": "pending"
     }
   ],
@@ -57,5 +66,24 @@
     "listenj/casmi26-s2cap8, listenj/casmi26-s2cap30": "same knob as S1 (cap 8 / 30), scores not public",
     "swx7ppj/casmi26-e1-multispectrum-adjudication-541": "replaces the swap with a multispectrum adjudication on the 0.527 base; '541' is in the title only, no verified score, not adopted",
     "guiwuer/casmi26-kz550apex-sov": "an older 0.509/0.508 ensemble lineage; not relevant"
+  },
+  "kaggle_queue_mitigation": {
+    "symptom": "pushed GPU commit runs stay KernelWorkerStatus.QUEUED for hours (Kaggle-side bug, reported persisting for days)",
+    "tried": {
+      "quick_save_submit": "kaggle kernels push --no-run then competitions submit -v: rejected (HTTP 400). A submission needs a version that ran and wrote output.",
+      "accelerator_switch": "--accelerator NvidiaTeslaP100 is retired and maps to the same T4 queue: no effect.",
+      "commit_fast_mode": "COMMIT_MODE='fast' not used: the e160/STRAT/swap cells assert on stage files in commit runs, so a fast commit would likely fail.",
+      "cancel_api": "ApiCancelKernelSessionRequest exists in kagglesdk, but no public response exposes the session id.",
+      "slot_reallocation": "deleted the never-run S1 kernel (frees its queued slot) and pushed S2 instead"
+    },
+    "local_run_attempt": "2026-12-08 04:10-07:20 UTC: tried to reproduce the commit smoke run locally by mirroring /kaggle/input. Abandoned: dmitriigluzdov/casmi26-pubchem-popularity-prior is > 20 GB zipped (the dataset file listing is paginated and showed ~0 GB), which with unzip space exceeds this 32 GB instance. dmitriigluzdov/casmi26-fold-safe-fpnet also failed to download. No local end-to-end result."
+  },
+  "handoff": {
+    "status_at_handoff": "S2 (v3) and S3 (v1) commit runs still QUEUED on Kaggle at 07:20 UTC",
+    "submit_when_complete": [
+      "kaggle competitions submit enveda-CASMI26-molecule-id-mass-spectra -k khangtruong1108/casmi26-p6-s2-swap-a15-b15 -v 3 -f submission.csv -m \"P6-S2 a15+b15\"",
+      "kaggle competitions submit enveda-CASMI26-molecule-id-mass-spectra -k khangtruong1108/casmi26-p6-s3-swap-a30-b15 -v 1 -f submission.csv -m \"P6-S3 a30+b15\""
+    ],
+    "decision_rule": "adopt an arm into submission.ipynb only if it beats 0.531 by >= 0.004 (one molecule); otherwise keep C2_ARMS={\"a\": 15}"
   }
 }

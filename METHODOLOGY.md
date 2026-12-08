@@ -409,3 +409,12 @@ Robustness: an error in arm b during the scoring rerun drops only arm b (arm a s
 
 ### 13.4 Negative result: the visible test cannot validate late stages
 All 400 visible test molecules map to a unique `enveda-180` train structure (spectral cosine ≥ 0.95, 0 ambiguous). That suggests a free check of the swap. It isn't one. On the 12 molecules that the commit run processes, the early `baseline_submission.csv` has the truth at rank 1 for 11/12, but the final list scores MRR 0.06. The production pools exclude train structures, because the hidden test is novel, so the visible set cannot be ranked correctly by design and says nothing about a late re-ranker.
+
+### 13.5 Execution status (Kaggle queue outage)
+Kaggle's GPU queue held every pushed commit run in `QUEUED` for hours, a Kaggle-side problem that has persisted for days. A code submission needs a version that has *run*, so the three arms could not be submitted inside the session. Mitigations tried are logged in `results/phase6_trials.json` (`kaggle_queue_mitigation`):
+- Quick Save + submit: rejected with HTTP 400.
+- P100 accelerator: retired, mapped back to the same T4 queue.
+- `COMMIT_MODE='fast'`: not used, because late cells assert on stage files.
+- Slot reallocation: S1 was dropped. Its knob, cap 30, is already measured publicly by `listenj/casmi26-s2cap30`.
+
+A local reproduction failed on disk: the PubChem prior is over 20 GB zipped. At hand-off, S2 (`casmi26-p6-s2-swap-a15-b15` v3) and S3 (`casmi26-p6-s3-swap-a30-b15` v1) are queued. Submit each once its commit completes. Adopt an arm only if it beats 0.531 by ≥ 0.004.
