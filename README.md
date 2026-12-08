@@ -143,4 +143,6 @@ Forensically decompressed, audited (`sha_mismatches=0`), and empirically benchma
 - [`casmi-zero-leak-eval`](./.agents/skills/casmi-zero-leak-eval/SKILL.md) — Identity-disjoint & MassBank-held-out 2,000-resample paired bootstrap evaluator (`scripts/compare_submissions_bootstrap.py`).
 - [`gpu-telemetry-guard`](./.agents/skills/gpu-telemetry-guard/SKILL.md) — `nvidia-smi` active-window saturation & peak VRAM audit (`scripts/check_gpu_health.py`).
 - [`kaggle-offline-packaging`](./.agents/skills/kaggle-offline-packaging/SKILL.md) — Checks `< 1 MB` source limit, zero obfuscated cells, AST syntax, preflight verification, and zero local paths (`scripts/validate_notebook_offline.py`).
+- [`kaggle-queue-outage`](./.agents/skills/kaggle-queue-outage/SKILL.md) — **Read before any Kaggle push/submit.** Kaggle commits can queue for up to ~12 h (Dec 2026). Agents do not push or submit; the user runs the committed notebooks.
+- [`kaggle-local-mirror-run`](./.agents/skills/kaggle-local-mirror-run/SKILL.md) — Mirror the inputs to `/kaggle/input` and run the notebook on the scoring-rerun path locally. Arms are A/B-tested from one pipeline run (`phase6/scripts/run_local.py`).
 

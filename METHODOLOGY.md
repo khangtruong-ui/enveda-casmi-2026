@@ -417,4 +417,23 @@ Kaggle's GPU queue held every pushed commit run in `QUEUED` for hours, a Kaggle-
 - `COMMIT_MODE='fast'`: not used, because late cells assert on stage files.
 - Slot reallocation: S1 was dropped. Its knob, cap 30, is already measured publicly by `listenj/casmi26-s2cap30`.
 
-A local reproduction failed on disk: the PubChem prior is over 20 GB zipped. At hand-off, S2 (`casmi26-p6-s2-swap-a15-b15` v3) and S3 (`casmi26-p6-s3-swap-a30-b15` v1) are queued. Submit each once its commit completes. Adopt an arm only if it beats 0.531 by ≥ 0.004.
+The first local reproduction failed on disk: the PubChem prior is over 20 GB zipped. S2 and S3 later ended `CANCEL_ACKNOWLEDGED` without running, so **no arm has an LB score**. The queue bug is now treated as persistent (up to ~12 h per commit). Agents do not push or submit (AGENTS.md rule 7, `.agents/skills/kaggle-queue-outage`); the user runs the committed variants. Adopt an arm only if it beats 0.531 by ≥ 0.004.
+
+### 13.6 Local verification of the arms (200 GB instance, `phase6/local_runs/`)
+Inputs (104 GB) were mirrored under `/kaggle/input`. `phase6/scripts/run_local.py` runs `submission.ipynb` in one Jupyter kernel on an N-molecule subset of the visible test. The changed spectrum signature sends the notebook down the **scoring-rerun path** (`IS_RERUN`), which is the path Kaggle scores. The harness snapshots `submission.csv` before the swap cell and replays that cell once per arm (`C2_ARMS`) against the same e160 state. Each variant notebook differs from `submission.ipynb` only in its `C2_ARMS` line, plus the report-only preflight, so these runs cover S1/S2/S3 exactly.
+
+| Run | Molecules | Wall-clock | Result |
+|---|---:|---:|---|
+| 1 | 80 (seed 0) | 54 min | All cells OK. a15/a30/a15b15/a30b15: **no fire, byte-identical**. All 80 lists are library-guarded (`library_max ≥ 0.825`), because the visible molecules are in the libraries. |
+| 2 | same 80 | 53 min | Pre-swap file **byte-identical to run 1** (deterministic). Guarded arms: as run 1. Guard opened (`C2_LIB_GUARD=None`, diagnostic): a fires 1/7, **b has 41/73 lists eligible** (cap 15 binds). Every swap assert passes, and `verify_submission` PASSED. |
+| 3 | 120 new (seed 1, disjoint) | 65 min | Guarded arms: no fire, byte-identical. Guard open, no cap: a 2/5 eligible, **b 65/115 eligible**. |
+
+What this does and does not show:
+- **Shown:** S1/S2/S3 are crash-safe on the rerun path, deterministic, fail-closed (an unfired arm leaves `submission.csv` byte-identical), and when they fire they write valid lists. Arm b finds a 4-scorer-agreed same-formula challenger on **~57 %** of ICE-covered lists, so on the hidden test the b cap of 15 keeps only the top margins.
+- **Not shown: precision.** With the guard open, b's swaps score 4 wins / 0 losses (run 2, cap 15) and 33 / 0 (run 3, all 65). Two reasons make this uninformative. First, before the swap **0 of 200** visible lists have the truth at rank 1 (pools exclude train structures, §13.4), so a swap cannot lose. Second, the neural scorers were trained on `train.parquet`, which contains these enveda-180 spectra, so their agreement is optimistic. **Only the LB can decide S2/S3.**
+
+Engineering findings for reproducers (`phase6/README.md`):
+- The whole-dataset endpoint 404s for `dmitriigluzdov/casmi26-fold-safe-fpnet`, while per-file downloads work.
+- Kaggle CLI 2.x nests per-file downloads one directory too deep: 230 of 237 v4g files and 20 of 129 PubChem-prior files. The v4g MANIFEST check then fails. `fix_input_layout.py` repairs this.
+- The pipeline is CPU-bound: GPU ≤ 5 % in 86–90 % of samples, peak VRAM 11.8 GB, under 15.9 GB of anonymous RAM.
+- Runtime is about 32 min + 0.27 min/molecule on 24 vCPUs, so about 2.1 h for 400, against 6.5–8.8 h on Kaggle's 4 vCPUs.

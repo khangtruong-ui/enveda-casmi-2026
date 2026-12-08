@@ -5,7 +5,8 @@
 # Needs ~110 GB for inputs alone; see phase6/README.md for the full disk budget.
 # Usage: bash phase6/scripts/fetch_kaggle_inputs.sh phase6/base_0531/kernel-metadata.json
 set -u
-META=${1:-phase6/base_0531/kernel-metadata.json}
+HERE=$(dirname "$(realpath "$0")")
+META=$(realpath "${1:-phase6/base_0531/kernel-metadata.json}")
 BIG_GB=${BIG_GB:-2}
 mkdir -p /kaggle/input /kaggle/working && cd /kaggle/input
 C=enveda-CASMI26-molecule-id-mass-spectra; mkdir -p $C
@@ -28,8 +29,19 @@ for d in meta['dataset_sources']:
 PY
   slug=${d#*/}; mkdir -p "$slug"
   if [ "$mode" = whole ]; then
-    kaggle datasets download "$d" -p "$slug" --unzip -q >/dev/null 2>&1 && echo "ok $d" || echo "FAIL $d"
-  else
+    kaggle datasets download "$d" -p "$slug" --unzip -q >/dev/null 2>&1 && echo "ok $d" && continue
+    # The whole-dataset endpoint can 404 while per-file downloads still work (seen 2026-12-08 on
+    # dmitriigluzdov/casmi26-fold-safe-fpnet, listed with size 0), so fall back to file by file.
+    echo "whole-zip FAIL $d -> per file"; mode=perfile
+    files=$(python3 -c "
+from kaggle.api.kaggle_api_extended import KaggleApi
+a=KaggleApi(); a.authenticate(); fs=[]; t=None
+while True:
+    r=a.dataset_list_files('$d', page_token=t, page_size=200); fs+=r.files; t=getattr(r,'next_page_token',None)
+    if not t: break
+print('|'.join(f.name for f in fs))")
+  fi
+  if [ "$mode" = perfile ]; then
     IFS='|' read -ra FS <<< "$files"
     for f in "${FS[@]}"; do
       [ -e "$slug/$f" ] && continue
@@ -37,6 +49,7 @@ PY
       kaggle datasets download "$d" -f "$f" -p "$dir" -q >/dev/null 2>&1 || { echo "FAIL $d/$f"; continue; }
       z="$dir/$(basename "$f").zip"; [ -f "$z" ] && unzip -o -q "$z" -d "$dir" && rm -f "$z"
     done
+    python3 "$HERE/fix_input_layout.py" --fix "$d"   # CLI 2.x can nest per-file downloads one level too deep
     echo "ok $d (per file)"
   fi
 done

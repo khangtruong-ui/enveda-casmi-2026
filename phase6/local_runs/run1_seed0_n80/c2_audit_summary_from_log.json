@@ -1,0 +1,4 @@
+{"note": "run1 audit files were overwritten before archiving; values copied from the printed c2a/c2ab_real_audit.json (last arms a30 and a30b15).",
+ "e160": {"status": "applied", "n_v10_scored": 80, "n_v9_scored": 80, "n_cp_scored": 80, "n_v11_scored": 80, "n_ice_scored": 73, "n_gl_scored": 72, "n_pos_fused": 73, "n_neg_fused": 7, "n_5p_reranked": 80},
+ "stats": {"a": {"lists": 7, "lib_guarded": 7, "eligible": 0, "fired": 0}, "b": {"lists": 73, "lib_guarded": 73, "eligible": 0, "weak_skipped": 0, "fired": 0}},
+ "changed": 0, "reason": "arm a / arm ab: no molecule fired", "submission_pre_swap_md5": "797ee779ffab1267c1a00980f86e3e83"}

@@ -1,0 +1,33 @@
+---
+name: kaggle-local-mirror-run
+description: >-
+  Run a CASMI26 Kaggle submission notebook end-to-end on a rented instance under a local /kaggle mirror,
+  on the scoring-rerun path, and A/B late-stage arms from one pipeline run. Use when Kaggle cannot run
+  kernels (queue outage), or before handing the user a variant notebook to push.
+---
+
+# Local /kaggle mirror run
+
+## Needs
+≥ 200 GB disk (inputs 104 GB), ≥ 12 GB VRAM (peak 11.8 GB seen), ~22 GB RAM is enough. Kaggle creds in `~/.kaggle/kaggle.json`.
+
+## Steps
+1. `pip install kaggle six lightgbm scikit-learn scipy numba matplotlib rdkit seaborn nbclient ipykernel "pandas<3"`
+   (Kaggle's image has seaborn; pandas 3 changes string dtype/CoW semantics → keep < 3).
+2. `bash phase6/scripts/fetch_kaggle_inputs.sh <kernel-metadata.json>` from the repo root (background it; ~25 min).
+   Then check every dataset dir is non-empty (`du -sh /kaggle/input/*`) and run
+   `python phase6/scripts/fix_input_layout.py <owner/slug> ...` (report mode) for each per-file dataset: it must say `missing 0`.
+3. `python phase6/scripts/run_local.py --nb <nb> --n-mol 80 --out <dir> --arms "name={...}" ...`
+   - subset ⇒ signature mismatch ⇒ `IS_RERUN` (the path Kaggle scores); `--exclude <old subset_ids.json>` for disjoint reruns.
+   - arms replay the swap cell from the same kernel state (seconds each); `|VAR=value` overrides are diagnostics only.
+4. Background watcher, not polling: wait on `'ok': False` / `'event': 'end'` in `driver.log` and on
+   **anon** memory (`/sys/fs/cgroup/memory.stat`). `memory.current` includes page cache (the 75 GB PubChem
+   prior inflates it) and gives false alarms.
+5. Verify outputs with `src/verify_submission.py --submission ... --sample <subset sample>`.
+
+## Interpreting
+- Visible-test molecules are library-matched and their structures are excluded from the pools
+  (rank-1 truth 0/200 pre-swap), and the neural scorers saw them in training. A local run proves
+  **execution safety and determinism**, never LB gain. Decisions stay LB-only (results/VAL_AUDIT.md).
+- Do not push/submit the result yourself while the Kaggle queue outage is suspected
+  (`.agents/skills/kaggle-queue-outage`); commit the notebook + metadata and hand off commands.
