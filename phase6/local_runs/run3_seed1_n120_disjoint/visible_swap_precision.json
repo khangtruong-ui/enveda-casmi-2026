@@ -1,0 +1,308 @@
+{
+ "arm_a15": {
+  "lib_guard": 0.825,
+  "stats": {
+   "a": {
+    "lists": 5,
+    "lib_guarded": 5,
+    "eligible": 0,
+    "fired": 0
+   },
+   "b": {
+    "lists": 115,
+    "lib_guarded": 115,
+    "eligible": 0,
+    "fired": 0
+   },
+   "c": {
+    "pre_file": 1,
+    "post_file": 1,
+    "eligible": 0,
+    "fired": 0
+   }
+  },
+  "by_branch": {},
+  "changed": 0,
+  "reason": "arm a: no molecule fired"
+ },
+ "arm_a15b15": {
+  "lib_guard": 0.825,
+  "stats": {
+   "a": {
+    "lists": 5,
+    "lib_guarded": 5,
+    "eligible": 0,
+    "fired": 0
+   },
+   "b": {
+    "lists": 115,
+    "lib_guarded": 115,
+    "eligible": 0,
+    "weak_skipped": 0,
+    "fired": 0
+   },
+   "c": {
+    "pre_file": 1,
+    "post_file": 1,
+    "eligible": 0,
+    "fired": 0
+   }
+  },
+  "by_branch": {},
+  "changed": 0,
+  "reason": "arm ab: no molecule fired"
+ },
+ "arm_a30b15": {
+  "lib_guard": 0.825,
+  "stats": {
+   "a": {
+    "lists": 5,
+    "lib_guarded": 5,
+    "eligible": 0,
+    "fired": 0
+   },
+   "b": {
+    "lists": 115,
+    "lib_guarded": 115,
+    "eligible": 0,
+    "weak_skipped": 0,
+    "fired": 0
+   },
+   "c": {
+    "pre_file": 1,
+    "post_file": 1,
+    "eligible": 0,
+    "fired": 0
+   }
+  },
+  "by_branch": {},
+  "changed": 0,
+  "reason": "arm ab: no molecule fired"
+ },
+ "arm_a_open_all": {
+  "lib_guard": null,
+  "stats": {
+   "a": {
+    "lists": 5,
+    "with_isomer": 5,
+    "eligible": 2,
+    "no_agreement": 3,
+    "fired": 2
+   },
+   "b": {
+    "lists": 115,
+    "with_isomer": 108,
+    "no_agreement": 43,
+    "eligible": 65,
+    "no_isomer": 7,
+    "fired": 25
+   },
+   "c": {
+    "pre_file": 1,
+    "post_file": 1,
+    "eligible": 0,
+    "fired": 0
+   }
+  },
+  "by_branch": {
+   "blind": {
+    "fired": 2,
+    "wins": 0,
+    "losses": 0,
+    "cum_wins": [
+     0,
+     0
+    ],
+    "cum_losses": [
+     0,
+     0
+    ]
+   }
+  },
+  "changed": 2,
+  "reason": null
+ },
+ "arm_b_open_all": {
+  "lib_guard": null,
+  "stats": {
+   "a": {
+    "lists": 5,
+    "with_isomer": 5,
+    "eligible": 2,
+    "no_agreement": 3,
+    "fired": 2
+   },
+   "b": {
+    "lists": 115,
+    "with_isomer": 108,
+    "no_agreement": 43,
+    "eligible": 65,
+    "no_isomer": 7,
+    "weak_skipped": 0,
+    "fired": 65
+   },
+   "c": {
+    "pre_file": 1,
+    "post_file": 1,
+    "eligible": 0,
+    "fired": 0
+   }
+  },
+  "by_branch": {
+   "blind": {
+    "fired": 2,
+    "wins": 0,
+    "losses": 0,
+    "cum_wins": [
+     0,
+     0
+    ],
+    "cum_losses": [
+     0,
+     0
+    ]
+   },
+   "ice+gl": {
+    "fired": 65,
+    "wins": 33,
+    "losses": 0,
+    "cum_wins": [
+     1,
+     1,
+     2,
+     3,
+     4,
+     5,
+     5,
+     6,
+     6,
+     7,
+     7,
+     7,
+     7,
+     8,
+     8,
+     9,
+     9,
+     10,
+     11,
+     11,
+     12,
+     13,
+     14,
+     14,
+     14,
+     15,
+     15,
+     16,
+     16,
+     17,
+     17,
+     18,
+     19,
+     19,
+     20,
+     20,
+     21,
+     22,
+     23,
+     23,
+     24,
+     25,
+     26,
+     26,
+     27,
+     27,
+     27,
+     28,
+     29,
+     30,
+     30,
+     30,
+     31,
+     31,
+     31,
+     32,
+     32,
+     32,
+     32,
+     33,
+     33,
+     33,
+     33,
+     33,
+     33
+    ],
+    "cum_losses": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "changed": 67,
+  "reason": null
+ }
+}

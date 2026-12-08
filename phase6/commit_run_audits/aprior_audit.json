@@ -1,0 +1,22 @@
+{
+  "version": "1.0.1",
+  "status": "applied",
+  "lam": 0.5,
+  "gamma": 1.5,
+  "keep1": true,
+  "n_train": 60000,
+  "train_molecules": 60000,
+  "label_rates": [
+    0.932,
+    0.367,
+    0.057,
+    0.049
+  ],
+  "engine": "lightgbm",
+  "train_s": 110.2,
+  "molecules": 400,
+  "scored": 400,
+  "changed_lists": 12,
+  "top1_changed": 0,
+  "elapsed_s": 114.4
+}

@@ -1,0 +1,138 @@
+{
+ "phase": 6,
+ "date": "2026-12-08",
+ "branch": "exp/phase6-0531-rebase-and-swap-arms",
+ "evidence_policy": "Local panels do not track the public LB (results/VAL_AUDIT.md). Every Phase 6 decision is judged on the public LB only. Hidden test = 400 molecules, ~1/3 public, so one molecule moving rank 2->1 is ~0.004 and +-0.002 is noise.",
+ "base": {
+  "id": "P6-0_0531_base",
+  "source": "sanpier/casmi26-lb-0-531-neural-rank-1-swap (V1 scored 0.531; code sha256 07632c133d39...)",
+  "lineage": [
+   [
+    "jnliang e160 (6-model KEEP1 isomer fusion + STRAT)",
+    0.526
+   ],
+   [
+    "+ analog TOP_NEIGHBOURS 8 -> 12 (yunlong / dennis6886)",
+    0.527
+   ],
+   [
+    "+ neural rank-1 swap on ICE-blind lists, cap 15 (sanpier)",
+    0.531
+   ]
+  ],
+  "public_lb": 0.531,
+  "repo_previous_lb": 0.52,
+  "delta_vs_repo_previous": 0.011,
+  "repo_form": "submission.ipynb = base with the swap cell patched to C2_ARMS={'a': 15} (byte-identical output to the scored cell, src/test_phase6_swap.py) + a report-only preflight cell"
+ },
+ "trials": [
+  {
+   "id": "P6-S1_a30",
+   "kernel": "khangtruong1108/casmi26-p6-s1-swap-a30",
+   "change": "swap arm a (ICE-blind lists) cap 15 -> 30",
+   "hypothesis": "If the 4-scorer agreement keeps >50% precision beyond the top-15 margins, more swaps add score (dose-response check of the +0.004 that the cap-15 swap gave).",
+   "scale": "full hidden-test LB rerun",
+   "public_lb": "not submitted",
+   "outcome": "deprioritised 2026-12-08 04:03 UTC: Kaggle's multi-day GPU queue outage (sessions QUEUED > 2.5 h, max 2 batch sessions incl. queued) left room for 2 arms only. The kernel was deleted to free its slot for S2, because the same knob is already measured publicly (listenj/casmi26-s2cap30 = cap 30, banany338 = cap 20) while arm b is untested anywhere."
+  },
+  {
+   "id": "P6-S2_a15b15",
+   "kernel": "khangtruong1108/casmi26-p6-s2-swap-a15-b15",
+   "change": "keep arm a cap 15; add arm b (ICE-covered lists, all 4 neural scorers agree AND e160 6-model fused margin > 0) cap 15, never on the STRAT weak group",
+   "hypothesis": "KEEP1 locks rank 1 on ICE-covered lists even when all six fusion members prefer a same-formula isomer. Outside the weak group the answer is usually in the top 2 (ishankarnick probes), so an agreed swap there is cheap when wrong (1 -> 0.5) and gains when right (0.5 -> 1). The weak group is excluded because STRAT showed that late re-rankers hurt it.",
+   "scale": "full hidden-test LB rerun",
+   "public_lb": "pending (commit run queued at Kaggle)",
+   "outcome": "pending"
+  },
+  {
+   "id": "P6-S3_a30b15",
+   "kernel": "khangtruong1108/casmi26-p6-s3-swap-a30-b15",
+   "change": "S1 + S2 combined (arm a cap 30, arm b cap 15 non-weak)",
+   "hypothesis": "Completes the 2x2 factorial (a-cap 15/30 x b off/on) with the known 0.531 corner; additive if both components help.",
+   "scale": "full hidden-test LB rerun",
+   "public_lb": "pending (commit run queued at Kaggle)",
+   "outcome": "pending"
+  }
+ ],
+ "local_tests": {
+  "src/test_phase6_swap.py": "PASSED: 5 seeds x {80, 400} synthetic molecules. The patched cell with {'a': 15} writes a byte-identical submission.csv to the scored cell. Arm caps bind at 400 molecules (a15=15, a30=25-30, a15b15=29-30, a30b15=40-45 fires). Arm b never fires on the weak group, arms are disjoint, and every changed row is a pure leader/challenger swap with an unchanged candidate multiset."
+ },
+ "commit_smoke": "superseded: local scoring-rerun runs on 80 + 80 + 120 visible molecules (local_verification_2026_12_08b)",
+ "public_notebooks_reviewed": {
+  "sanpier/casmi26-lb-0-531-neural-rank-1-swap": "adopted as base",
+  "ozertuu/... and mizeroluckygall/casmi26-six-model-fusion-neural-rank-1-swap": "same 0.531 code + a final proof cell",
+  "alexchilton/casmi26-0-527-what-moved-the-board-79-arms": "231-submission LB ledger: of 79 one-knob arms 5 gained > +0.002, 42 fell; gains came from new signals plus guards",
+  "banany338/casmi26-0-531-explained-small-experiments": "tests arm a cap 20 (score pending at review time)",
+  "listenj/casmi26-s2cap8, listenj/casmi26-s2cap30": "same knob as S1 (cap 8 / 30), scores not public",
+  "swx7ppj/casmi26-e1-multispectrum-adjudication-541": "replaces the swap with a multispectrum adjudication on the 0.527 base; '541' is in the title only, no verified score, not adopted",
+  "guiwuer/casmi26-kz550apex-sov": "an older 0.509/0.508 ensemble lineage; not relevant"
+ },
+ "kaggle_queue_mitigation": {
+  "symptom": "pushed GPU commit runs stay KernelWorkerStatus.QUEUED for hours (Kaggle-side bug, reported persisting for days)",
+  "tried": {
+   "quick_save_submit": "kaggle kernels push --no-run then competitions submit -v: rejected (HTTP 400). A submission needs a version that ran and wrote output.",
+   "accelerator_switch": "--accelerator NvidiaTeslaP100 is retired and maps to the same T4 queue: no effect.",
+   "commit_fast_mode": "COMMIT_MODE='fast' not used: the e160/STRAT/swap cells assert on stage files in commit runs, so a fast commit would likely fail.",
+   "cancel_api": "ApiCancelKernelSessionRequest exists in kagglesdk, but no public response exposes the session id.",
+   "slot_reallocation": "deleted the never-run S1 kernel (frees its queued slot) and pushed S2 instead"
+  },
+  "local_run_attempt": "2026-12-08 04:10-07:20 UTC: tried to reproduce the commit smoke run locally by mirroring /kaggle/input. Abandoned: dmitriigluzdov/casmi26-pubchem-popularity-prior is > 20 GB zipped (the dataset file listing is paginated and showed ~0 GB), which with unzip space exceeds this 32 GB instance. dmitriigluzdov/casmi26-fold-safe-fpnet also failed to download. No local end-to-end result."
+ },
+ "handoff": {
+  "status": "2026-12-08 07:55 UTC: S2 and S3 kernels are KernelWorkerStatus.CANCEL_ACKNOWLEDGED (never ran); S1 deleted. No LB score exists for any arm.",
+  "user_runs": "The user pushes/submits from the committed notebooks (agents must not, see .agents/skills/kaggle-queue-outage).",
+  "priority": [
+   "P6-S2 a15+b15 (phase6/variants/S2_a15b15): isolates arm b, the only new signal",
+   "P6-S3 a30+b15 (phase6/variants/S3_a30b15)",
+   "P6-S1 a30 only if listenj/casmi26-s2cap30 (same knob) publishes a gain"
+  ],
+  "push_and_submit": [
+   "kaggle kernels push -p phase6/variants/S2_a15b15",
+   "# after the version finishes RUNNING (not queued):",
+   "kaggle competitions submit enveda-CASMI26-molecule-id-mass-spectra -k khangtruong1108/casmi26-p6-s2-swap-a15-b15 -v <version> -f submission.csv -m \"P6-S2 a15+b15\""
+  ],
+  "adopt_rule": "adopt an arm into submission.ipynb only if it beats 0.531 by >= 0.004 (one molecule)"
+ },
+ "local_verification_2026_12_08b": {
+  "why": "Kaggle indefinite-queue outage (commits QUEUED up to ~12 h; S2/S3 ended CANCEL_ACKNOWLEDGED without running). Agents no longer push/submit (AGENTS.md rule 7, .agents/skills/kaggle-queue-outage); arms are verified locally instead.",
+  "machine": "Vast.ai RTX 3060 12 GB, 24 vCPU, cgroup RAM cap 22.6 GB, 200 GB disk. Inputs 104 GB mirrored by phase6/scripts/fetch_kaggle_inputs.sh in ~25 min.",
+  "fetch_fixes": [
+   "META path was resolved after cd (script read nothing)",
+   "whole-dataset endpoint 404s for dmitriigluzdov/casmi26-fold-safe-fpnet (listed size 0) while per-file works -> per-file fallback",
+   "Kaggle CLI 2.x nested 230/237 per-file v4g files and 20/129 PubChem-prior files one directory too deep -> v4g stage failed 'dataset files differ from MANIFEST.json'; phase6/scripts/fix_input_layout.py repairs it",
+   "local image lacked seaborn (Kaggle image has it); pandas pinned < 3"
+  ],
+  "harness": "phase6/scripts/run_local.py: one Jupyter kernel runs submission.ipynb up to the swap cell on an N-molecule subset of the visible test (signature mismatch -> IS_RERUN scoring path), snapshots submission.csv, then replays the swap cell once per arm with C2_ARMS (and optional diagnostic overrides) against the same e160 state.",
+  "runs": {
+   "run1_seed0_n80": {
+    "minutes": 54.0,
+    "result": "all 42 pre-swap cells OK on the rerun path; arms a15/a30/a15b15/a30b15: no fire, submission byte-identical (fail-closed)",
+    "why_no_fire": "7/7 ICE-blind and 73/73 ICE-covered lists library-guarded (library_max >= 0.825): visible molecules are in the reference libraries"
+   },
+   "run2_seed0_n80": {
+    "minutes": 53.3,
+    "determinism": "submission_pre_swap.csv byte-identical to run1 (md5 797ee779...)",
+    "guarded_arms": "no fire, byte-identical",
+    "guard_open_diagnostic": {
+     "a": "1/7 eligible, fired 1",
+     "b": "41/73 eligible, cap 15 binds, weak_skipped 0",
+     "write_path": "all swap asserts pass; verify_submission PASSED (80 rows x 25 unique valid SMILES)"
+    },
+    "visible_win_loss": {
+     "a15b15_open": "b: 15 fired, 4 wins, 0 losses; a: 1 fired, 0/0"
+    }
+   },
+   "run3_seed1_n120_disjoint": {
+    "minutes": 65.1,
+    "guarded_arms": "a15, a15b15, a30b15: no fire (5/5 + 115/115 library-guarded), byte-identical",
+    "guard_open_all": {
+     "a": "2/5 eligible, 0 wins 0 losses",
+     "b": "65/115 eligible (108 with isomer), all fired: 33 wins, 0 losses; top-15 by margin: 8 wins"
+    }
+   }
+  },
+  "interpretation": "The four arms are crash-safe and deterministic on the scoring-rerun path and fail closed. The visible test CANNOT estimate arm-b precision: (1) pre-swap rank-1 truth is 0/200 (the pools exclude train structures), so a swap can never lose there, and (2) the neural scorers were trained on train.parquet, which contains these enveda-180 spectra, so their agreement is optimistic. Only the public LB can decide S2/S3. The useful quantitative fact is eligibility: ~57% of ICE-covered lists (41/73, 65/115) have a 4-scorer-agreed same-formula challenger, so on the hidden test the b cap of 15 selects only the top margins.",
+  "runtime_scaling": "this box: ~32 min fixed + ~0.27 min/molecule (80 -> 54 min, 120 -> 65 min) => ~2.1 h for 400 with 24 vCPUs; Kaggle T4 (4 vCPU) measured 6.5-8.8 h.",
+  "gpu": "CPU-bound public pipeline: GPU util <= 5% in 86-90% of samples (ICE/GL + neural scorers are short bursts). Peak VRAM 11.2-11.8 GB on a 12 GB card (fits a 15 GB T4). Not remediated: the scored notebook is inherited and LB-verified; refactoring it would be a new untested arm."
+ }
+}

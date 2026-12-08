@@ -4,6 +4,8 @@ A modular multi-stage **dual-engine retrieve, forward-simulate, and multi-layer 
 
 > ⚠️ **Validation audit (2026-12-07, [`results/VAL_AUDIT.md`](./results/VAL_AUDIT.md)):** the `ext_unseen_300` panel (N=271) behind the PR #3–#5 gains is **not** leak-free. 33% of its molecules have an identical spectrum in the unfiltered GNPS ExtLib, and 0% are timsTOF. Its `val_all` shows no evidence of tracking the Public LB (post-ExtLib Spearman −0.67, p ≈ 0.10): `P5_CombF` scored +0.0145 locally but **0.520 LB** against the 0.524 base. Treat the local numbers below as library-lookup-inflated.
 
+> ✅ **Phase 6 (2026-12-08, current [`submission.ipynb`](./submission.ipynb)):** rebased on the public **0.531** pipeline (`sanpier/casmi26-lb-0-531-neural-rank-1-swap`, +0.011 LB over our 0.520). The swap cell is parametrised (`C2_ARMS`) and byte-equivalent to the scored cell (`src/test_phase6_swap.py`). Three swap arms were tested on the **public LB** only, not on a local panel; see [METHODOLOGY §13](./METHODOLOGY.md) and [`results/phase6_trials.json`](./results/phase6_trials.json). All Phase 6 artifacts (0.531 base, pushed variants, reviewed public notebooks, scripts, and the **≥ 200 GB disk** budget for a local end-to-end run) are in [`phase6/`](./phase6/README.md).
+
 👉 **Full technical write-up, equations, failures/pivots, error analysis, and GPU telemetry:** [METHODOLOGY.md](./METHODOLOGY.md)
 
 ## Pipeline Architecture (Phase 3 Production — [`submission.ipynb`](./submission.ipynb))
@@ -141,4 +143,6 @@ Forensically decompressed, audited (`sha_mismatches=0`), and empirically benchma
 - [`casmi-zero-leak-eval`](./.agents/skills/casmi-zero-leak-eval/SKILL.md) — Identity-disjoint & MassBank-held-out 2,000-resample paired bootstrap evaluator (`scripts/compare_submissions_bootstrap.py`).
 - [`gpu-telemetry-guard`](./.agents/skills/gpu-telemetry-guard/SKILL.md) — `nvidia-smi` active-window saturation & peak VRAM audit (`scripts/check_gpu_health.py`).
 - [`kaggle-offline-packaging`](./.agents/skills/kaggle-offline-packaging/SKILL.md) — Checks `< 1 MB` source limit, zero obfuscated cells, AST syntax, preflight verification, and zero local paths (`scripts/validate_notebook_offline.py`).
+- [`kaggle-queue-outage`](./.agents/skills/kaggle-queue-outage/SKILL.md) — **Read before any Kaggle push/submit.** Kaggle commits can queue for up to ~12 h (Dec 2026). Agents do not push or submit; the user runs the committed notebooks.
+- [`kaggle-local-mirror-run`](./.agents/skills/kaggle-local-mirror-run/SKILL.md) — Mirror the inputs to `/kaggle/input` and run the notebook on the scoring-rerun path locally. Arms are A/B-tested from one pipeline run (`phase6/scripts/run_local.py`).
 

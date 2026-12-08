@@ -1,0 +1,5 @@
+arm_a15: [c2a] NO CHANGE (list kept): arm a: no molecule fired
+arm_a15b15: [c2ab] NO CHANGE (list kept): arm ab: no molecule fired
+arm_a30b15: [c2ab] NO CHANGE (list kept): arm ab: no molecule fired
+arm_a_open_all: [c2a] swap written: fires 2
+arm_b_open_all: [c2ab] swap written: fires 67

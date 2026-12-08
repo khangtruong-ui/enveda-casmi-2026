@@ -1,0 +1,53 @@
+{
+ "item": "Stage 7b FR 3-25 fragment re-ranker (taeyangg4/casmi26-fr3to25-clean, ranks 1-2 locked)",
+ "cell_version": "1.0.1",
+ "w": 3.0,
+ "keep": 2,
+ "n_models": 1,
+ "status": "applied",
+ "selftest_pure": {
+  "lock_checks": "passed",
+  "blend_checks": "passed",
+  "max_w": 3.0,
+  "keep": 2
+ },
+ "model": {
+  "models": [
+   {
+    "file": "fr_model.pt",
+    "seed": 20261113,
+    "epoch": 9,
+    "params": 767942
+   }
+  ],
+  "n_models": 1,
+  "code_dir": "/tmp/fr3to25_code_lzp7m9ix"
+ },
+ "assets": "/kaggle/input/datasets/taeyangg4/casmi26-fr3to25-clean",
+ "selftest": {
+  "lock_checks": "passed",
+  "blend_checks": "passed",
+  "max_w": 3.0,
+  "keep": 2,
+  "toy_scores": [
+   [
+    -2.7604,
+    -1.5291,
+    -5.9145
+   ]
+  ]
+ },
+ "load_s": 7.4,
+ "input_sha256": "c704c4356c94e64763888802c47aaffbb3aa861d655c02d5440b64374ec9f20e",
+ "counts": {
+  "feature_errors": 0,
+  "scored": 12,
+  "changed": 12,
+  "moved_candidates": 198,
+  "rank3_changed": 7,
+  "skipped_short_or_empty": 388,
+  "seconds": 3.3
+ },
+ "output_sha256": "6391c85f82fbc74d11faacd27a264bdfa9cd9e4ee24a5ba2f7fbde52ba9e1af7",
+ "total_s": 10.8
+}

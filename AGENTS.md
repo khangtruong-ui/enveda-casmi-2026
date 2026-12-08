@@ -40,6 +40,8 @@ See `METHODOLOGY.md` (especially Section 8) for the detailed error analysis and 
 5. **Study More:** It is possible to look at shared notebooks.
 6. **Validate the validator (2026-12-07 audit, `results/VAL_AUDIT.md`):** the `ext_unseen_300` panel (N=271) used in PR #3–#5 is **not** leak-free. 33% of its molecules have an identical spectrum in the unfiltered GNPS ExtLib. It has no timsTOF spectra, and its `val_all` shows no evidence of tracking the Public LB (post-ExtLib Spearman −0.67, p ≈ 0.10, n = 7). Before trusting a local gain, run `.agents/skills/casmi-val-leakage-audit`. Report the clean subset (`results/val_clean_subset_ids.json`), and check that the panel ranks known LB pipelines in LB order.
 
+7. **Kaggle indefinite-queue outage (Dec 2026, assume it is still active):** Kaggle kernel commits can sit in `QUEUED` for up to ~12 h. **Do not push Kaggle kernels or submit**, and do not wait on Kaggle while the GPU idles. Ship ready-to-push notebooks and commands in the PR, and the user runs them from the pushed commits. Verify locally (`phase6/scripts/fetch_kaggle_inputs.sh` + a local `/kaggle` mirror). See `.agents/skills/kaggle-queue-outage`.
+
 ---
 
 ## 3. Experimental Methodology: Small Experiments Before Real Training

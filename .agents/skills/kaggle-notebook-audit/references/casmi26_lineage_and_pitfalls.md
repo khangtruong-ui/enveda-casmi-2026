@@ -18,3 +18,14 @@
 
 5. **Fork-After-CUDA Deadlock in `vt_runner.py`**
    - Calling `torch.cuda` in the parent process before `multiprocessing.get_context('fork').Pool(...)` deadlocks worker processes. Run pre-fork GPU scoring in an isolated subprocess and initialize CUDA in the parent only after the pool exits.
+
+6. **Public LB lineage after 0.524 (verified 2026-12-08)**
+   - `0.524` STRAT → `0.526` jnliang e160 (six-model KEEP1 isomer fusion) → `0.527` analog `TOP_NEIGHBOURS` 12 → `0.531` sanpier neural rank-1 swap on ICE-blind lists (`C2_ARM='a'`, `C2_CAP=15`).
+   - `alexchilton/casmi26-0-527-what-moved-the-board-79-arms` keeps a 231-submission LB ledger and is the best public evidence on which kinds of change move the board.
+   - Titles are not scores: e.g. `swx7ppj/...-adjudication-541` has no verified 0.541.
+
+7. **Kaggle mechanics**
+   - At most **2 concurrent GPU batch sessions** per account (a third `kernels push` fails), and a code submission is rejected (HTTP 400) until the kernel version's commit run has finished.
+   - Full hidden-test reruns of the 0.531 pipeline take 6.5–8.8 h.
+
+8. **The visible test cannot validate late stages.** All 400 visible molecules are `enveda-180` train structures, which production pools exclude. Final lists therefore miss the truth by design.

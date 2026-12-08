@@ -1,0 +1,25 @@
+{
+  "version": "1.0.1",
+  "status": "applied",
+  "use_tier_b": true,
+  "e180": 182941,
+  "other": 95157,
+  "natural": 483364,
+  "tier_a": 182895,
+  "tier_b": 66525,
+  "tables": [
+    "pool_meta",
+    "natural_products"
+  ],
+  "sets_s": 1.5,
+  "lead_a": 10,
+  "top5_a": 12,
+  "top5_b": 2,
+  "flagged_a": 87,
+  "flagged_b": 11,
+  "unkeyed": 0,
+  "molecules": 400,
+  "changed_lists": 12,
+  "top1_changed": 10,
+  "elapsed_s": 1.7
+}

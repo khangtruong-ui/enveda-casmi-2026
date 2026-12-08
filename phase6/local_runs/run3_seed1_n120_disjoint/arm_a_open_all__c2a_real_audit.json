@@ -1,0 +1,56 @@
+{
+ "arm": "a",
+ "rerun": true,
+ "session_h": 1.083,
+ "cap": 400,
+ "lib_guard": null,
+ "molecules": 120,
+ "e160": {
+  "status": "applied",
+  "n_v10_scored": 120,
+  "n_v9_scored": 120,
+  "n_cp_scored": 120,
+  "n_v11_scored": 120,
+  "n_ice_scored": 115,
+  "n_gl_scored": 115,
+  "n_pos_fused": 115,
+  "n_neg_fused": 5,
+  "n_5p_reranked": 120
+ },
+ "stats": {
+  "a": {
+   "lists": 5,
+   "with_isomer": 5,
+   "eligible": 2,
+   "no_agreement": 3,
+   "fired": 2
+  },
+  "b": {
+   "lists": 115,
+   "with_isomer": 108,
+   "no_agreement": 43,
+   "eligible": 65,
+   "no_isomer": 7,
+   "fired": 25
+  },
+  "c": {
+   "pre_file": 1,
+   "post_file": 1,
+   "eligible": 0,
+   "fired": 0
+  }
+ },
+ "overlap": {
+  "ab": 0,
+  "ac": 0,
+  "bc": 0
+ },
+ "fired_weak": 0,
+ "fired_vt_new": 0,
+ "changed": 2,
+ "written": 2,
+ "fallback_unchanged": false,
+ "reason": null,
+ "seconds": 0.8,
+ "fired_n": 2
+}

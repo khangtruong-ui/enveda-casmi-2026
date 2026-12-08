@@ -1,0 +1,55 @@
+{
+ "arm": "a",
+ "rerun": false,
+ "session_h": 0.811,
+ "cap": 15,
+ "lib_guard": 0.825,
+ "molecules": 400,
+ "e160": {
+  "status": "applied",
+  "n_v10_scored": 12,
+  "n_v9_scored": 12,
+  "n_cp_scored": 12,
+  "n_v11_scored": 12,
+  "n_ice_scored": 11,
+  "n_gl_scored": 11,
+  "n_pos_fused": 11,
+  "n_neg_fused": 1,
+  "n_5p_reranked": 12
+ },
+ "stats": {
+  "a": {
+   "lists": 1,
+   "no_isomer": 1,
+   "eligible": 0,
+   "fired": 0
+  },
+  "b": {
+   "lists": 11,
+   "with_isomer": 10,
+   "eligible": 5,
+   "no_agreement": 5,
+   "no_isomer": 1,
+   "fired": 5
+  },
+  "c": {
+   "pre_file": 1,
+   "post_file": 1,
+   "eligible": 0,
+   "fired": 0
+  }
+ },
+ "overlap": {
+  "ab": 0,
+  "ac": 0,
+  "bc": 0
+ },
+ "fired": [],
+ "fired_weak": 0,
+ "fired_vt_new": 0,
+ "changed": 0,
+ "written": 0,
+ "fallback_unchanged": true,
+ "reason": "arm a: no molecule fired",
+ "seconds": 0.1
+}

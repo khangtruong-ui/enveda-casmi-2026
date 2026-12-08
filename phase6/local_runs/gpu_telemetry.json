@@ -1,0 +1,35 @@
+{
+ "run1": {
+  "minutes": 54.0,
+  "samples": 649,
+  "gpu_util_mean": 5.7,
+  "gpu_util_std": 20.0,
+  "p10": 0,
+  "p50": 0,
+  "p90": 5,
+  "le_5pct_frac": 0.9,
+  "peak_vram_mib": 11185
+ },
+ "run2": {
+  "minutes": 53.3,
+  "samples": 639,
+  "gpu_util_mean": 6.5,
+  "gpu_util_std": 21.9,
+  "p10": 0,
+  "p50": 0,
+  "p90": 7,
+  "le_5pct_frac": 0.9,
+  "peak_vram_mib": 11185
+ },
+ "run3": {
+  "minutes": 65.1,
+  "samples": 781,
+  "gpu_util_mean": 8.4,
+  "gpu_util_std": 23.9,
+  "p10": 0,
+  "p50": 0,
+  "p90": 33,
+  "le_5pct_frac": 0.86,
+  "peak_vram_mib": 11795
+ }
+}
