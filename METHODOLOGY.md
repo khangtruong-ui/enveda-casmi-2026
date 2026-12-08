@@ -372,3 +372,40 @@ Across `41` documented entries in `results/phase5_trials.json`:
 - **Workspace Agent Skills (`.agents/skills/`):** Added `kaggle-notebook-audit`, `casmi-zero-leak-eval`, `gpu-telemetry-guard`, and `kaggle-offline-packaging`.
 - **GPU Telemetry:** Continuous `nvidia-smi` monitoring across `phase5_full271_0524` (`1,037` samples, peak `14,965 MB` VRAM), `phase5_e3a_e2e_clean` (peak `6,022 MB`), `phase5_final_nb_parity271_late` (`active_mean=51.58%`, `p90=95.0%`, `active_le_5pct_frac=0.0208`, peak `9,652 MB`), and `phase5_final_nb_smoke24` (peak `7,619 MB`).
 
+
+## 13. Phase 6: Rebase on the 0.531 Public Pipeline & a Public-LB Factorial on the Neural Rank-1 Swap
+
+### 13.1 Why the method changed
+The PR #6 audit (`results/VAL_AUDIT.md`) showed that `ext_unseen_300` does not track the public LB. Phase 6 therefore makes **no decision from a local panel**. Two facts frame every number below:
+- The hidden test has 400 molecules and about 1/3 of them are public (from the cap comment in the 0.531 swap cell). One molecule moving from rank 2 to rank 1 is therefore about **0.004**, and differences of ±0.002 are noise.
+- alexchilton's public ledger of **231 LB submissions** (`alexchilton/casmi26-0-527-what-moved-the-board-79-arms`) shows that of 79 one-knob arms, 5 gained more than +0.002 and 42 lost. The board moved through **new signals, then guards on where they act** (analog channel → overlay + guarded fusion → KEEP1 → STRAT → 6-model fusion → 12 analog neighbours → neural rank-1 swap).
+
+### 13.2 Base: `sanpier/casmi26-lb-0-531-neural-rank-1-swap` (0.531, +0.011 over our 0.520)
+| Step | Public LB |
+|---|---:|
+| repo PR #5 `P5_CombF` (previous `submission.ipynb`) | 0.520 |
+| jnliang e160: STRAT + KEEP1 + six-model isomer fusion (ICEBERG, GLACIER, V10, V9, V7-CrossPhys, V11) | 0.526 |
+| + analog channel `TOP_NEIGHBOURS` 8 → 12 | 0.527 |
+| + **neural rank-1 swap** on ICE-blind lists (cap 15) | **0.531** |
+
+The swap targets ICE-blind lists, where ICEBERG and GLACIER score no candidate (mostly negative mode). On these lists, a same-formula candidate that **all four** neural scorers rate above the leader becomes rank 1 and the old leader moves to rank 2. Only the 15 lists with the largest agreed z-margin change, and library-matched lists (`library_max ≥ 0.825`) are skipped.
+
+We checked the forks `ozertuu/...-0-531-...` and `mizeroluckygall/casmi26-six-model-fusion-neural-rank-1-swap`: their code cells are identical to sanpier's apart from a final proof cell. `submission.ipynb` is now the 0.531 notebook with two changes:
+1. A **report-only preflight cell** (`REQUIRED_SOURCES`, `verify_kaggle_inputs()`). It never raises, so a mount-layout difference cannot break a scoring rerun.
+2. The swap cell is **parametrised** (`C2_ARMS = {'a': 15}`). `src/test_phase6_swap.py` runs the scored cell and the patched cell on the same synthetic e160 state (5 seeds × 80/400 molecules) and confirms a **byte-identical** `submission.csv`.
+
+The 22 packed cells stay packed. They are lossless lzma/zlib payloads that are SHA-256-checked before `exec`, and unpacking them (cell 5 alone is 529 KB raw) would exceed Kaggle's 1 MB source limit. `python -m src.decode_notebook_cells submission.ipynb <dir>` writes them out readably. `validate_notebook_offline.py --allow-obfuscated` passes: 942,069 B, preflight present, no local paths.
+
+### 13.3 LB factorial on the swap (`src/build_phase6_variants.py`, `results/phase6_trials.json`)
+The swap is the only fresh LB-positive signal, so Phase 6 spends its three submissions on a 2×2 around it. The known corner is a15 / b off = 0.531.
+
+| Arm | Change | Hypothesis | Public LB |
+|---|---|---|---:|
+| P6-S1 | arm a cap 15 → 30 | Dose-response: does the 4-scorer agreement keep > 50 % precision beyond the top-15 margins? | pending |
+| P6-S2 | a15 + **arm b** cap 15 | On ICE-covered lists KEEP1 locks rank 1 even when all four neural scorers and the six-model fused margin prefer a same-formula isomer. Arm b swaps those, **but never on the STRAT weak group**. STRAT exists because late re-rankers hurt that group, and in it the answer is at rank 1 or absent (ishankarnick's probes). | pending |
+| P6-S3 | a30 + b15 | Additivity of S1 and S2 | pending |
+
+Robustness: an error in arm b during the scoring rerun drops only arm b (arm a still writes), and an unavailable weak group drops arm b rather than letting it fire unguarded. Any arm-a error keeps the list byte-identical, as in the scored cell.
+
+### 13.4 Negative result: the visible test cannot validate late stages
+All 400 visible test molecules map to a unique `enveda-180` train structure (spectral cosine ≥ 0.95, 0 ambiguous). That suggests a free check of the swap. It isn't one. On the 12 molecules that the commit run processes, the early `baseline_submission.csv` has the truth at rank 1 for 11/12, but the final list scores MRR 0.06. The production pools exclude train structures, because the hidden test is novel, so the visible set cannot be ranked correctly by design and says nothing about a late re-ranker.

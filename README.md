@@ -4,6 +4,8 @@ A modular multi-stage **dual-engine retrieve, forward-simulate, and multi-layer 
 
 > ⚠️ **Validation audit (2026-12-07, [`results/VAL_AUDIT.md`](./results/VAL_AUDIT.md)):** the `ext_unseen_300` panel (N=271) behind the PR #3–#5 gains is **not** leak-free. 33% of its molecules have an identical spectrum in the unfiltered GNPS ExtLib, and 0% are timsTOF. Its `val_all` shows no evidence of tracking the Public LB (post-ExtLib Spearman −0.67, p ≈ 0.10): `P5_CombF` scored +0.0145 locally but **0.520 LB** against the 0.524 base. Treat the local numbers below as library-lookup-inflated.
 
+> ✅ **Phase 6 (2026-12-08, current [`submission.ipynb`](./submission.ipynb)):** rebased on the public **0.531** pipeline (`sanpier/casmi26-lb-0-531-neural-rank-1-swap`, +0.011 LB over our 0.520). The swap cell is parametrised (`C2_ARMS`) and byte-equivalent to the scored cell (`src/test_phase6_swap.py`). Three swap arms were tested on the **public LB** only, not on a local panel; see [METHODOLOGY §13](./METHODOLOGY.md) and [`results/phase6_trials.json`](./results/phase6_trials.json).
+
 👉 **Full technical write-up, equations, failures/pivots, error analysis, and GPU telemetry:** [METHODOLOGY.md](./METHODOLOGY.md)
 
 ## Pipeline Architecture (Phase 3 Production — [`submission.ipynb`](./submission.ipynb))
