@@ -1,0 +1,6 @@
+{
+  "processed_molecules": 12,
+  "output_molecules": 400,
+  "is_full_run": false,
+  "note": "Baseline file saved after the original Engine2 rank-2 insertion; candidate-specific PubChem promotion fix included."
+}

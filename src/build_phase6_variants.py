@@ -9,7 +9,8 @@ deliberately reverts to their pre-overlay snapshot because late re-rankers hurt 
 `src/test_phase6_swap.py`).
 
 Usage:
-    python -m src.build_phase6_variants --base submission.ipynb --out-dir <dir> --owner <kaggle user>
+    python -m src.build_phase6_variants --base phase6/base_0531/casmi26-lb-0-531-neural-rank-1-swap.ipynb \
+        --meta phase6/base_0531/kernel-metadata.json --out-dir <dir> --owner <kaggle user> [--submission-out submission.ipynb]
 """
 import argparse
 import copy
