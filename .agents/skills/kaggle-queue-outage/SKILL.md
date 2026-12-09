@@ -36,3 +36,9 @@ deleting kernels to free slots did not help.
 ```bash
 kaggle kernels status <owner>/<slug>    # QUEUED for > 30 min => assume the outage is still on
 ```
+
+## Second failure mode: silently missing inputs (found 2026-12-09)
+A 0.531 copy scored 0.519 twice because its Kaggle kernel had 16 of the 23 datasets attached; the pipeline degrades silently. Before
+spending a scarce submission, diff the kernel's `dataset_sources` against `phase6/base_0531/kernel-metadata.json` (read-only:
+`kaggle kernels pull <owner>/<slug> -m`) and run `kaggle-offline-packaging/scripts/check_pinned_inputs.py`. The user can only submit
+notebooks, so inputs must be pinned in the ipynb (see AGENTS.md rule 8).

@@ -125,7 +125,8 @@ def main():
                 for f in WORK.glob('c2*'):
                     f.unlink()
                 src = re.sub(r"^C2_ARMS = \{[^}]*\}", f"C2_ARMS = {arms}", swap_src, count=1, flags=re.M)
-                assert src != swap_src or arms.replace(' ', '') == "{'a':15}", 'C2_ARMS line not found'
+                cur = re.search(r"^C2_ARMS = (\{[^}]*\})", swap_src, flags=re.M)
+                assert src != swap_src or (cur and cur.group(1).replace(' ', '') == arms.replace(' ', '')), 'C2_ARMS line not found'
                 for ov in overrides:                       # e.g. C2_LIB_GUARD=None (diagnostic: open the library guard)
                     var = ov.split('=', 1)[0].strip()
                     src, n = re.subn(rf"^{var} = [^\n#]*", ov.strip() + '  ', src, count=1, flags=re.M)

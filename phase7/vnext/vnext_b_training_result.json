@@ -1,0 +1,21 @@
+{
+  "best_epoch": 30,
+  "best_diagnostic_mrr25": 0.77461,
+  "best_np_holdout_mrr25": 0.70083,
+  "completed_epochs": 30,
+  "wall_seconds": 7198.18,
+  "gpu_telemetry": {
+    "gpu_0": {
+      "n_samples": 1440,
+      "gpu_util_mean": 96.73,
+      "gpu_util_std": 12.08,
+      "gpu_util_p10": 96.0,
+      "gpu_util_p50": 100.0,
+      "gpu_util_p90": 100.0,
+      "gpu_util_le_5pct_frac": 0.0076,
+      "vram_used_mb_peak": 11908.0,
+      "vram_used_mb_mean": 11268.2,
+      "power_draw_w_mean": 137.55
+    }
+  }
+}
