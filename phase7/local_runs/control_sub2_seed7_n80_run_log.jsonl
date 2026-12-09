@@ -1,0 +1,42 @@
+{"event": "start", "nb": "/workspace/p7build/submission_2/submission_2.ipynb", "n_mol": 80, "seed": 7, "swap_cell": 43, "t": 1796786040.7}
+{"event": "cell", "i": 3, "s": 0.0, "ok": true, "t": 1796786041.9}
+{"event": "cell", "i": 4, "s": 0.0, "ok": true, "t": 1796786041.9}
+{"event": "cell", "i": 5, "s": 3.1, "ok": true, "t": 1796786045.0}
+{"event": "cell", "i": 6, "s": 0.0, "ok": true, "t": 1796786045.1}
+{"event": "cell", "i": 7, "s": 0.0, "ok": true, "t": 1796786045.1}
+{"event": "cell", "i": 8, "s": 0.0, "ok": true, "t": 1796786045.1}
+{"event": "cell", "i": 9, "s": 0.2, "ok": true, "t": 1796786045.4}
+{"event": "cell", "i": 10, "s": 0.0, "ok": true, "t": 1796786045.4}
+{"event": "cell", "i": 11, "s": 0.0, "ok": true, "t": 1796786045.4}
+{"event": "cell", "i": 12, "s": 3287.2, "ok": true, "t": 1796789332.7}
+{"event": "cell", "i": 13, "s": 7.0, "ok": true, "t": 1796789339.7}
+{"event": "cell", "i": 14, "s": 0.0, "ok": true, "t": 1796789339.7}
+{"event": "cell", "i": 15, "s": 0.0, "ok": true, "t": 1796789339.7}
+{"event": "cell", "i": 16, "s": 4.2, "ok": true, "t": 1796789344.0}
+{"event": "cell", "i": 17, "s": 0.5, "ok": true, "t": 1796789344.5}
+{"event": "cell", "i": 18, "s": 302.6, "ok": true, "t": 1796789647.1}
+{"event": "cell", "i": 19, "s": 0.2, "ok": true, "t": 1796789647.4}
+{"event": "cell", "i": 20, "s": 33.5, "ok": true, "t": 1796789680.9}
+{"event": "cell", "i": 21, "s": 416.8, "ok": true, "t": 1796790097.7}
+{"event": "cell", "i": 22, "s": 20.9, "ok": true, "t": 1796790118.6}
+{"event": "cell", "i": 23, "s": 118.1, "ok": true, "t": 1796790236.7}
+{"event": "cell", "i": 24, "s": 24.9, "ok": true, "t": 1796790261.6}
+{"event": "cell", "i": 25, "s": 146.1, "ok": true, "t": 1796790407.8}
+{"event": "cell", "i": 26, "s": 107.1, "ok": true, "t": 1796790514.9}
+{"event": "cell", "i": 27, "s": 3.2, "ok": true, "t": 1796790518.2}
+{"event": "cell", "i": 28, "s": 0.0, "ok": true, "t": 1796790518.2}
+{"event": "cell", "i": 29, "s": 0.0, "ok": true, "t": 1796790518.3}
+{"event": "cell", "i": 30, "s": 0.7, "ok": true, "t": 1796790519.0}
+{"event": "cell", "i": 31, "s": 2.4, "ok": true, "t": 1796790521.4}
+{"event": "cell", "i": 32, "s": 0.0, "ok": true, "t": 1796790521.4}
+{"event": "cell", "i": 33, "s": 0.0, "ok": true, "t": 1796790521.5}
+{"event": "cell", "i": 34, "s": 0.3, "ok": true, "t": 1796790521.8}
+{"event": "cell", "i": 35, "s": 151.7, "ok": true, "t": 1796790673.5}
+{"event": "cell", "i": 36, "s": 352.5, "ok": true, "t": 1796791026.1}
+{"event": "cell", "i": 37, "s": 0.1, "ok": true, "t": 1796791026.2}
+{"event": "cell", "i": 38, "s": 0.0, "ok": true, "t": 1796791026.2}
+{"event": "cell", "i": 39, "s": 1784.9, "ok": true, "t": 1796792811.1}
+{"event": "cell", "i": 40, "s": 0.0, "ok": true, "t": 1796792811.1}
+{"event": "cell", "i": 41, "s": 0.0, "ok": true, "t": 1796792811.2}
+{"event": "arm", "name": "a15", "arms": "{'a': 15}", "s": 0.1, "t": 1796792811.4}
+{"event": "end", "t": 1796792814.4}

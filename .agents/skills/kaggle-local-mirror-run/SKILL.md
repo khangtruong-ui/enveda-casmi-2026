@@ -31,3 +31,9 @@ description: >-
   **execution safety and determinism**, never LB gain. Decisions stay LB-only (results/VAL_AUDIT.md).
 - Do not push/submit the result yourself while the Kaggle queue outage is suspected
   (`.agents/skills/kaggle-queue-outage`); commit the notebook + metadata and hand off commands.
+
+## Phase 7 measurements and fixes
+- Check `cat /sys/fs/cgroup/cpu.max` first: the 48 visible cores were a 7.7-core quota here. 80 molecules took 62 min; RDKit-heavy prep is 3x slower than the 24-vCPU Phase 6 box.
+- `run_local.py` arm replay used to assert when the arm equalled the notebook's own `C2_ARMS`; fixed (it now compares with the current line).
+- A finished run leaves `/kaggle/working` intact (pipeline state, `frozen_candidate_evidence.parquet`, ...), so extra scorers can be smoke-tested on it without re-running the pipeline. The next `run_local.py` wipes it.
+- Do not `pkill -f run_local.py` from a Bash tool call: the pattern matches the tool's own shell and kills it.

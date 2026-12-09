@@ -29,3 +29,7 @@
    - Full hidden-test reruns of the 0.531 pipeline take 6.5–8.8 h.
 
 8. **The visible test cannot validate late stages.** All 400 visible molecules are `enveda-180` train structures, which production pools exclude. Final lists therefore miss the truth by design.
+
+9. **Missing scorer datasets degrade silently (0.531 -> 0.519, Phase 7).** The e160 fusion and the swap need jnliang V7-CrossPhys/V7-xinst/V9/V10/V11 and
+   ahmedberatozer ICEBERG/GLACIER; without them the notebook still finishes. Compare `datasetDataSources` with the base's 23 datasets first.
+10. **Unshipped checkpoints (0.502, Phase 4).** vNext-A/B were looked up in a dataset that was never uploaded; the code fell back to v1+v80.

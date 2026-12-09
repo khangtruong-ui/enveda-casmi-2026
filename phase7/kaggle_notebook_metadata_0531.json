@@ -1,0 +1,110 @@
+{
+ "accelerator": "nvidiaTeslaT4",
+ "dataSources": [
+  {
+   "sourceType": "competition",
+   "sourceId": 143318
+  },
+  {
+   "sourceType": "datasetVersion",
+   "sourceId": 19749666
+  },
+  {
+   "sourceType": "datasetVersion",
+   "sourceId": 21146315
+  },
+  {
+   "sourceType": "datasetVersion",
+   "sourceId": 21911692
+  },
+  {
+   "sourceType": "datasetVersion",
+   "sourceId": 21057797
+  },
+  {
+   "sourceType": "datasetVersion",
+   "sourceId": 22161749
+  },
+  {
+   "sourceType": "datasetVersion",
+   "sourceId": 21147023
+  },
+  {
+   "sourceType": "datasetVersion",
+   "sourceId": 21021253
+  },
+  {
+   "sourceType": "datasetVersion",
+   "sourceId": 21320784
+  },
+  {
+   "sourceType": "datasetVersion",
+   "sourceId": 21343139
+  },
+  {
+   "sourceType": "datasetVersion",
+   "sourceId": 23332403
+  },
+  {
+   "sourceType": "datasetVersion",
+   "sourceId": 23361588
+  },
+  {
+   "sourceType": "datasetVersion",
+   "sourceId": 21575357
+  },
+  {
+   "sourceType": "datasetVersion",
+   "sourceId": 23184406
+  },
+  {
+   "sourceType": "datasetVersion",
+   "sourceId": 23179485
+  },
+  {
+   "sourceType": "datasetVersion",
+   "sourceId": 21853724
+  },
+  {
+   "sourceType": "datasetVersion",
+   "sourceId": 21936246
+  },
+  {
+   "sourceType": "datasetVersion",
+   "sourceId": 21948928
+  },
+  {
+   "sourceType": "datasetVersion",
+   "sourceId": 22924944
+  },
+  {
+   "sourceType": "datasetVersion",
+   "sourceId": 20090231
+  },
+  {
+   "sourceType": "datasetVersion",
+   "sourceId": 20016725
+  },
+  {
+   "sourceType": "datasetVersion",
+   "sourceId": 23222573
+  },
+  {
+   "sourceType": "datasetVersion",
+   "sourceId": 21177404
+  },
+  {
+   "sourceType": "datasetVersion",
+   "sourceId": 19518628
+  },
+  {
+   "sourceType": "kernelVersion",
+   "sourceId": 366017954
+  }
+ ],
+ "dockerImageVersionId": 31523,
+ "isInternetEnabled": false,
+ "language": "python",
+ "sourceType": "notebook",
+ "isGpuEnabled": true
+}

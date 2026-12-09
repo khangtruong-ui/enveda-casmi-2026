@@ -42,6 +42,8 @@ See `METHODOLOGY.md` (especially Section 8) for the detailed error analysis and 
 
 7. **Kaggle indefinite-queue outage (Dec 2026, assume it is still active):** Kaggle kernel commits can sit in `QUEUED` for up to ~12 h. **Do not push Kaggle kernels or submit**, and do not wait on Kaggle while the GPU idles. Ship ready-to-push notebooks and commands in the PR, and the user runs them from the pushed commits. Verify locally (`phase6/scripts/fetch_kaggle_inputs.sh` + a local `/kaggle` mirror). See `.agents/skills/kaggle-queue-outage`.
 
+8. **Notebook-only hand-off (Phase 7, 2026-12-09):** the user can only *submit notebooks* and read their public score. They cannot attach extra datasets, read notebook outputs or run anything else. So (a) a shipped notebook may use **only inputs that are pinned inside the `.ipynb`** (`metadata.kaggle.dataSources`, see `phase7/kaggle_notebook_metadata_0531.json`); trained weights that would need a new Kaggle dataset cannot ship, and the API does not expose dataset *version* ids, so a freshly uploaded dataset cannot be pinned; (b) every notebook starts with the **strict pre-flight cell** (`src/build_phase7_notebooks.py`), which raises when an input is missing. A missing input otherwise degrades the 0.531 pipeline silently: the repo's own copy scored **0.519 instead of 0.531** because 7 of 23 inputs were absent (`phase7/README.md`). Check a kernel's `kernel-metadata.json` `dataset_sources` against `phase6/base_0531/kernel-metadata.json` before blaming code. Put any unavoidable manual step at the top of the PR under "Manual steps".
+
 ---
 
 ## 3. Experimental Methodology: Small Experiments Before Real Training
@@ -86,6 +88,7 @@ Erratic GPU utilization (oscillating randomly between `0%` and `100%`) wastes co
 When your best pipeline is validated, you **must produce the submission-ready Kaggle notebook by editing the existing `submission.ipynb`** in the repository root:
 
 1. **Edit `submission.ipynb` Directly:** Do not create a separate duplicate notebook (`submission_v2.ipynb`, etc.); update `submission.ipynb` cleanly so it reflects the final winning architecture, candidate retrieval, feature engineering, ensembling, and post-processing.
+   - *Exception (Phase 7, only when the user asks for several hand-off notebooks):* `submission_1.ipynb` … `submission_N.ipynb`, built by a script (`src/build_phase7_notebooks.py`) from the verified base; `submission.ipynb` is kept equal to the safest one (`submission_1`).
 2. **Offline Kaggle Compatibility:**
    - Ensure the notebook runs end-to-end with **internet disabled** on Kaggle GPU environments, reading strictly from read-only `/kaggle/input/...` paths and writing all artifacts and final output to `/kaggle/working/submission.csv`.
    - Keep dependency requirements explicit at the top cell (e.g., `rdkit`) and avoid hardcoded local paths (like `/root/...` or `/home/dev/...`).

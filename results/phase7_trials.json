@@ -1,0 +1,70 @@
+{
+ "phase": 7,
+ "date": "2026-12-09",
+ "branch": "exp/phase7-input-fix-vnext-factorial",
+ "finding": {
+  "id": "P7-0_input_audit",
+  "result": "khangtruong1108/submission (LB 0.519 twice) had 16/23 datasets; missing jnliang v7-crossphys, v7-xinst, v9, v10, v11 and ahmedberatozer glacier, iceberg. Code identical to the public 0.531 (44/44 cells).",
+  "outcome": "fixed: inputs pinned in the ipynb + strict pre-flight"
+ },
+ "hand_off": {
+  "submission_1": "0.531 verbatim + pinned inputs + strict preflight (expect 0.531)",
+  "submission_2": "arms a15 b15",
+  "submission_3": "arms a30 b15",
+  "submission_4": "arms a15 b30",
+  "public_lb": "not submitted (user submits)",
+  "adopt_rule": "beat submission_1 by >= 0.004 on public LB"
+ },
+ "trials": [
+  {
+   "id": "P7-V1_vnext_retrain_A",
+   "scale": "full training, 40 ep, holdout",
+   "hypothesis": "vNext never reached the LB (checkpoints never uploaded); own from-scratch scorer adds a diverse neural signal",
+   "diag_mrr25": 0.7369,
+   "np_mrr25": 0.6839,
+   "wall_s": 4767,
+   "gpu": {
+    "p50": 98,
+    "le5": 0.0168,
+    "vram_mb": 11836
+   },
+   "outcome": "trained; not shipped"
+  },
+  {
+   "id": "P7-V2_vnext_retrain_B",
+   "scale": "full training, 30 ep, holdout",
+   "diag_mrr25": 0.7746,
+   "np_mrr25": 0.7008,
+   "wall_s": 7198,
+   "gpu": {
+    "p50": 100,
+    "le5": 0.0076,
+    "vram_mb": 11908
+   },
+   "outcome": "trained; not shipped"
+  },
+  {
+   "id": "P7-V3_vnext_scoring_smoke",
+   "scale": "80 molecules on a local pipeline state",
+   "result": "28 s, 0 input failures, per-molecule score rank corr 0.75 vs 0.531 ensemble (visible molecules are train members: not an accuracy measure)",
+   "outcome": "stage works"
+  },
+  {
+   "id": "P7-V4_vnext_in_notebook",
+   "change": "0.5 z(0.531 ens) + 0.25 z(A) + 0.25 z(B) in the primary neural ensemble",
+   "outcome": "discarded as a deliverable: weights need a Kaggle dataset; the version id cannot be pinned via API and the user can only submit notebooks. Code + unit test kept (src/build_phase7_notebooks.py, src/test_phase7_vnext_blend.py)"
+  },
+  {
+   "id": "P7-L1_control_run",
+   "scale": "submission_2 notebook, 80 visible molecules, rerun path",
+   "result": "all cells ok, 3287 s e160 cell, ~62 min total; arm a15 fired 0 (library guard)"
+  },
+  {
+   "id": "P7-L2_final_run",
+   "scale": "submission_3 notebook, 80 molecules (seed 11), arms a15, a15b15, a30b15, a15b30 replayed",
+   "result": "all cells ok; e160 members scored 80/80 (v10,v9,cp,v11), ICE 73, GL 72; guarded arms leave submission.csv byte-identical; guard-open arm a15b30 wrote 35 pure leader/challenger swaps (a 5, b 30); verify_submission PASSED (80 mol, 2000 valid unique SMILES)",
+   "outcome": "execution safety shown; precision NOT shown (visible molecules cannot validate late stages)"
+  }
+ ],
+ "caveat": "No LB score exists for any Phase 7 notebook. Pinned metadata block was not tested against a real GitHub import."
+}

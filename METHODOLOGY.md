@@ -437,3 +437,19 @@ Engineering findings for reproducers (`phase6/README.md`):
 - Kaggle CLI 2.x nests per-file downloads one directory too deep: 230 of 237 v4g files and 20 of 129 PubChem-prior files. The v4g MANIFEST check then fails. `fix_input_layout.py` repairs this.
 - The pipeline is CPU-bound: GPU ≤ 5 % in 86–90 % of samples, peak VRAM 11.8 GB, under 15.9 GB of anonymous RAM.
 - Runtime is about 32 min + 0.27 min/molecule on 24 vCPUs, so about 2.1 h for 400, against 6.5–8.8 h on Kaggle's 4 vCPUs.
+
+---
+
+## 14. Phase 7 (2026-12-09): why the 0.531 rebase scored 0.519, and four notebook-only hand-offs
+
+Full detail, manual steps and decision rules: [`phase7/README.md`](./phase7/README.md); trial ledger: [`results/phase7_trials.json`](./results/phase7_trials.json).
+
+**14.1 Root cause of 0.519.** The Kaggle kernel `khangtruong1108/submission` (versions 4 and 5, both 0.519) carried the 16-dataset input list of an older notebook. The code was identical to the public 0.531 (44/44 cells present in the repo notebook). Missing: jnliang V7-CrossPhys, V7-xinst, V9, V10, V11 (the e160 six-model fusion and the four voters of the neural rank-1 swap) and ahmedberatozer ICEBERG and GLACIER. The pipeline finishes without them, and the Phase 6 pre-flight only printed. Local runs confirm the dependence: with all inputs the e160 cell scores 80/80 molecules with V10, V9, CP and V11.
+
+**14.2 Fix.** All 25 inputs are pinned in `metadata.kaggle.dataSources` of each ipynb (copied from the public 0.531 notebook that ran them), a **strict** pre-flight raises on a missing input, and each `kernel-metadata.json` has the full list. `check_pinned_inputs.py` passes the five new notebooks and fails the old kernel.
+
+**14.3 Hand-off notebooks** (`submission_1..4.ipynb`): control, arm b (cap 15), a30+b15, a15+b30. See `phase7/README.md`. No LB score exists. Public LB noise: one rank-1 flip ≈ 0.0076.
+
+**14.4 vNext retrain (not shipped).** vNext-A/B retrained from scratch (A diag 0.737 / np 0.684, 79 min; B 0.775 / 0.701, 120 min; GPU p50 98-100 %, ≤5 % idle 0.8-1.7 %). The blend into the primary neural ensemble is implemented and unit-tested, but weights would have to be a Kaggle dataset input. The API gives no dataset version id for the pinned block and the user can only submit notebooks, so it was dropped from the deliverables. Phase 4's own screen put the primary-ensemble gain at ≈ +0.004 on a leaky panel.
+
+**14.5 Local verification** (RTX 3060 12 GB, 7.7-core CPU quota, 62-71 min per 80 molecules): see `results/phase7_trials.json` P7-L1/L2. Execution safety only; the visible test is library-matched, so guarded arms fire nothing and the guard-open diagnostic cannot measure precision.
