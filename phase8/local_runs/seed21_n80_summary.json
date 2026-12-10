@@ -1,0 +1,951 @@
+{
+ "run": "/workspace/p8run_seed21",
+ "n_mol": 80,
+ "variants": {
+  "submission_1": {
+   "shipped": {
+    "changed_vs_ctrl": 0,
+    "rank1_vs_ctrl": 0,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [],
+    "dedup": [],
+    "strat": [
+     "[strat] applied: {\"group\": \"weak\", \"snapshot\": \"submission_pre_over {\"group\": \"weak\", \"snapshot\": \"submission_pre_overlay.csv\", \"molecules\": 80, \"weak\": 0, \"picked\": 0, \"changed\": 0, \"rank1_changed\": 0, \"missing\": 0, \"seconds\": 0.0}"
+    ],
+    "swap": [
+     "[c2a] NO CHANGE (list kept): arm a: no molecule fired"
+    ]
+   },
+   "open": {
+    "changed_vs_ctrl": 0,
+    "rank1_vs_ctrl": 0,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [],
+    "dedup": [],
+    "strat": [
+     "[strat] applied: {\"group\": \"weak\", \"snapshot\": \"submission_pre_over {\"group\": \"weak\", \"snapshot\": \"submission_pre_overlay.csv\", \"molecules\": 80, \"weak\": 0, \"picked\": 0, \"changed\": 0, \"rank1_changed\": 0, \"missing\": 0, \"seconds\": 0.0}"
+    ],
+    "swap": [
+     "[c2a] swap written: fires 2 | {\"arm\": \"a\", \"rerun\": true, \"sess {\"arm\": \"a\", \"rerun\": true, \"session_h\": 0.844, \"cap\": 15, \"lib_guard\": null, \"molecules\": 80, \"e160\": {\"status\": \"applied\", \"n_v10_scored\": 80, \"n_v9_scored\": 80, \"n_cp_scored\": 80, \"n_v11_scored\": 80, \"n_ice_scored\": 73, \"n_gl_scored\": 73, \"n_pos_fused\": 73, \"n_neg_fused\": 7, \"n_5p_reranked\": 80}, \"stats\": {\"a\": {\"lists\": 7, \"with_isomer\": 6, \"no_agreement\": 4, \"eligible\": 2, \"no_isomer\": 1, \"fired\": 2}, \"b\": {\"lists\": 73, \"with_isomer\": 71, \"eligible\": 41, \"no_agreement\": 30, \"no_isomer\": 2, \"fired\": 15}, \"c\": {\"pre_file\": 1, \"post_file\": 1, \"eligible\": 0, \"fired\": 0}}, \"overlap\": {\"ab\": 0,"
+    ]
+   },
+   "strict": {
+    "changed_vs_ctrl": 0,
+    "rank1_vs_ctrl": 0,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [],
+    "dedup": [],
+    "strat": [
+     "[strat] applied: {\"group\": \"weak\", \"snapshot\": \"submission_pre_over {\"group\": \"weak\", \"snapshot\": \"submission_pre_overlay.csv\", \"molecules\": 80, \"weak\": 0, \"picked\": 0, \"changed\": 0, \"rank1_changed\": 0, \"missing\": 0, \"seconds\": 0.0}"
+    ],
+    "swap": [
+     "[c2a] commit dry run ok (submission.csv unchanged): would fire  {\"arm\": \"a\", \"rerun\": false, \"session_h\": 0.844, \"cap\": 15, \"lib_guard\": 0.825, \"molecules\": 80, \"e160\": {\"status\": \"applied\", \"n_v10_scored\": 80, \"n_v9_scored\": 80, \"n_cp_scored\": 80, \"n_v11_scored\": 80, \"n_ice_scored\": 73, \"n_gl_scored\": 73, \"n_pos_fused\": 73, \"n_neg_fused\": 7, \"n_5p_reranked\": 80}, \"stats\": {\"a\": {\"lists\": 7, \"with_isomer\": 6, \"no_agreement\": 4, \"eligible\": 2, \"no_isomer\": 1, \"fired\": 2}, \"b\": {\"lists\": 73, \"with_isomer\": 71, \"eligible\": 41, \"no_agreement\": 30, \"no_isomer\": 2, \"fired\": 15}, \"c\": {\"pre_file\": 1, \"post_file\": 1, \"eligible\": 0, \"fired\": 0}}, \"overlap\": {\"ab\": "
+    ]
+   }
+  },
+  "submission_10": {
+   "shipped": {
+    "changed_vs_ctrl": 0,
+    "rank1_vs_ctrl": 0,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [
+     "[p8-unlock] applied: {\"w\": 3.0, \"lib_guard\": 0.825, \"skip_weak\": false, {\"w\": 3.0, \"lib_guard\": 0.825, \"skip_weak\": false, \"rerun\": true, \"stats\": {\"lists\": 80, \"lib_guarded\": 80}, \"changed\": 0, \"from_rank\": {}, \"seconds\": 0.0}"
+    ],
+    "dedup": [],
+    "strat": [],
+    "swap": [
+     "[c2ab] NO CHANGE (list kept): arm ab: no molecule fired"
+    ]
+   },
+   "open": {
+    "changed_vs_ctrl": 44,
+    "rank1_vs_ctrl": 43,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [
+     "[p8-unlock] applied: {\"w\": 3.0, \"lib_guard\": null, \"skip_weak\": false,  {\"w\": 3.0, \"lib_guard\": null, \"skip_weak\": false, \"rerun\": true, \"stats\": {\"lists\": 80, \"eligible\": 38, \"leader_kept\": 39, \"no_isomer\": 3}, \"changed\": 38, \"from_rank\": {\"3\": 14, \"4\": 6, \"2\": 11, \"5\": 5, \"7\": 1, \"6\": 1}, \"seconds\": 0.6}"
+    ],
+    "dedup": [],
+    "strat": [],
+    "swap": [
+     "[c2ab] swap written: fires 12 | {\"arm\": \"ab\", \"rerun\": true, \"s {\"arm\": \"ab\", \"rerun\": true, \"session_h\": 0.847, \"cap\": 400, \"lib_guard\": null, \"molecules\": 80, \"e160\": {\"status\": \"applied\", \"n_v10_scored\": 80, \"n_v9_scored\": 80, \"n_cp_scored\": 80, \"n_v11_scored\": 80, \"n_ice_scored\": 73, \"n_gl_scored\": 73, \"n_pos_fused\": 73, \"n_neg_fused\": 7, \"n_5p_reranked\": 80}, \"stats\": {\"a\": {\"lists\": 7, \"with_isomer\": 6, \"no_agreement\": 5, \"eligible\": 1, \"no_isomer\": 1, \"fired\": 1}, \"b\": {\"lists\": 73, \"with_isomer\": 71, \"no_agreement\": 60, \"eligible\": 11, \"no_isomer\": 2, \"fired\": 11}, \"c\": {\"pre_file\": 1, \"post_file\": 1, \"eligible\": 0, \"fired\": 0}}, \"overlap\": {\"ab\": "
+    ]
+   },
+   "strict": {
+    "changed_vs_ctrl": 0,
+    "rank1_vs_ctrl": 0,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [
+     "[p8-unlock] commit dry run (submission.csv unchanged): {\"w\": 3.0, \"lib_ {\"w\": 3.0, \"lib_guard\": 0.825, \"skip_weak\": false, \"rerun\": false, \"stats\": {\"lists\": 80, \"lib_guarded\": 80}, \"changed\": 0, \"from_rank\": {}, \"seconds\": 0.0}"
+    ],
+    "dedup": [],
+    "strat": [],
+    "swap": [
+     "[c2ab] commit dry run ok (submission.csv unchanged): would fire {\"arm\": \"ab\", \"rerun\": false, \"session_h\": 0.847, \"cap\": 400, \"lib_guard\": 0.825, \"molecules\": 80, \"e160\": {\"status\": \"applied\", \"n_v10_scored\": 80, \"n_v9_scored\": 80, \"n_cp_scored\": 80, \"n_v11_scored\": 80, \"n_ice_scored\": 73, \"n_gl_scored\": 73, \"n_pos_fused\": 73, \"n_neg_fused\": 7, \"n_5p_reranked\": 80}, \"stats\": {\"a\": {\"lists\": 7, \"with_isomer\": 6, \"no_agreement\": 4, \"eligible\": 2, \"no_isomer\": 1, \"fired\": 2}, \"b\": {\"lists\": 73, \"with_isomer\": 71, \"eligible\": 41, \"no_agreement\": 30, \"no_isomer\": 2, \"fired\": 41}, \"c\": {\"pre_file\": 1, \"post_file\": 1, \"eligible\": 0, \"fired\": 0}}, \"overlap\": {\"ab\""
+    ]
+   }
+  },
+  "submission_11": {
+   "shipped": {
+    "changed_vs_ctrl": 43,
+    "rank1_vs_ctrl": 43,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [],
+    "dedup": [],
+    "strat": [
+     "[strat] applied: {\"group\": \"weak\", \"snapshot\": \"submission_pre_over {\"group\": \"weak\", \"snapshot\": \"submission_pre_overlay.csv\", \"molecules\": 80, \"weak\": 0, \"picked\": 0, \"changed\": 0, \"rank1_changed\": 0, \"missing\": 0, \"seconds\": 0.0}"
+    ],
+    "swap": [
+     "[c2ab] swap written: fires 43 | {\"arm\": \"ab\", \"rerun\": true, \"s {\"arm\": \"ab\", \"rerun\": true, \"session_h\": 0.848, \"cap\": 400, \"lib_guard\": null, \"molecules\": 80, \"e160\": {\"status\": \"applied\", \"n_v10_scored\": 80, \"n_v9_scored\": 80, \"n_cp_scored\": 80, \"n_v11_scored\": 80, \"n_ice_scored\": 73, \"n_gl_scored\": 73, \"n_pos_fused\": 73, \"n_neg_fused\": 7, \"n_5p_reranked\": 80}, \"stats\": {\"a\": {\"lists\": 7, \"with_isomer\": 6, \"no_agreement\": 4, \"eligible\": 2, \"no_isomer\": 1, \"fired\": 2}, \"b\": {\"lists\": 73, \"with_isomer\": 71, \"eligible\": 41, \"no_agreement\": 30, \"no_isomer\": 2, \"weak_skipped\": 0, \"fired\": 41}, \"c\": {\"pre_file\": 1, \"post_file\": 1, \"eligible\": 0, \"fired\": 0}},"
+    ]
+   },
+   "open": {
+    "changed_vs_ctrl": 41,
+    "rank1_vs_ctrl": 41,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [],
+    "dedup": [],
+    "strat": [
+     "[strat] applied: {\"group\": \"weak\", \"snapshot\": \"submission_pre_over {\"group\": \"weak\", \"snapshot\": \"submission_pre_overlay.csv\", \"molecules\": 80, \"weak\": 0, \"picked\": 0, \"changed\": 0, \"rank1_changed\": 0, \"missing\": 0, \"seconds\": 0.0}"
+    ],
+    "swap": [
+     "[c2ab] swap written: fires 43 | {\"arm\": \"ab\", \"rerun\": true, \"s {\"arm\": \"ab\", \"rerun\": true, \"session_h\": 0.848, \"cap\": 400, \"lib_guard\": null, \"molecules\": 80, \"e160\": {\"status\": \"applied\", \"n_v10_scored\": 80, \"n_v9_scored\": 80, \"n_cp_scored\": 80, \"n_v11_scored\": 80, \"n_ice_scored\": 73, \"n_gl_scored\": 73, \"n_pos_fused\": 73, \"n_neg_fused\": 7, \"n_5p_reranked\": 80}, \"stats\": {\"a\": {\"lists\": 7, \"with_isomer\": 6, \"no_agreement\": 4, \"eligible\": 2, \"no_isomer\": 1, \"fired\": 2}, \"b\": {\"lists\": 73, \"with_isomer\": 71, \"eligible\": 41, \"no_agreement\": 30, \"no_isomer\": 2, \"weak_skipped\": 0, \"fired\": 41}, \"c\": {\"pre_file\": 1, \"post_file\": 1, \"eligible\": 0, \"fired\": 0}},"
+    ]
+   },
+   "strict": {
+    "changed_vs_ctrl": 0,
+    "rank1_vs_ctrl": 0,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [],
+    "dedup": [],
+    "strat": [
+     "[strat] applied: {\"group\": \"weak\", \"snapshot\": \"submission_pre_over {\"group\": \"weak\", \"snapshot\": \"submission_pre_overlay.csv\", \"molecules\": 80, \"weak\": 0, \"picked\": 0, \"changed\": 0, \"rank1_changed\": 0, \"missing\": 0, \"seconds\": 0.0}"
+    ],
+    "swap": [
+     "[c2ab] commit dry run ok (submission.csv unchanged): would fire {\"arm\": \"ab\", \"rerun\": false, \"session_h\": 0.848, \"cap\": 400, \"lib_guard\": null, \"molecules\": 80, \"e160\": {\"status\": \"applied\", \"n_v10_scored\": 80, \"n_v9_scored\": 80, \"n_cp_scored\": 80, \"n_v11_scored\": 80, \"n_ice_scored\": 73, \"n_gl_scored\": 73, \"n_pos_fused\": 73, \"n_neg_fused\": 7, \"n_5p_reranked\": 80}, \"stats\": {\"a\": {\"lists\": 7, \"with_isomer\": 6, \"no_agreement\": 4, \"eligible\": 2, \"no_isomer\": 1, \"fired\": 2}, \"b\": {\"lists\": 73, \"with_isomer\": 71, \"eligible\": 41, \"no_agreement\": 30, \"no_isomer\": 2, \"weak_skipped\": 0, \"fired\": 41}, \"c\": {\"pre_file\": 1, \"post_file\": 1, \"eligible\": 0, \"fired\": 0}}"
+    ]
+   }
+  },
+  "submission_12": {
+   "shipped": {
+    "changed_vs_ctrl": 0,
+    "rank1_vs_ctrl": 0,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [],
+    "dedup": [
+     "[p8-dedup] applied: {\"rerun\": true, \"shared_leaders\": 0, \"lists_in_sha {\"rerun\": true, \"shared_leaders\": 0, \"lists_in_shared\": 0, \"changed\": 0, \"seconds\": 0.3}"
+    ],
+    "strat": [
+     "[strat] applied: {\"group\": \"weak\", \"snapshot\": \"submission_pre_over {\"group\": \"weak\", \"snapshot\": \"submission_pre_overlay.csv\", \"molecules\": 80, \"weak\": 0, \"picked\": 0, \"changed\": 0, \"rank1_changed\": 0, \"missing\": 0, \"seconds\": 0.0}"
+    ],
+    "swap": [
+     "[c2a] NO CHANGE (list kept): arm a: no molecule fired"
+    ]
+   },
+   "open": {
+    "changed_vs_ctrl": 0,
+    "rank1_vs_ctrl": 0,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [],
+    "dedup": [
+     "[p8-dedup] applied: {\"rerun\": true, \"shared_leaders\": 0, \"lists_in_sha {\"rerun\": true, \"shared_leaders\": 0, \"lists_in_shared\": 0, \"changed\": 0, \"seconds\": 0.3}"
+    ],
+    "strat": [
+     "[strat] applied: {\"group\": \"weak\", \"snapshot\": \"submission_pre_over {\"group\": \"weak\", \"snapshot\": \"submission_pre_overlay.csv\", \"molecules\": 80, \"weak\": 0, \"picked\": 0, \"changed\": 0, \"rank1_changed\": 0, \"missing\": 0, \"seconds\": 0.0}"
+    ],
+    "swap": [
+     "[c2a] swap written: fires 2 | {\"arm\": \"a\", \"rerun\": true, \"sess {\"arm\": \"a\", \"rerun\": true, \"session_h\": 0.848, \"cap\": 15, \"lib_guard\": null, \"molecules\": 80, \"e160\": {\"status\": \"applied\", \"n_v10_scored\": 80, \"n_v9_scored\": 80, \"n_cp_scored\": 80, \"n_v11_scored\": 80, \"n_ice_scored\": 73, \"n_gl_scored\": 73, \"n_pos_fused\": 73, \"n_neg_fused\": 7, \"n_5p_reranked\": 80}, \"stats\": {\"a\": {\"lists\": 7, \"with_isomer\": 6, \"no_agreement\": 4, \"eligible\": 2, \"no_isomer\": 1, \"fired\": 2}, \"b\": {\"lists\": 73, \"with_isomer\": 71, \"eligible\": 41, \"no_agreement\": 30, \"no_isomer\": 2, \"fired\": 15}, \"c\": {\"pre_file\": 1, \"post_file\": 1, \"eligible\": 0, \"fired\": 0}}, \"overlap\": {\"ab\": 0,"
+    ]
+   },
+   "strict": {
+    "changed_vs_ctrl": 0,
+    "rank1_vs_ctrl": 0,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [],
+    "dedup": [
+     "[p8-dedup] commit dry run (submission.csv unchanged): {\"rerun\": false, {\"rerun\": false, \"shared_leaders\": 0, \"lists_in_shared\": 0, \"changed\": 0, \"seconds\": 0.3}"
+    ],
+    "strat": [
+     "[strat] applied: {\"group\": \"weak\", \"snapshot\": \"submission_pre_over {\"group\": \"weak\", \"snapshot\": \"submission_pre_overlay.csv\", \"molecules\": 80, \"weak\": 0, \"picked\": 0, \"changed\": 0, \"rank1_changed\": 0, \"missing\": 0, \"seconds\": 0.0}"
+    ],
+    "swap": [
+     "[c2a] commit dry run ok (submission.csv unchanged): would fire  {\"arm\": \"a\", \"rerun\": false, \"session_h\": 0.849, \"cap\": 15, \"lib_guard\": 0.825, \"molecules\": 80, \"e160\": {\"status\": \"applied\", \"n_v10_scored\": 80, \"n_v9_scored\": 80, \"n_cp_scored\": 80, \"n_v11_scored\": 80, \"n_ice_scored\": 73, \"n_gl_scored\": 73, \"n_pos_fused\": 73, \"n_neg_fused\": 7, \"n_5p_reranked\": 80}, \"stats\": {\"a\": {\"lists\": 7, \"with_isomer\": 6, \"no_agreement\": 4, \"eligible\": 2, \"no_isomer\": 1, \"fired\": 2}, \"b\": {\"lists\": 73, \"with_isomer\": 71, \"eligible\": 41, \"no_agreement\": 30, \"no_isomer\": 2, \"fired\": 15}, \"c\": {\"pre_file\": 1, \"post_file\": 1, \"eligible\": 0, \"fired\": 0}}, \"overlap\": {\"ab\": "
+    ]
+   }
+  },
+  "submission_5": {
+   "shipped": {
+    "changed_vs_ctrl": 0,
+    "rank1_vs_ctrl": 0,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [
+     "[p8-unlock] applied: {\"w\": 1.5, \"lib_guard\": 0.825, \"skip_weak\": true,  {\"w\": 1.5, \"lib_guard\": 0.825, \"skip_weak\": true, \"rerun\": true, \"stats\": {\"lists\": 80, \"lib_guarded\": 80}, \"changed\": 0, \"from_rank\": {}, \"seconds\": 0.0}"
+    ],
+    "dedup": [],
+    "strat": [
+     "[strat] applied: {\"group\": \"weak\", \"snapshot\": \"submission_pre_over {\"group\": \"weak\", \"snapshot\": \"submission_pre_overlay.csv\", \"molecules\": 80, \"weak\": 0, \"picked\": 0, \"changed\": 0, \"rank1_changed\": 0, \"missing\": 0, \"seconds\": 0.0}"
+    ],
+    "swap": [
+     "[c2a] NO CHANGE (list kept): arm a: no molecule fired"
+    ]
+   },
+   "open": {
+    "changed_vs_ctrl": 24,
+    "rank1_vs_ctrl": 24,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [
+     "[p8-unlock] applied: {\"w\": 1.5, \"lib_guard\": null, \"skip_weak\": true, \" {\"w\": 1.5, \"lib_guard\": null, \"skip_weak\": true, \"rerun\": true, \"stats\": {\"lists\": 80, \"leader_kept\": 52, \"eligible\": 25, \"no_isomer\": 3}, \"changed\": 25, \"from_rank\": {\"4\": 5, \"2\": 11, \"5\": 3, \"3\": 6}, \"seconds\": 0.5}"
+    ],
+    "dedup": [],
+    "strat": [
+     "[strat] applied: {\"group\": \"weak\", \"snapshot\": \"submission_pre_over {\"group\": \"weak\", \"snapshot\": \"submission_pre_overlay.csv\", \"molecules\": 80, \"weak\": 0, \"picked\": 0, \"changed\": 0, \"rank1_changed\": 0, \"missing\": 0, \"seconds\": 0.0}"
+    ],
+    "swap": [
+     "[c2a] swap written: fires 1 | {\"arm\": \"a\", \"rerun\": true, \"sess {\"arm\": \"a\", \"rerun\": true, \"session_h\": 0.844, \"cap\": 15, \"lib_guard\": null, \"molecules\": 80, \"e160\": {\"status\": \"applied\", \"n_v10_scored\": 80, \"n_v9_scored\": 80, \"n_cp_scored\": 80, \"n_v11_scored\": 80, \"n_ice_scored\": 73, \"n_gl_scored\": 73, \"n_pos_fused\": 73, \"n_neg_fused\": 7, \"n_5p_reranked\": 80}, \"stats\": {\"a\": {\"lists\": 7, \"with_isomer\": 6, \"no_agreement\": 5, \"eligible\": 1, \"no_isomer\": 1, \"fired\": 1}, \"b\": {\"lists\": 73, \"with_isomer\": 71, \"eligible\": 23, \"no_agreement\": 48, \"no_isomer\": 2, \"fired\": 15}, \"c\": {\"pre_file\": 1, \"post_file\": 1, \"eligible\": 0, \"fired\": 0}}, \"overlap\": {\"ab\": 0,"
+    ]
+   },
+   "strict": {
+    "changed_vs_ctrl": 0,
+    "rank1_vs_ctrl": 0,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [
+     "[p8-unlock] commit dry run (submission.csv unchanged): {\"w\": 1.5, \"lib_ {\"w\": 1.5, \"lib_guard\": 0.825, \"skip_weak\": true, \"rerun\": false, \"stats\": {\"lists\": 80, \"lib_guarded\": 80}, \"changed\": 0, \"from_rank\": {}, \"seconds\": 0.0}"
+    ],
+    "dedup": [],
+    "strat": [
+     "[strat] applied: {\"group\": \"weak\", \"snapshot\": \"submission_pre_over {\"group\": \"weak\", \"snapshot\": \"submission_pre_overlay.csv\", \"molecules\": 80, \"weak\": 0, \"picked\": 0, \"changed\": 0, \"rank1_changed\": 0, \"missing\": 0, \"seconds\": 0.0}"
+    ],
+    "swap": [
+     "[c2a] commit dry run ok (submission.csv unchanged): would fire  {\"arm\": \"a\", \"rerun\": false, \"session_h\": 0.845, \"cap\": 15, \"lib_guard\": 0.825, \"molecules\": 80, \"e160\": {\"status\": \"applied\", \"n_v10_scored\": 80, \"n_v9_scored\": 80, \"n_cp_scored\": 80, \"n_v11_scored\": 80, \"n_ice_scored\": 73, \"n_gl_scored\": 73, \"n_pos_fused\": 73, \"n_neg_fused\": 7, \"n_5p_reranked\": 80}, \"stats\": {\"a\": {\"lists\": 7, \"with_isomer\": 6, \"no_agreement\": 4, \"eligible\": 2, \"no_isomer\": 1, \"fired\": 2}, \"b\": {\"lists\": 73, \"with_isomer\": 71, \"eligible\": 41, \"no_agreement\": 30, \"no_isomer\": 2, \"fired\": 15}, \"c\": {\"pre_file\": 1, \"post_file\": 1, \"eligible\": 0, \"fired\": 0}}, \"overlap\": {\"ab\": "
+    ]
+   }
+  },
+  "submission_6": {
+   "shipped": {
+    "changed_vs_ctrl": 0,
+    "rank1_vs_ctrl": 0,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [
+     "[p8-unlock] applied: {\"w\": 3.0, \"lib_guard\": 0.825, \"skip_weak\": true,  {\"w\": 3.0, \"lib_guard\": 0.825, \"skip_weak\": true, \"rerun\": true, \"stats\": {\"lists\": 80, \"lib_guarded\": 80}, \"changed\": 0, \"from_rank\": {}, \"seconds\": 0.0}"
+    ],
+    "dedup": [],
+    "strat": [
+     "[strat] applied: {\"group\": \"weak\", \"snapshot\": \"submission_pre_over {\"group\": \"weak\", \"snapshot\": \"submission_pre_overlay.csv\", \"molecules\": 80, \"weak\": 0, \"picked\": 0, \"changed\": 0, \"rank1_changed\": 0, \"missing\": 0, \"seconds\": 0.0}"
+    ],
+    "swap": [
+     "[c2a] NO CHANGE (list kept): arm a: no molecule fired"
+    ]
+   },
+   "open": {
+    "changed_vs_ctrl": 37,
+    "rank1_vs_ctrl": 36,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [
+     "[p8-unlock] applied: {\"w\": 3.0, \"lib_guard\": null, \"skip_weak\": true, \" {\"w\": 3.0, \"lib_guard\": null, \"skip_weak\": true, \"rerun\": true, \"stats\": {\"lists\": 80, \"eligible\": 38, \"leader_kept\": 39, \"no_isomer\": 3}, \"changed\": 38, \"from_rank\": {\"3\": 14, \"4\": 6, \"2\": 11, \"5\": 5, \"7\": 1, \"6\": 1}, \"seconds\": 0.6}"
+    ],
+    "dedup": [],
+    "strat": [
+     "[strat] applied: {\"group\": \"weak\", \"snapshot\": \"submission_pre_over {\"group\": \"weak\", \"snapshot\": \"submission_pre_overlay.csv\", \"molecules\": 80, \"weak\": 0, \"picked\": 0, \"changed\": 0, \"rank1_changed\": 0, \"missing\": 0, \"seconds\": 0.0}"
+    ],
+    "swap": [
+     "[c2a] swap written: fires 1 | {\"arm\": \"a\", \"rerun\": true, \"sess {\"arm\": \"a\", \"rerun\": true, \"session_h\": 0.845, \"cap\": 15, \"lib_guard\": null, \"molecules\": 80, \"e160\": {\"status\": \"applied\", \"n_v10_scored\": 80, \"n_v9_scored\": 80, \"n_cp_scored\": 80, \"n_v11_scored\": 80, \"n_ice_scored\": 73, \"n_gl_scored\": 73, \"n_pos_fused\": 73, \"n_neg_fused\": 7, \"n_5p_reranked\": 80}, \"stats\": {\"a\": {\"lists\": 7, \"with_isomer\": 6, \"no_agreement\": 5, \"eligible\": 1, \"no_isomer\": 1, \"fired\": 1}, \"b\": {\"lists\": 73, \"with_isomer\": 71, \"no_agreement\": 60, \"eligible\": 11, \"no_isomer\": 2, \"fired\": 11}, \"c\": {\"pre_file\": 1, \"post_file\": 1, \"eligible\": 0, \"fired\": 0}}, \"overlap\": {\"ab\": 0,"
+    ]
+   },
+   "strict": {
+    "changed_vs_ctrl": 0,
+    "rank1_vs_ctrl": 0,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [
+     "[p8-unlock] commit dry run (submission.csv unchanged): {\"w\": 3.0, \"lib_ {\"w\": 3.0, \"lib_guard\": 0.825, \"skip_weak\": true, \"rerun\": false, \"stats\": {\"lists\": 80, \"lib_guarded\": 80}, \"changed\": 0, \"from_rank\": {}, \"seconds\": 0.0}"
+    ],
+    "dedup": [],
+    "strat": [
+     "[strat] applied: {\"group\": \"weak\", \"snapshot\": \"submission_pre_over {\"group\": \"weak\", \"snapshot\": \"submission_pre_overlay.csv\", \"molecules\": 80, \"weak\": 0, \"picked\": 0, \"changed\": 0, \"rank1_changed\": 0, \"missing\": 0, \"seconds\": 0.0}"
+    ],
+    "swap": [
+     "[c2a] commit dry run ok (submission.csv unchanged): would fire  {\"arm\": \"a\", \"rerun\": false, \"session_h\": 0.845, \"cap\": 15, \"lib_guard\": 0.825, \"molecules\": 80, \"e160\": {\"status\": \"applied\", \"n_v10_scored\": 80, \"n_v9_scored\": 80, \"n_cp_scored\": 80, \"n_v11_scored\": 80, \"n_ice_scored\": 73, \"n_gl_scored\": 73, \"n_pos_fused\": 73, \"n_neg_fused\": 7, \"n_5p_reranked\": 80}, \"stats\": {\"a\": {\"lists\": 7, \"with_isomer\": 6, \"no_agreement\": 4, \"eligible\": 2, \"no_isomer\": 1, \"fired\": 2}, \"b\": {\"lists\": 73, \"with_isomer\": 71, \"eligible\": 41, \"no_agreement\": 30, \"no_isomer\": 2, \"fired\": 15}, \"c\": {\"pre_file\": 1, \"post_file\": 1, \"eligible\": 0, \"fired\": 0}}, \"overlap\": {\"ab\": "
+    ]
+   }
+  },
+  "submission_7": {
+   "shipped": {
+    "changed_vs_ctrl": 0,
+    "rank1_vs_ctrl": 0,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [],
+    "dedup": [],
+    "strat": [
+     "[strat] applied: {\"group\": \"weak\", \"snapshot\": \"submission_pre_over {\"group\": \"weak\", \"snapshot\": \"submission_pre_overlay.csv\", \"molecules\": 80, \"weak\": 0, \"picked\": 0, \"changed\": 0, \"rank1_changed\": 0, \"missing\": 0, \"seconds\": 0.0}"
+    ],
+    "swap": [
+     "[c2ab] NO CHANGE (list kept): arm ab: no molecule fired"
+    ]
+   },
+   "open": {
+    "changed_vs_ctrl": 41,
+    "rank1_vs_ctrl": 41,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [],
+    "dedup": [],
+    "strat": [
+     "[strat] applied: {\"group\": \"weak\", \"snapshot\": \"submission_pre_over {\"group\": \"weak\", \"snapshot\": \"submission_pre_overlay.csv\", \"molecules\": 80, \"weak\": 0, \"picked\": 0, \"changed\": 0, \"rank1_changed\": 0, \"missing\": 0, \"seconds\": 0.0}"
+    ],
+    "swap": [
+     "[c2ab] swap written: fires 43 | {\"arm\": \"ab\", \"rerun\": true, \"s {\"arm\": \"ab\", \"rerun\": true, \"session_h\": 0.846, \"cap\": 400, \"lib_guard\": null, \"molecules\": 80, \"e160\": {\"status\": \"applied\", \"n_v10_scored\": 80, \"n_v9_scored\": 80, \"n_cp_scored\": 80, \"n_v11_scored\": 80, \"n_ice_scored\": 73, \"n_gl_scored\": 73, \"n_pos_fused\": 73, \"n_neg_fused\": 7, \"n_5p_reranked\": 80}, \"stats\": {\"a\": {\"lists\": 7, \"with_isomer\": 6, \"no_agreement\": 4, \"eligible\": 2, \"no_isomer\": 1, \"fired\": 2}, \"b\": {\"lists\": 73, \"with_isomer\": 71, \"eligible\": 41, \"no_agreement\": 30, \"no_isomer\": 2, \"weak_skipped\": 0, \"fired\": 41}, \"c\": {\"pre_file\": 1, \"post_file\": 1, \"eligible\": 0, \"fired\": 0}},"
+    ]
+   },
+   "strict": {
+    "changed_vs_ctrl": 0,
+    "rank1_vs_ctrl": 0,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [],
+    "dedup": [],
+    "strat": [
+     "[strat] applied: {\"group\": \"weak\", \"snapshot\": \"submission_pre_over {\"group\": \"weak\", \"snapshot\": \"submission_pre_overlay.csv\", \"molecules\": 80, \"weak\": 0, \"picked\": 0, \"changed\": 0, \"rank1_changed\": 0, \"missing\": 0, \"seconds\": 0.0}"
+    ],
+    "swap": [
+     "[c2ab] commit dry run ok (submission.csv unchanged): would fire {\"arm\": \"ab\", \"rerun\": false, \"session_h\": 0.846, \"cap\": 400, \"lib_guard\": 0.825, \"molecules\": 80, \"e160\": {\"status\": \"applied\", \"n_v10_scored\": 80, \"n_v9_scored\": 80, \"n_cp_scored\": 80, \"n_v11_scored\": 80, \"n_ice_scored\": 73, \"n_gl_scored\": 73, \"n_pos_fused\": 73, \"n_neg_fused\": 7, \"n_5p_reranked\": 80}, \"stats\": {\"a\": {\"lists\": 7, \"with_isomer\": 6, \"no_agreement\": 4, \"eligible\": 2, \"no_isomer\": 1, \"fired\": 2}, \"b\": {\"lists\": 73, \"with_isomer\": 71, \"eligible\": 41, \"no_agreement\": 30, \"no_isomer\": 2, \"weak_skipped\": 0, \"fired\": 41}, \"c\": {\"pre_file\": 1, \"post_file\": 1, \"eligible\": 0, \"fired\": 0}"
+    ]
+   }
+  },
+  "submission_8": {
+   "shipped": {
+    "changed_vs_ctrl": 0,
+    "rank1_vs_ctrl": 0,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [
+     "[p8-unlock] applied: {\"w\": 1.5, \"lib_guard\": 0.825, \"skip_weak\": true,  {\"w\": 1.5, \"lib_guard\": 0.825, \"skip_weak\": true, \"rerun\": true, \"stats\": {\"lists\": 80, \"lib_guarded\": 80}, \"changed\": 0, \"from_rank\": {}, \"seconds\": 0.0}"
+    ],
+    "dedup": [],
+    "strat": [
+     "[strat] applied: {\"group\": \"weak\", \"snapshot\": \"submission_pre_over {\"group\": \"weak\", \"snapshot\": \"submission_pre_overlay.csv\", \"molecules\": 80, \"weak\": 0, \"picked\": 0, \"changed\": 0, \"rank1_changed\": 0, \"missing\": 0, \"seconds\": 0.0}"
+    ],
+    "swap": [
+     "[c2ab] NO CHANGE (list kept): arm ab: no molecule fired"
+    ]
+   },
+   "open": {
+    "changed_vs_ctrl": 42,
+    "rank1_vs_ctrl": 42,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [
+     "[p8-unlock] applied: {\"w\": 1.5, \"lib_guard\": null, \"skip_weak\": true, \" {\"w\": 1.5, \"lib_guard\": null, \"skip_weak\": true, \"rerun\": true, \"stats\": {\"lists\": 80, \"leader_kept\": 52, \"eligible\": 25, \"no_isomer\": 3}, \"changed\": 25, \"from_rank\": {\"4\": 5, \"2\": 11, \"5\": 3, \"3\": 6}, \"seconds\": 0.5}"
+    ],
+    "dedup": [],
+    "strat": [
+     "[strat] applied: {\"group\": \"weak\", \"snapshot\": \"submission_pre_over {\"group\": \"weak\", \"snapshot\": \"submission_pre_overlay.csv\", \"molecules\": 80, \"weak\": 0, \"picked\": 0, \"changed\": 0, \"rank1_changed\": 0, \"missing\": 0, \"seconds\": 0.0}"
+    ],
+    "swap": [
+     "[c2ab] swap written: fires 24 | {\"arm\": \"ab\", \"rerun\": true, \"s {\"arm\": \"ab\", \"rerun\": true, \"session_h\": 0.846, \"cap\": 400, \"lib_guard\": null, \"molecules\": 80, \"e160\": {\"status\": \"applied\", \"n_v10_scored\": 80, \"n_v9_scored\": 80, \"n_cp_scored\": 80, \"n_v11_scored\": 80, \"n_ice_scored\": 73, \"n_gl_scored\": 73, \"n_pos_fused\": 73, \"n_neg_fused\": 7, \"n_5p_reranked\": 80}, \"stats\": {\"a\": {\"lists\": 7, \"with_isomer\": 6, \"no_agreement\": 5, \"eligible\": 1, \"no_isomer\": 1, \"fired\": 1}, \"b\": {\"lists\": 73, \"with_isomer\": 71, \"eligible\": 23, \"no_agreement\": 48, \"no_isomer\": 2, \"weak_skipped\": 0, \"fired\": 23}, \"c\": {\"pre_file\": 1, \"post_file\": 1, \"eligible\": 0, \"fired\": 0}},"
+    ]
+   },
+   "strict": {
+    "changed_vs_ctrl": 0,
+    "rank1_vs_ctrl": 0,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [
+     "[p8-unlock] commit dry run (submission.csv unchanged): {\"w\": 1.5, \"lib_ {\"w\": 1.5, \"lib_guard\": 0.825, \"skip_weak\": true, \"rerun\": false, \"stats\": {\"lists\": 80, \"lib_guarded\": 80}, \"changed\": 0, \"from_rank\": {}, \"seconds\": 0.0}"
+    ],
+    "dedup": [],
+    "strat": [
+     "[strat] applied: {\"group\": \"weak\", \"snapshot\": \"submission_pre_over {\"group\": \"weak\", \"snapshot\": \"submission_pre_overlay.csv\", \"molecules\": 80, \"weak\": 0, \"picked\": 0, \"changed\": 0, \"rank1_changed\": 0, \"missing\": 0, \"seconds\": 0.0}"
+    ],
+    "swap": [
+     "[c2ab] commit dry run ok (submission.csv unchanged): would fire {\"arm\": \"ab\", \"rerun\": false, \"session_h\": 0.846, \"cap\": 400, \"lib_guard\": 0.825, \"molecules\": 80, \"e160\": {\"status\": \"applied\", \"n_v10_scored\": 80, \"n_v9_scored\": 80, \"n_cp_scored\": 80, \"n_v11_scored\": 80, \"n_ice_scored\": 73, \"n_gl_scored\": 73, \"n_pos_fused\": 73, \"n_neg_fused\": 7, \"n_5p_reranked\": 80}, \"stats\": {\"a\": {\"lists\": 7, \"with_isomer\": 6, \"no_agreement\": 4, \"eligible\": 2, \"no_isomer\": 1, \"fired\": 2}, \"b\": {\"lists\": 73, \"with_isomer\": 71, \"eligible\": 41, \"no_agreement\": 30, \"no_isomer\": 2, \"weak_skipped\": 0, \"fired\": 41}, \"c\": {\"pre_file\": 1, \"post_file\": 1, \"eligible\": 0, \"fired\": 0}"
+    ]
+   }
+  },
+  "submission_9": {
+   "shipped": {
+    "changed_vs_ctrl": 0,
+    "rank1_vs_ctrl": 0,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [],
+    "dedup": [],
+    "strat": [],
+    "swap": [
+     "[c2a] NO CHANGE (list kept): arm a: no molecule fired"
+    ]
+   },
+   "open": {
+    "changed_vs_ctrl": 0,
+    "rank1_vs_ctrl": 0,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [],
+    "dedup": [],
+    "strat": [],
+    "swap": [
+     "[c2a] swap written: fires 2 | {\"arm\": \"a\", \"rerun\": true, \"sess {\"arm\": \"a\", \"rerun\": true, \"session_h\": 0.847, \"cap\": 15, \"lib_guard\": null, \"molecules\": 80, \"e160\": {\"status\": \"applied\", \"n_v10_scored\": 80, \"n_v9_scored\": 80, \"n_cp_scored\": 80, \"n_v11_scored\": 80, \"n_ice_scored\": 73, \"n_gl_scored\": 73, \"n_pos_fused\": 73, \"n_neg_fused\": 7, \"n_5p_reranked\": 80}, \"stats\": {\"a\": {\"lists\": 7, \"with_isomer\": 6, \"no_agreement\": 4, \"eligible\": 2, \"no_isomer\": 1, \"fired\": 2}, \"b\": {\"lists\": 73, \"with_isomer\": 71, \"eligible\": 41, \"no_agreement\": 30, \"no_isomer\": 2, \"fired\": 15}, \"c\": {\"pre_file\": 1, \"post_file\": 1, \"eligible\": 0, \"fired\": 0}}, \"overlap\": {\"ab\": 0,"
+    ]
+   },
+   "strict": {
+    "changed_vs_ctrl": 0,
+    "rank1_vs_ctrl": 0,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [],
+    "dedup": [],
+    "strat": [],
+    "swap": [
+     "[c2a] commit dry run ok (submission.csv unchanged): would fire  {\"arm\": \"a\", \"rerun\": false, \"session_h\": 0.847, \"cap\": 15, \"lib_guard\": 0.825, \"molecules\": 80, \"e160\": {\"status\": \"applied\", \"n_v10_scored\": 80, \"n_v9_scored\": 80, \"n_cp_scored\": 80, \"n_v11_scored\": 80, \"n_ice_scored\": 73, \"n_gl_scored\": 73, \"n_pos_fused\": 73, \"n_neg_fused\": 7, \"n_5p_reranked\": 80}, \"stats\": {\"a\": {\"lists\": 7, \"with_isomer\": 6, \"no_agreement\": 4, \"eligible\": 2, \"no_isomer\": 1, \"fired\": 2}, \"b\": {\"lists\": 73, \"with_isomer\": 71, \"eligible\": 41, \"no_agreement\": 30, \"no_isomer\": 2, \"fired\": 15}, \"c\": {\"pre_file\": 1, \"post_file\": 1, \"eligible\": 0, \"fired\": 0}}, \"overlap\": {\"ab\": "
+    ]
+   }
+  }
+ },
+ "log": [
+  {
+   "event": "cell",
+   "i": 3,
+   "s": 0.0,
+   "ok": true,
+   "t": 1796874483.6
+  },
+  {
+   "event": "cell",
+   "i": 4,
+   "s": 0.0,
+   "ok": true,
+   "t": 1796874483.6
+  },
+  {
+   "event": "cell",
+   "i": 5,
+   "s": 1.6,
+   "ok": true,
+   "t": 1796874485.3
+  },
+  {
+   "event": "cell",
+   "i": 6,
+   "s": 0.0,
+   "ok": true,
+   "t": 1796874485.3
+  },
+  {
+   "event": "cell",
+   "i": 7,
+   "s": 0.0,
+   "ok": true,
+   "t": 1796874485.3
+  },
+  {
+   "event": "cell",
+   "i": 8,
+   "s": 0.0,
+   "ok": true,
+   "t": 1796874485.4
+  },
+  {
+   "event": "cell",
+   "i": 9,
+   "s": 0.1,
+   "ok": true,
+   "t": 1796874485.5
+  },
+  {
+   "event": "cell",
+   "i": 10,
+   "s": 0.0,
+   "ok": true,
+   "t": 1796874485.5
+  },
+  {
+   "event": "cell",
+   "i": 11,
+   "s": 0.0,
+   "ok": true,
+   "t": 1796874485.5
+  },
+  {
+   "event": "cell",
+   "i": 12,
+   "s": 1421.1,
+   "ok": true,
+   "t": 1796875906.6
+  },
+  {
+   "event": "cell",
+   "i": 13,
+   "s": 4.0,
+   "ok": true,
+   "t": 1796875910.6
+  },
+  {
+   "event": "cell",
+   "i": 14,
+   "s": 0.0,
+   "ok": true,
+   "t": 1796875910.6
+  },
+  {
+   "event": "cell",
+   "i": 15,
+   "s": 0.0,
+   "ok": true,
+   "t": 1796875910.7
+  },
+  {
+   "event": "cell",
+   "i": 16,
+   "s": 2.3,
+   "ok": true,
+   "t": 1796875913.0
+  },
+  {
+   "event": "cell",
+   "i": 17,
+   "s": 0.4,
+   "ok": true,
+   "t": 1796875913.4
+  },
+  {
+   "event": "cell",
+   "i": 18,
+   "s": 586.0,
+   "ok": true,
+   "t": 1796876499.4
+  },
+  {
+   "event": "cell",
+   "i": 19,
+   "s": 0.1,
+   "ok": true,
+   "t": 1796876499.5
+  },
+  {
+   "event": "cell",
+   "i": 20,
+   "s": 18.8,
+   "ok": true,
+   "t": 1796876518.3
+  },
+  {
+   "event": "cell",
+   "i": 21,
+   "s": 210.6,
+   "ok": true,
+   "t": 1796876728.9
+  },
+  {
+   "event": "cell",
+   "i": 22,
+   "s": 12.5,
+   "ok": true,
+   "t": 1796876741.5
+  },
+  {
+   "event": "cell",
+   "i": 23,
+   "s": 72.2,
+   "ok": true,
+   "t": 1796876813.7
+  },
+  {
+   "event": "cell",
+   "i": 24,
+   "s": 17.5,
+   "ok": true,
+   "t": 1796876831.2
+  },
+  {
+   "event": "cell",
+   "i": 25,
+   "s": 98.0,
+   "ok": true,
+   "t": 1796876929.3
+  },
+  {
+   "event": "cell",
+   "i": 26,
+   "s": 71.3,
+   "ok": true,
+   "t": 1796877000.6
+  },
+  {
+   "event": "cell",
+   "i": 27,
+   "s": 2.1,
+   "ok": true,
+   "t": 1796877002.7
+  },
+  {
+   "event": "cell",
+   "i": 28,
+   "s": 0.0,
+   "ok": true,
+   "t": 1796877002.7
+  },
+  {
+   "event": "cell",
+   "i": 29,
+   "s": 0.0,
+   "ok": true,
+   "t": 1796877002.8
+  },
+  {
+   "event": "cell",
+   "i": 30,
+   "s": 0.5,
+   "ok": true,
+   "t": 1796877003.3
+  },
+  {
+   "event": "cell",
+   "i": 31,
+   "s": 1.8,
+   "ok": true,
+   "t": 1796877005.1
+  },
+  {
+   "event": "cell",
+   "i": 32,
+   "s": 0.0,
+   "ok": true,
+   "t": 1796877005.1
+  },
+  {
+   "event": "cell",
+   "i": 33,
+   "s": 0.0,
+   "ok": true,
+   "t": 1796877005.1
+  },
+  {
+   "event": "cell",
+   "i": 34,
+   "s": 0.2,
+   "ok": true,
+   "t": 1796877005.4
+  },
+  {
+   "event": "cell",
+   "i": 35,
+   "s": 110.4,
+   "ok": true,
+   "t": 1796877115.8
+  },
+  {
+   "event": "cell",
+   "i": 36,
+   "s": 223.3,
+   "ok": true,
+   "t": 1796877339.1
+  },
+  {
+   "event": "cell",
+   "i": 37,
+   "s": 0.1,
+   "ok": true,
+   "t": 1796877339.2
+  },
+  {
+   "event": "cell",
+   "i": 38,
+   "s": 0.0,
+   "ok": true,
+   "t": 1796877339.2
+  },
+  {
+   "event": "cell",
+   "i": 39,
+   "s": 181.8,
+   "ok": true,
+   "t": 1796877521.1
+  },
+  {
+   "event": "variant",
+   "name": "submission_1",
+   "mode": "shipped",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 0.2,
+   "t": 1796877521.3
+  },
+  {
+   "event": "variant",
+   "name": "submission_1",
+   "mode": "open",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 0.7,
+   "t": 1796877522.1
+  },
+  {
+   "event": "variant",
+   "name": "submission_1",
+   "mode": "strict",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 0.7,
+   "t": 1796877522.8
+  },
+  {
+   "event": "variant",
+   "name": "submission_5",
+   "mode": "shipped",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 0.2,
+   "t": 1796877523.0
+  },
+  {
+   "event": "variant",
+   "name": "submission_5",
+   "mode": "open",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 1.1,
+   "t": 1796877524.2
+  },
+  {
+   "event": "variant",
+   "name": "submission_5",
+   "mode": "strict",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 0.8,
+   "t": 1796877525.0
+  },
+  {
+   "event": "variant",
+   "name": "submission_6",
+   "mode": "shipped",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 0.4,
+   "t": 1796877525.4
+  },
+  {
+   "event": "variant",
+   "name": "submission_6",
+   "mode": "open",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 1.2,
+   "t": 1796877526.5
+  },
+  {
+   "event": "variant",
+   "name": "submission_6",
+   "mode": "strict",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 0.8,
+   "t": 1796877527.3
+  },
+  {
+   "event": "variant",
+   "name": "submission_7",
+   "mode": "shipped",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 0.1,
+   "t": 1796877527.5
+  },
+  {
+   "event": "variant",
+   "name": "submission_7",
+   "mode": "open",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 0.8,
+   "t": 1796877528.3
+  },
+  {
+   "event": "variant",
+   "name": "submission_7",
+   "mode": "strict",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 0.7,
+   "t": 1796877529.0
+  },
+  {
+   "event": "variant",
+   "name": "submission_8",
+   "mode": "shipped",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 0.2,
+   "t": 1796877529.2
+  },
+  {
+   "event": "variant",
+   "name": "submission_8",
+   "mode": "open",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 1.2,
+   "t": 1796877530.4
+  },
+  {
+   "event": "variant",
+   "name": "submission_8",
+   "mode": "strict",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 0.8,
+   "t": 1796877531.2
+  },
+  {
+   "event": "variant",
+   "name": "submission_9",
+   "mode": "shipped",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 0.1,
+   "t": 1796877531.3
+  },
+  {
+   "event": "variant",
+   "name": "submission_9",
+   "mode": "open",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 0.7,
+   "t": 1796877532.1
+  },
+  {
+   "event": "variant",
+   "name": "submission_9",
+   "mode": "strict",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 0.7,
+   "t": 1796877532.8
+  },
+  {
+   "event": "variant",
+   "name": "submission_10",
+   "mode": "shipped",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 0.1,
+   "t": 1796877533.0
+  },
+  {
+   "event": "variant",
+   "name": "submission_10",
+   "mode": "open",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 1.1,
+   "t": 1796877534.1
+  },
+  {
+   "event": "variant",
+   "name": "submission_10",
+   "mode": "strict",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 0.7,
+   "t": 1796877534.9
+  },
+  {
+   "event": "variant",
+   "name": "submission_11",
+   "mode": "shipped",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 0.8,
+   "t": 1796877535.7
+  },
+  {
+   "event": "variant",
+   "name": "submission_11",
+   "mode": "open",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 0.8,
+   "t": 1796877536.4
+  },
+  {
+   "event": "variant",
+   "name": "submission_11",
+   "mode": "strict",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 0.9,
+   "t": 1796877537.4
+  },
+  {
+   "event": "variant",
+   "name": "submission_12",
+   "mode": "shipped",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 0.4,
+   "t": 1796877537.8
+  },
+  {
+   "event": "variant",
+   "name": "submission_12",
+   "mode": "open",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 1.0,
+   "t": 1796877538.9
+  },
+  {
+   "event": "variant",
+   "name": "submission_12",
+   "mode": "strict",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 1.1,
+   "t": 1796877539.9
+  }
+ ]
+}

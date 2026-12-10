@@ -1,0 +1,72 @@
+{
+ "phase": 8,
+ "date": "2026-12-10",
+ "branch": "exp/phase8-bold-rank1-variants",
+ "motivation": "banany338's public ledger: 7 swap-knob variants of the 0.531 (cap 20/40, arm b, arm c, guard 0.70/0.95, 3-of-4) all scored exactly 0.531; Phase 7's submission_2..4 are the same kind of change. Phase 8 changes who decides rank 1 on many lists (alexchilton ledger: the board moved through new signals and changed authority, not thresholds).",
+ "hand_off": {
+  "submission_5": "UNLOCK W=1.5 (six-model fusion may change rank 1; >83% weighted scorer agreement for a 2-isomer group), lib guard 0.825, weak skipped",
+  "submission_6": "UNLOCK W=3.0 (>67%)",
+  "submission_7": "swap arms a+b uncapped (400/400), lib guard 0.825, b never on weak",
+  "submission_8": "5 + 7",
+  "submission_9": "STRAT off",
+  "submission_10": "STRAT off + UNLOCK 3.0 on all lists (weak too) + swap a+b uncapped (b on weak too)",
+  "submission_11": "6 + 7",
+  "submission_12": "weak group in all ionisation modes (P8_WEAK_ALL_MODES)",
+  "public_lb": "not submitted (Kaggle queue outage; user submits)",
+  "adopt_rule": "beat submission_1 by >= 0.008 (one public molecule) on public LB; ladders 5->6 and 7->8->11->10 read as dose-response"
+ },
+ "trials": [
+  {
+   "id": "P8-T1_unit_tests",
+   "scale": "synthetic e160 state, 534 lists",
+   "result": "unlock == independent brute force at W=1.5/3; W=1 never flips a 2-member group (proved: rank-prior z = +-1 ties the scorer block at best); guards respected; dedup ok; all 8 notebooks compile, < 1 MB, pinned metadata unchanged",
+   "outcome": "pass"
+  },
+  {
+   "id": "P8-L1_local_seed21",
+   "scale": "80 visible molecules, rerun path, 0.531 pipeline once + 9 notebook tails x 3 passes",
+   "wall_min": 51.0,
+   "result": "37/37 pipeline cells ok, 27/27 tail passes ok, 0 fail-closed markers, verify_submission PASS for all; shipped: 0 lists changed (80/80 library-guarded); guards open: rank-1 changed unlock1.5 24, unlock3 36, swap a+b all 41, 5+7 42, all-in 43",
+   "outcome": "execution safety shown"
+  },
+  {
+   "id": "P8-D1_draft_s11_noguard",
+   "change": "swap a+b uncapped with C2_LIB_GUARD None",
+   "result": "flipped rank 1 on 43/80 library-matched visible lists AS SHIPPED",
+   "outcome": "discarded: likely large loss with no upside (library-matched leaders); replaced by unlock3 + swap all"
+  },
+  {
+   "id": "P8-D2_draft_s12_dedup",
+   "change": "cross-list rank-1 InChIKey-14 dedup (final cell)",
+   "result": "0 shared rank-1 keys in 80 visible lists",
+   "outcome": "discarded as a deliverable (would tie); code + unit test kept; replaced by weak-all-modes"
+  },
+  {
+   "id": "P8-L2_local_seed22",
+   "scale": "80 visible molecules (10 overlap with seed 21), final 5-12",
+   "wall_min": 43.9,
+   "result": "37/37 cells ok, 27/27 passes ok, 0 fail markers, verify PASS; guards open rank-1 changed: 5:19 6:35 7:47 8:48 10:50 11:50 9:0 12:0",
+   "outcome": "execution safety shown"
+  },
+  {
+   "id": "P8-L3_tail_replay_weakdiag",
+   "scale": "seed-22 state, in-process tail replay with every weak-group condition opened",
+   "result": "18/18 ok; STRAT reverts 60 weak lists but changes rank 1 on 3; s12 widens weak to 80 lists (+20, 0 rank-1 changes); s10 changes rank 1 on 51/80",
+   "outcome": "STRAT paths exercised; 9 and 12 expected closest to 0.531"
+  }
+ ],
+ "gpu": {
+  "p8_local_seed21_n80": {
+   "le5_frac": 0.893,
+   "active_p50": 48.0,
+   "vram_peak_mb": 11520
+  },
+  "p8_local_seed22_n80": {
+   "le5_frac": 0.869,
+   "active_p50": 61.0,
+   "vram_peak_mb": 10020
+  },
+  "note": "third-party pipeline CPU/RDKit-bound; Phase 8 adds no GPU work"
+ },
+ "caveat": "No LB score exists for any Phase 8 notebook. Local runs prove execution safety and fire rates only; the visible truths are excluded from the pools and seen by the scorers in training, so precision cannot be measured locally."
+}

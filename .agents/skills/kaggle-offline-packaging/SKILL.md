@@ -39,7 +39,7 @@ When the user can only submit notebooks (no extra datasets, no reading outputs),
 2. A **strict pre-flight** cell that raises on a missing input. Report-only pre-flights hid a 7-dataset loss (0.531 -> 0.519).
 3. Check before committing:
    ```bash
-   python3 .agents/skills/kaggle-offline-packaging/scripts/check_pinned_inputs.py submission_1.ipynb ...
+   python3 .agents/skills/kaggle-offline-packaging/scripts/check_pinned_inputs.py submission/submission_1.ipynb ...
    ```
    (the old `validate_notebook_offline.py` rule "zero obfuscated cells" does not apply to notebooks built on the packed public 0.531 base).
 4. Put manual steps (anything the user must click) at the top of the PR. Build with `src/build_phase7_notebooks.py`.

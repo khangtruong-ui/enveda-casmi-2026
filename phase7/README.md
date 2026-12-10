@@ -1,5 +1,7 @@
 # Phase 7 (2026-12-09): fix the 0.519, four hand-off notebooks
 
+> Phase 8 (2026-12-10) moved the notebooks to `submission/` and added eight bolder variants: see [`phase8/README.md`](../phase8/README.md).
+
 ## Manual steps (read first)
 
 **None of the four notebooks needs an extra dataset.** All 25 inputs are pinned *inside each `.ipynb`*
@@ -16,7 +18,7 @@ attach them. What you still have to do:
 The pinned block was **not** tested against a real GitHub import (the queue outage forbids pushing kernels from an agent).
 `phase7/kernels/submission_N/kernel-metadata.json` holds the same 25 inputs for `kaggle kernels push` as an alternative:
 ```bash
-for N in 1 2 3 4; do d=/tmp/p7_$N; mkdir -p $d; cp submission_$N.ipynb phase7/kernels/submission_$N/kernel-metadata.json $d; kaggle kernels push -p $d; done
+for N in 1 2 3 4; do d=/tmp/p7_$N; mkdir -p $d; cp submission/submission_$N.ipynb phase7/kernels/submission_$N/kernel-metadata.json $d; kaggle kernels push -p $d; done
 ```
 (then Submit the finished version). Do not run all four at once if the queue outage is still on: at most 2 concurrent GPU sessions.
 
@@ -33,10 +35,10 @@ so the pipeline silently fell back to ≈ the 0.520 lineage. The Phase 6 pre-fli
 
 | File | Change vs the scored 0.531 | Purpose | Expected |
 |---|---|---|---|
-| `submission_1.ipynb` (= `submission.ipynb`) | pinned inputs + strict pre-flight. Swap cell **verbatim**. | control, the fix | 0.531 |
-| `submission_2.ipynb` | swap arms `{'a': 15, 'b': 15}` | does arm b (ICE-covered lists, never the STRAT weak group) add? | 0.531 ± 0.004 |
-| `submission_3.ipynb` | `{'a': 30, 'b': 15}` | a-cap dose + b | ≈ submission_2 |
-| `submission_4.ipynb` | `{'a': 15, 'b': 30}` | b-cap dose-response vs submission_2 | ≈ submission_2 |
+| `submission/submission_1.ipynb` (= `submission.ipynb`) | pinned inputs + strict pre-flight. Swap cell **verbatim**. | control, the fix | 0.531 |
+| `submission/submission_2.ipynb` | swap arms `{'a': 15, 'b': 15}` | does arm b (ICE-covered lists, never the STRAT weak group) add? | 0.531 ± 0.004 |
+| `submission/submission_3.ipynb` | `{'a': 30, 'b': 15}` | a-cap dose + b | ≈ submission_2 |
+| `submission/submission_4.ipynb` | `{'a': 15, 'b': 30}` | b-cap dose-response vs submission_2 | ≈ submission_2 |
 
 `C2_ARMS = {'a': 15}` is byte-identical to the scored cell (`src/test_phase6_swap.py`). Public arm-a cap tests by others
 (30, 20, 8) showed no gain, so 3 vs 2 mostly measures arm b.

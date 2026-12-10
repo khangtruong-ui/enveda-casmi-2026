@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check that hand-off notebooks pin the inputs the 0.531 pipeline needs and carry the strict pre-flight cell.
 
-    python3 .agents/skills/kaggle-offline-packaging/scripts/check_pinned_inputs.py submission_1.ipynb ... \
+    python3 .agents/skills/kaggle-offline-packaging/scripts/check_pinned_inputs.py submission/submission_1.ipynb ... \
         [--base-meta phase6/base_0531/kernel-metadata.json]
 
 For each notebook: (1) metadata.kaggle.dataSources has >= 25 entries (competition + 23 datasetVersion + kernelVersion),
