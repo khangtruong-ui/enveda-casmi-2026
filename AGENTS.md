@@ -88,7 +88,7 @@ Erratic GPU utilization (oscillating randomly between `0%` and `100%`) wastes co
 When your best pipeline is validated, you **must produce the submission-ready Kaggle notebook by editing the existing `submission.ipynb`** in the repository root:
 
 1. **Edit `submission.ipynb` Directly:** Do not create a separate duplicate notebook (`submission_v2.ipynb`, etc.); update `submission.ipynb` cleanly so it reflects the final winning architecture, candidate retrieval, feature engineering, ensembling, and post-processing.
-   - *Exception (Phase 7, only when the user asks for several hand-off notebooks):* `submission_1.ipynb` … `submission_N.ipynb`, built by a script (`src/build_phase7_notebooks.py`) from the verified base; `submission.ipynb` is kept equal to the safest one (`submission_1`).
+   - *Exception (Phase 7, only when the user asks for several hand-off notebooks):* `submission/submission_1.ipynb` … `submission/submission_N.ipynb`, built by a script (`src/build_phase7_notebooks.py`, Phase 8: `src/build_phase8_notebooks.py`) from the verified base; `submission.ipynb` is kept equal to the safest one (`submission_1`).
 2. **Offline Kaggle Compatibility:**
    - Ensure the notebook runs end-to-end with **internet disabled** on Kaggle GPU environments, reading strictly from read-only `/kaggle/input/...` paths and writing all artifacts and final output to `/kaggle/working/submission.csv`.
    - Keep dependency requirements explicit at the top cell (e.g., `rdkit`) and avoid hardcoded local paths (like `/root/...` or `/home/dev/...`).

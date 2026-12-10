@@ -453,3 +453,32 @@ Full detail, manual steps and decision rules: [`phase7/README.md`](./phase7/READ
 **14.4 vNext retrain (not shipped).** vNext-A/B retrained from scratch (A diag 0.737 / np 0.684, 79 min; B 0.775 / 0.701, 120 min; GPU p50 98-100 %, ≤5 % idle 0.8-1.7 %). The blend into the primary neural ensemble is implemented and unit-tested, but weights would have to be a Kaggle dataset input. The API gives no dataset version id for the pinned block and the user can only submit notebooks, so it was dropped from the deliverables. Phase 4's own screen put the primary-ensemble gain at ≈ +0.004 on a leaky panel.
 
 **14.5 Local verification** (RTX 3060 12 GB, 7.7-core CPU quota, 62-71 min per 80 molecules): see `results/phase7_trials.json` P7-L1/L2. Execution safety only; the visible test is library-matched, so guarded arms fire nothing and the guard-open diagnostic cannot measure precision.
+
+---
+
+## 15. Phase 8 (2026-12-10): eight bolder hand-offs that change who decides rank 1
+
+Full detail, decision rules and reproduce commands: [`phase8/README.md`](./phase8/README.md); ledger: [`results/phase8_trials.json`](./results/phase8_trials.json).
+
+**15.1 Why.** banany338 publicly tested seven swap knobs on the 0.531 code (cap 20/40, arm b, arm c, guard 0.70/0.95, 3-of-4). All seven scored exactly 0.531, because each moves 1-2 of the ~130 public molecules. Phase 7's `submission_2..4` are the same kind of change and are expected to tie. Phase 8 instead changes *who decides rank 1* on many lists. Every change comes after the six-model e160 fusion, so nothing is re-run, no input is added, and every change fails closed in the scoring rerun.
+
+**15.2 Levers.**
+- **UNLOCK**: a new cell re-runs e160's own fusion (`gl_fuse.rerank_multi`, member scores, per-branch weights) over the full top 25 with the scorer block scaled by W. In a two-isomer group the rank prior's z is ±1, so W = 1 can never flip rank 1. That explains why the KEEP1 lock mattered so little on the board. W = 1.5 needs > 83 % weighted scorer agreement and W = 3 needs > 67 %.
+- **Uncapped swap**: arms a + b, cap 400.
+- **STRAT off.**
+- **Weak group in all ionisation modes.**
+
+Notebooks: 5 unlock 1.5 · 6 unlock 3 · 7 swap all · 8 = 5+7 · 9 STRAT off · 10 all in · 11 = 6+7 · 12 weak all modes (`submission/`, built by `src/build_phase8_notebooks.py`). The Phase 7 notebooks moved to `submission/` as well.
+
+**15.3 Local verification** (two 80-molecule rerun-path runs, 44-51 min each, plus an in-process weak-group replay):
+- All pipeline cells and 72 tail passes ran with 0 fail-closed markers, and `verify_submission` passed throughout.
+- As shipped, 0 visible lists change, because every visible list is library-matched.
+- With the guards open, rank 1 changes on 19-36 of 80 lists for unlock and 41-50 for the uncapped swap and its combinations.
+- STRAT reverts 60 weak lists but moves rank 1 on only 3, so 9 and 12 are the variants most likely to tie.
+
+Two drafts were discarded:
+- swap without the library guard: it flipped 43/80 library-matched leaders as shipped;
+- cross-list rank-1 dedup: 0 shared leaders.
+
+Precision cannot be measured locally (§13.4, §13.6). Only the LB decides. Adopt a variant only if it beats `submission_1` by ≥ 0.008.
+

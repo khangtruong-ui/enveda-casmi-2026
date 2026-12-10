@@ -1,0 +1,66 @@
+{"event": "start", "base": "submission/submission_1.ipynb", "n_mol": 80, "seed": 22, "tail_from": 40, "t": 1796877682.4}
+{"event": "cell", "i": 3, "s": 0.0, "ok": true, "t": 1796877683.0}
+{"event": "cell", "i": 4, "s": 0.0, "ok": true, "t": 1796877683.0}
+{"event": "cell", "i": 5, "s": 0.7, "ok": true, "t": 1796877683.7}
+{"event": "cell", "i": 6, "s": 0.0, "ok": true, "t": 1796877683.7}
+{"event": "cell", "i": 7, "s": 0.0, "ok": true, "t": 1796877683.8}
+{"event": "cell", "i": 8, "s": 0.0, "ok": true, "t": 1796877683.8}
+{"event": "cell", "i": 9, "s": 0.1, "ok": true, "t": 1796877683.9}
+{"event": "cell", "i": 10, "s": 0.0, "ok": true, "t": 1796877683.9}
+{"event": "cell", "i": 11, "s": 0.0, "ok": true, "t": 1796877683.9}
+{"event": "cell", "i": 12, "s": 1293.8, "ok": true, "t": 1796878977.8}
+{"event": "cell", "i": 13, "s": 4.1, "ok": true, "t": 1796878981.9}
+{"event": "cell", "i": 14, "s": 0.0, "ok": true, "t": 1796878981.9}
+{"event": "cell", "i": 15, "s": 0.0, "ok": true, "t": 1796878982.0}
+{"event": "cell", "i": 16, "s": 2.2, "ok": true, "t": 1796878984.2}
+{"event": "cell", "i": 17, "s": 0.3, "ok": true, "t": 1796878984.6}
+{"event": "cell", "i": 18, "s": 344.1, "ok": true, "t": 1796879328.7}
+{"event": "cell", "i": 19, "s": 0.1, "ok": true, "t": 1796879328.8}
+{"event": "cell", "i": 20, "s": 18.3, "ok": true, "t": 1796879347.1}
+{"event": "cell", "i": 21, "s": 189.4, "ok": true, "t": 1796879536.5}
+{"event": "cell", "i": 22, "s": 12.3, "ok": true, "t": 1796879548.9}
+{"event": "cell", "i": 23, "s": 71.1, "ok": true, "t": 1796879620.0}
+{"event": "cell", "i": 24, "s": 14.2, "ok": true, "t": 1796879634.2}
+{"event": "cell", "i": 25, "s": 95.3, "ok": true, "t": 1796879729.6}
+{"event": "cell", "i": 26, "s": 70.9, "ok": true, "t": 1796879800.5}
+{"event": "cell", "i": 27, "s": 1.9, "ok": true, "t": 1796879802.5}
+{"event": "cell", "i": 28, "s": 0.0, "ok": true, "t": 1796879802.5}
+{"event": "cell", "i": 29, "s": 0.0, "ok": true, "t": 1796879802.5}
+{"event": "cell", "i": 30, "s": 0.5, "ok": true, "t": 1796879803.0}
+{"event": "cell", "i": 31, "s": 1.8, "ok": true, "t": 1796879804.8}
+{"event": "cell", "i": 32, "s": 0.0, "ok": true, "t": 1796879804.9}
+{"event": "cell", "i": 33, "s": 0.0, "ok": true, "t": 1796879804.9}
+{"event": "cell", "i": 34, "s": 0.2, "ok": true, "t": 1796879805.2}
+{"event": "cell", "i": 35, "s": 113.7, "ok": true, "t": 1796879918.8}
+{"event": "cell", "i": 36, "s": 200.7, "ok": true, "t": 1796880119.6}
+{"event": "cell", "i": 37, "s": 0.1, "ok": true, "t": 1796880119.7}
+{"event": "cell", "i": 38, "s": 0.0, "ok": true, "t": 1796880119.7}
+{"event": "cell", "i": 39, "s": 177.1, "ok": true, "t": 1796880296.9}
+{"event": "variant", "name": "submission_1", "mode": "shipped", "ok": true, "fail_markers": [], "err": null, "s": 0.2, "t": 1796880297.1}
+{"event": "variant", "name": "submission_1", "mode": "open", "ok": true, "fail_markers": [], "err": null, "s": 0.7, "t": 1796880297.8}
+{"event": "variant", "name": "submission_1", "mode": "strict", "ok": true, "fail_markers": [], "err": null, "s": 0.7, "t": 1796880298.4}
+{"event": "variant", "name": "submission_5", "mode": "shipped", "ok": true, "fail_markers": [], "err": null, "s": 0.3, "t": 1796880298.8}
+{"event": "variant", "name": "submission_5", "mode": "open", "ok": true, "fail_markers": [], "err": null, "s": 1.0, "t": 1796880299.8}
+{"event": "variant", "name": "submission_5", "mode": "strict", "ok": true, "fail_markers": [], "err": null, "s": 0.7, "t": 1796880300.5}
+{"event": "variant", "name": "submission_6", "mode": "shipped", "ok": true, "fail_markers": [], "err": null, "s": 0.2, "t": 1796880300.7}
+{"event": "variant", "name": "submission_6", "mode": "open", "ok": true, "fail_markers": [], "err": null, "s": 1.0, "t": 1796880301.7}
+{"event": "variant", "name": "submission_6", "mode": "strict", "ok": true, "fail_markers": [], "err": null, "s": 0.7, "t": 1796880302.4}
+{"event": "variant", "name": "submission_7", "mode": "shipped", "ok": true, "fail_markers": [], "err": null, "s": 0.1, "t": 1796880302.6}
+{"event": "variant", "name": "submission_7", "mode": "open", "ok": true, "fail_markers": [], "err": null, "s": 0.7, "t": 1796880303.3}
+{"event": "variant", "name": "submission_7", "mode": "strict", "ok": true, "fail_markers": [], "err": null, "s": 0.7, "t": 1796880304.0}
+{"event": "variant", "name": "submission_8", "mode": "shipped", "ok": true, "fail_markers": [], "err": null, "s": 0.2, "t": 1796880304.2}
+{"event": "variant", "name": "submission_8", "mode": "open", "ok": true, "fail_markers": [], "err": null, "s": 1.0, "t": 1796880305.2}
+{"event": "variant", "name": "submission_8", "mode": "strict", "ok": true, "fail_markers": [], "err": null, "s": 0.7, "t": 1796880305.9}
+{"event": "variant", "name": "submission_9", "mode": "shipped", "ok": true, "fail_markers": [], "err": null, "s": 0.1, "t": 1796880306.0}
+{"event": "variant", "name": "submission_9", "mode": "open", "ok": true, "fail_markers": [], "err": null, "s": 0.6, "t": 1796880306.7}
+{"event": "variant", "name": "submission_9", "mode": "strict", "ok": true, "fail_markers": [], "err": null, "s": 0.6, "t": 1796880307.3}
+{"event": "variant", "name": "submission_10", "mode": "shipped", "ok": true, "fail_markers": [], "err": null, "s": 0.3, "t": 1796880307.7}
+{"event": "variant", "name": "submission_10", "mode": "open", "ok": true, "fail_markers": [], "err": null, "s": 0.9, "t": 1796880308.6}
+{"event": "variant", "name": "submission_10", "mode": "strict", "ok": true, "fail_markers": [], "err": null, "s": 0.7, "t": 1796880309.3}
+{"event": "variant", "name": "submission_11", "mode": "shipped", "ok": true, "fail_markers": [], "err": null, "s": 0.2, "t": 1796880309.5}
+{"event": "variant", "name": "submission_11", "mode": "open", "ok": true, "fail_markers": [], "err": null, "s": 1.0, "t": 1796880310.5}
+{"event": "variant", "name": "submission_11", "mode": "strict", "ok": true, "fail_markers": [], "err": null, "s": 0.7, "t": 1796880311.2}
+{"event": "variant", "name": "submission_12", "mode": "shipped", "ok": true, "fail_markers": [], "err": null, "s": 0.1, "t": 1796880311.3}
+{"event": "variant", "name": "submission_12", "mode": "open", "ok": true, "fail_markers": [], "err": null, "s": 0.7, "t": 1796880312.0}
+{"event": "variant", "name": "submission_12", "mode": "strict", "ok": true, "fail_markers": [], "err": null, "s": 0.7, "t": 1796880312.7}
+{"event": "end", "t": 1796880315.2}

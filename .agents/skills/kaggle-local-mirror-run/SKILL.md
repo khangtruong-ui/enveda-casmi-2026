@@ -37,3 +37,14 @@ description: >-
 - `run_local.py` arm replay used to assert when the arm equalled the notebook's own `C2_ARMS`; fixed (it now compares with the current line).
 - A finished run leaves `/kaggle/working` intact (pipeline state, `frozen_candidate_evidence.parquet`, ...), so extra scorers can be smoke-tested on it without re-running the pipeline. The next `run_local.py` wipes it.
 - Do not `pkill -f run_local.py` from a Bash tool call: the pattern matches the tool's own shell and kills it.
+
+## Phase 8 measurements and fixes (2026-12-10, 140 GB disk / 16 vCPU / RTX 3060)
+- 140 GB disk is enough (inputs 104 GB + working dir); the 165 GB estimate assumed zip + unzip headroom, but per-file downloads arrive raw.
+- `fetch_kaggle_inputs.sh` is single-stream (~14 MB/s → ~2 h). A 12-way per-file fetch reached ~90 MB/s but drew HTTP 429, then
+  **404 on every download (even files that worked minutes before) for ~10 min**. Use ≤ 3-way with a 1.5 s pace and retry/backoff; retry list calls too.
+- 80 molecules ran in 44-51 min on 16 vCPU (vs 62 min on a 7.7-core quota).
+- Late-stage variants: run the pipeline ONCE to the e160 cell, then replay each notebook's tail cells from that state
+  (`phase8/scripts/run_variants_local.py`; it pickles `_C2_E160_STATE` so `phase8/scripts/replay_tail.py` can replay later in-process, in seconds).
+- No visible list is ever in the STRAT weak group (all are library-matched AND the external library moved their rank 1). STRAT paths need
+  `replay_tail.py --modes weakdiag`.
+- Never `pkill -f` / `pgrep -f ... | kill` with a pattern that also appears in your own command line; it kills the tool's shell (exit 144). Kill by PID from a separate call.
