@@ -1,0 +1,1764 @@
+{
+ "run": "/workspace/p9run",
+ "n_mol": 80,
+ "variants": {
+  "submission_13": {
+   "shipped": {
+    "changed_vs_ctrl": 0,
+    "rank1_vs_ctrl": 0,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [
+     "[p8_unlock] applied: {\"w\": 6.0, \"lib_guard\": 0.825, \"skip_weak\": true,  {\"w\": 6.0, \"lib_guard\": 0.825, \"skip_weak\": true, \"full\": false, \"xform\": false, \"only\": null, \"rerun\": true, \"stats\": {\"lists\": 80, \"lib_guarded\": 80}, \"changed\": 0, \"rank1_changed\": 0, \"from_rank\": {}, \"seconds\": 0.0}"
+    ],
+    "dedup": [],
+    "neon": [],
+    "strat": [
+     "[strat] applied: {\"group\": \"weak\", \"snapshot\": \"submission_pre_over {\"group\": \"weak\", \"snapshot\": \"submission_pre_overlay.csv\", \"molecules\": 80, \"weak\": 0, \"picked\": 0, \"changed\": 0, \"rank1_changed\": 0, \"missing\": 0, \"seconds\": 0.0}"
+    ],
+    "swap": [
+     "[c2a] NO CHANGE (list kept): arm a: no molecule fired"
+    ]
+   },
+   "open": {
+    "changed_vs_ctrl": 2,
+    "rank1_vs_ctrl": 2,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [
+     "[p8_unlock] applied: {\"w\": 6.0, \"lib_guard\": null, \"skip_weak\": true, \" {\"w\": 6.0, \"lib_guard\": null, \"skip_weak\": true, \"full\": false, \"xform\": false, \"only\": null, \"rerun\": true, \"stats\": {\"lists\": 80, \"leader_kept\": 10, \"eligible\": 15, \"weak_skipped\": 53, \"no_isomer\": 2}, \"changed\": 15, \"rank1_changed\": 15, \"from_rank\": {\"4\": 1, \"5\": 6, \"3\": 4, \"6\": 2, \"2\": 2}, \"seconds\": 0.2}"
+    ],
+    "dedup": [],
+    "neon": [],
+    "strat": [
+     "[strat] applied: {\"group\": \"weak\", \"snapshot\": \"submission_pre_over {\"group\": \"weak\", \"snapshot\": \"submission_pre_overlay.csv\", \"molecules\": 80, \"weak\": 53, \"picked\": 53, \"changed\": 53, \"rank1_changed\": 1, \"missing\": 0, \"seconds\": 0.0}"
+    ],
+    "swap": [
+     "[c2a] NO CHANGE (list kept): arm a: no molecule fired"
+    ]
+   },
+   "strict": {
+    "changed_vs_ctrl": 0,
+    "rank1_vs_ctrl": 0,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [
+     "[p8_unlock] commit dry run (submission.csv unchanged): {\"w\": 6.0, \"lib_ {\"w\": 6.0, \"lib_guard\": 0.825, \"skip_weak\": true, \"full\": false, \"xform\": false, \"only\": null, \"rerun\": false, \"stats\": {\"lists\": 80, \"lib_guarded\": 80}, \"changed\": 0, \"rank1_changed\": 0, \"from_rank\": {}, \"seconds\": 0.0}"
+    ],
+    "dedup": [],
+    "neon": [],
+    "strat": [
+     "[strat] applied: {\"group\": \"weak\", \"snapshot\": \"submission_pre_over {\"group\": \"weak\", \"snapshot\": \"submission_pre_overlay.csv\", \"molecules\": 80, \"weak\": 0, \"picked\": 0, \"changed\": 0, \"rank1_changed\": 0, \"missing\": 0, \"seconds\": 0.0}"
+    ],
+    "swap": [
+     "[c2a] commit dry run ok (submission.csv unchanged): would fire  {\"arm\": \"a\", \"rerun\": false, \"session_h\": 0.854, \"cap\": 15, \"lib_guard\": 0.825, \"molecules\": 80, \"e160\": {\"status\": \"applied\", \"n_v10_scored\": 80, \"n_v9_scored\": 80, \"n_cp_scored\": 80, \"n_v11_scored\": 80, \"n_ice_scored\": 74, \"n_gl_scored\": 73, \"n_pos_fused\": 75, \"n_neg_fused\": 5, \"n_5p_reranked\": 80}, \"stats\": {\"a\": {\"lists\": 5, \"no_isomer\": 2, \"with_isomer\": 3, \"no_agreement\": 2, \"eligible\": 1, \"fired\": 1}, \"b\": {\"lists\": 75, \"with_isomer\": 73, \"no_agreement\": 29, \"eligible\": 44, \"no_isomer\": 2, \"fired\": 15}, \"c\": {\"pre_file\": 1, \"post_file\": 1, \"eligible\": 0, \"fired\": 0}}, \"overlap\": {\"ab\": "
+    ]
+   }
+  },
+  "submission_14": {
+   "shipped": {
+    "changed_vs_ctrl": 0,
+    "rank1_vs_ctrl": 0,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [
+     "[p8_unlock] applied: {\"w\": 1000.0, \"lib_guard\": 0.825, \"skip_weak\": tru {\"w\": 1000.0, \"lib_guard\": 0.825, \"skip_weak\": true, \"full\": false, \"xform\": false, \"only\": null, \"rerun\": true, \"stats\": {\"lists\": 80, \"lib_guarded\": 80}, \"changed\": 0, \"rank1_changed\": 0, \"from_rank\": {}, \"seconds\": 0.0}"
+    ],
+    "dedup": [],
+    "neon": [],
+    "strat": [
+     "[strat] applied: {\"group\": \"weak\", \"snapshot\": \"submission_pre_over {\"group\": \"weak\", \"snapshot\": \"submission_pre_overlay.csv\", \"molecules\": 80, \"weak\": 0, \"picked\": 0, \"changed\": 0, \"rank1_changed\": 0, \"missing\": 0, \"seconds\": 0.0}"
+    ],
+    "swap": [
+     "[c2a] NO CHANGE (list kept): arm a: no molecule fired"
+    ]
+   },
+   "open": {
+    "changed_vs_ctrl": 9,
+    "rank1_vs_ctrl": 9,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [
+     "[p8_unlock] applied: {\"w\": 1000.0, \"lib_guard\": null, \"skip_weak\": true {\"w\": 1000.0, \"lib_guard\": null, \"skip_weak\": true, \"full\": false, \"xform\": false, \"only\": null, \"rerun\": true, \"stats\": {\"lists\": 80, \"leader_kept\": 5, \"eligible\": 20, \"weak_skipped\": 53, \"no_isomer\": 2}, \"changed\": 20, \"rank1_changed\": 20, \"from_rank\": {\"4\": 3, \"12\": 1, \"5\": 7, \"3\": 3, \"6\": 5, \"2\": 1}, \"seconds\": 0.3}"
+    ],
+    "dedup": [],
+    "neon": [],
+    "strat": [
+     "[strat] applied: {\"group\": \"weak\", \"snapshot\": \"submission_pre_over {\"group\": \"weak\", \"snapshot\": \"submission_pre_overlay.csv\", \"molecules\": 80, \"weak\": 53, \"picked\": 53, \"changed\": 53, \"rank1_changed\": 1, \"missing\": 0, \"seconds\": 0.0}"
+    ],
+    "swap": [
+     "[c2a] NO CHANGE (list kept): arm a: no molecule fired"
+    ]
+   },
+   "strict": {
+    "changed_vs_ctrl": 0,
+    "rank1_vs_ctrl": 0,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [
+     "[p8_unlock] commit dry run (submission.csv unchanged): {\"w\": 1000.0, \"l {\"w\": 1000.0, \"lib_guard\": 0.825, \"skip_weak\": true, \"full\": false, \"xform\": false, \"only\": null, \"rerun\": false, \"stats\": {\"lists\": 80, \"lib_guarded\": 80}, \"changed\": 0, \"rank1_changed\": 0, \"from_rank\": {}, \"seconds\": 0.0}"
+    ],
+    "dedup": [],
+    "neon": [],
+    "strat": [
+     "[strat] applied: {\"group\": \"weak\", \"snapshot\": \"submission_pre_over {\"group\": \"weak\", \"snapshot\": \"submission_pre_overlay.csv\", \"molecules\": 80, \"weak\": 0, \"picked\": 0, \"changed\": 0, \"rank1_changed\": 0, \"missing\": 0, \"seconds\": 0.0}"
+    ],
+    "swap": [
+     "[c2a] commit dry run ok (submission.csv unchanged): would fire  {\"arm\": \"a\", \"rerun\": false, \"session_h\": 0.855, \"cap\": 15, \"lib_guard\": 0.825, \"molecules\": 80, \"e160\": {\"status\": \"applied\", \"n_v10_scored\": 80, \"n_v9_scored\": 80, \"n_cp_scored\": 80, \"n_v11_scored\": 80, \"n_ice_scored\": 74, \"n_gl_scored\": 73, \"n_pos_fused\": 75, \"n_neg_fused\": 5, \"n_5p_reranked\": 80}, \"stats\": {\"a\": {\"lists\": 5, \"no_isomer\": 2, \"with_isomer\": 3, \"no_agreement\": 2, \"eligible\": 1, \"fired\": 1}, \"b\": {\"lists\": 75, \"with_isomer\": 73, \"no_agreement\": 29, \"eligible\": 44, \"no_isomer\": 2, \"fired\": 15}, \"c\": {\"pre_file\": 1, \"post_file\": 1, \"eligible\": 0, \"fired\": 0}}, \"overlap\": {\"ab\": "
+    ]
+   }
+  },
+  "submission_15": {
+   "shipped": {
+    "changed_vs_ctrl": 0,
+    "rank1_vs_ctrl": 0,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [
+     "[p8_unlock] applied: {\"w\": 3.0, \"lib_guard\": 0.825, \"skip_weak\": true,  {\"w\": 3.0, \"lib_guard\": 0.825, \"skip_weak\": true, \"full\": true, \"xform\": false, \"only\": null, \"rerun\": true, \"stats\": {\"lists\": 80, \"lib_guarded\": 80}, \"changed\": 0, \"rank1_changed\": 0, \"from_rank\": {}, \"seconds\": 0.0}"
+    ],
+    "dedup": [],
+    "neon": [],
+    "strat": [
+     "[strat] applied: {\"group\": \"weak\", \"snapshot\": \"submission_pre_over {\"group\": \"weak\", \"snapshot\": \"submission_pre_overlay.csv\", \"molecules\": 80, \"weak\": 0, \"picked\": 0, \"changed\": 0, \"rank1_changed\": 0, \"missing\": 0, \"seconds\": 0.0}"
+    ],
+    "swap": [
+     "[c2a] NO CHANGE (list kept): arm a: no molecule fired"
+    ]
+   },
+   "open": {
+    "changed_vs_ctrl": 27,
+    "rank1_vs_ctrl": 0,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [
+     "[p8_unlock] applied: {\"w\": 3.0, \"lib_guard\": null, \"skip_weak\": true, \" {\"w\": 3.0, \"lib_guard\": null, \"skip_weak\": true, \"full\": true, \"xform\": false, \"only\": null, \"rerun\": true, \"stats\": {\"lists\": 80, \"leader_kept\": 14, \"reordered\": 27, \"eligible\": 13, \"weak_skipped\": 53, \"no_isomer\": 2}, \"changed\": 27, \"rank1_changed\": 13, \"from_rank\": {\"4\": 1, \"5\": 4, \"3\": 4, \"6\": 2, \"2\": 2}, \"seconds\": 0.2}"
+    ],
+    "dedup": [],
+    "neon": [],
+    "strat": [
+     "[strat] applied: {\"group\": \"weak\", \"snapshot\": \"submission_pre_over {\"group\": \"weak\", \"snapshot\": \"submission_pre_overlay.csv\", \"molecules\": 80, \"weak\": 53, \"picked\": 53, \"changed\": 53, \"rank1_changed\": 1, \"missing\": 0, \"seconds\": 0.0}"
+    ],
+    "swap": [
+     "[c2a] swap written: fires 1 | {\"arm\": \"a\", \"rerun\": true, \"sess {\"arm\": \"a\", \"rerun\": true, \"session_h\": 0.855, \"cap\": 15, \"lib_guard\": null, \"molecules\": 80, \"e160\": {\"status\": \"applied\", \"n_v10_scored\": 80, \"n_v9_scored\": 80, \"n_cp_scored\": 80, \"n_v11_scored\": 80, \"n_ice_scored\": 74, \"n_gl_scored\": 73, \"n_pos_fused\": 75, \"n_neg_fused\": 5, \"n_5p_reranked\": 80}, \"stats\": {\"a\": {\"lists\": 5, \"no_isomer\": 2, \"with_isomer\": 3, \"no_agreement\": 2, \"eligible\": 1, \"fired\": 1}, \"b\": {\"lists\": 75, \"with_isomer\": 74, \"no_agreement\": 41, \"eligible\": 33, \"no_isomer\": 1, \"fired\": 15}, \"c\": {\"pre_file\": 1, \"post_file\": 1, \"eligible\": 0, \"fired\": 0}}, \"overlap\": {\"ab\": 0,"
+    ]
+   },
+   "strict": {
+    "changed_vs_ctrl": 0,
+    "rank1_vs_ctrl": 0,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [
+     "[p8_unlock] commit dry run (submission.csv unchanged): {\"w\": 3.0, \"lib_ {\"w\": 3.0, \"lib_guard\": 0.825, \"skip_weak\": true, \"full\": true, \"xform\": false, \"only\": null, \"rerun\": false, \"stats\": {\"lists\": 80, \"lib_guarded\": 80}, \"changed\": 0, \"rank1_changed\": 0, \"from_rank\": {}, \"seconds\": 0.0}"
+    ],
+    "dedup": [],
+    "neon": [],
+    "strat": [
+     "[strat] applied: {\"group\": \"weak\", \"snapshot\": \"submission_pre_over {\"group\": \"weak\", \"snapshot\": \"submission_pre_overlay.csv\", \"molecules\": 80, \"weak\": 0, \"picked\": 0, \"changed\": 0, \"rank1_changed\": 0, \"missing\": 0, \"seconds\": 0.0}"
+    ],
+    "swap": [
+     "[c2a] commit dry run ok (submission.csv unchanged): would fire  {\"arm\": \"a\", \"rerun\": false, \"session_h\": 0.856, \"cap\": 15, \"lib_guard\": 0.825, \"molecules\": 80, \"e160\": {\"status\": \"applied\", \"n_v10_scored\": 80, \"n_v9_scored\": 80, \"n_cp_scored\": 80, \"n_v11_scored\": 80, \"n_ice_scored\": 74, \"n_gl_scored\": 73, \"n_pos_fused\": 75, \"n_neg_fused\": 5, \"n_5p_reranked\": 80}, \"stats\": {\"a\": {\"lists\": 5, \"no_isomer\": 2, \"with_isomer\": 3, \"no_agreement\": 2, \"eligible\": 1, \"fired\": 1}, \"b\": {\"lists\": 75, \"with_isomer\": 73, \"no_agreement\": 29, \"eligible\": 44, \"no_isomer\": 2, \"fired\": 15}, \"c\": {\"pre_file\": 1, \"post_file\": 1, \"eligible\": 0, \"fired\": 0}}, \"overlap\": {\"ab\": "
+    ]
+   }
+  },
+  "submission_16": {
+   "shipped": {
+    "changed_vs_ctrl": 0,
+    "rank1_vs_ctrl": 0,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [
+     "[p8_unlock] applied: {\"w\": 3.0, \"lib_guard\": 0.95, \"skip_weak\": true, \" {\"w\": 3.0, \"lib_guard\": 0.95, \"skip_weak\": true, \"full\": false, \"xform\": false, \"only\": null, \"rerun\": true, \"stats\": {\"lists\": 80, \"lib_guarded\": 80}, \"changed\": 0, \"rank1_changed\": 0, \"from_rank\": {}, \"seconds\": 0.0}"
+    ],
+    "dedup": [],
+    "neon": [],
+    "strat": [
+     "[strat] applied: {\"group\": \"weak\", \"snapshot\": \"submission_pre_over {\"group\": \"weak\", \"snapshot\": \"submission_pre_overlay.csv\", \"molecules\": 80, \"weak\": 0, \"picked\": 0, \"changed\": 0, \"rank1_changed\": 0, \"missing\": 0, \"seconds\": 0.0}"
+    ],
+    "swap": [
+     "[c2a] NO CHANGE (list kept): arm a: no molecule fired"
+    ]
+   },
+   "open": {
+    "changed_vs_ctrl": 0,
+    "rank1_vs_ctrl": 0,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [
+     "[p8_unlock] applied: {\"w\": 3.0, \"lib_guard\": null, \"skip_weak\": true, \" {\"w\": 3.0, \"lib_guard\": null, \"skip_weak\": true, \"full\": false, \"xform\": false, \"only\": null, \"rerun\": true, \"stats\": {\"lists\": 80, \"leader_kept\": 12, \"eligible\": 13, \"weak_skipped\": 53, \"no_isomer\": 2}, \"changed\": 13, \"rank1_changed\": 13, \"from_rank\": {\"4\": 1, \"5\": 4, \"3\": 4, \"6\": 2, \"2\": 2}, \"seconds\": 0.2}"
+    ],
+    "dedup": [],
+    "neon": [],
+    "strat": [
+     "[strat] applied: {\"group\": \"weak\", \"snapshot\": \"submission_pre_over {\"group\": \"weak\", \"snapshot\": \"submission_pre_overlay.csv\", \"molecules\": 80, \"weak\": 53, \"picked\": 53, \"changed\": 53, \"rank1_changed\": 1, \"missing\": 0, \"seconds\": 0.0}"
+    ],
+    "swap": [
+     "[c2a] swap written: fires 1 | {\"arm\": \"a\", \"rerun\": true, \"sess {\"arm\": \"a\", \"rerun\": true, \"session_h\": 0.856, \"cap\": 15, \"lib_guard\": null, \"molecules\": 80, \"e160\": {\"status\": \"applied\", \"n_v10_scored\": 80, \"n_v9_scored\": 80, \"n_cp_scored\": 80, \"n_v11_scored\": 80, \"n_ice_scored\": 74, \"n_gl_scored\": 73, \"n_pos_fused\": 75, \"n_neg_fused\": 5, \"n_5p_reranked\": 80}, \"stats\": {\"a\": {\"lists\": 5, \"no_isomer\": 2, \"with_isomer\": 3, \"no_agreement\": 2, \"eligible\": 1, \"fired\": 1}, \"b\": {\"lists\": 75, \"with_isomer\": 74, \"no_agreement\": 41, \"eligible\": 33, \"no_isomer\": 1, \"fired\": 15}, \"c\": {\"pre_file\": 1, \"post_file\": 1, \"eligible\": 0, \"fired\": 0}}, \"overlap\": {\"ab\": 0,"
+    ]
+   },
+   "strict": {
+    "changed_vs_ctrl": 0,
+    "rank1_vs_ctrl": 0,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [
+     "[p8_unlock] commit dry run (submission.csv unchanged): {\"w\": 3.0, \"lib_ {\"w\": 3.0, \"lib_guard\": 0.95, \"skip_weak\": true, \"full\": false, \"xform\": false, \"only\": null, \"rerun\": false, \"stats\": {\"lists\": 80, \"lib_guarded\": 80}, \"changed\": 0, \"rank1_changed\": 0, \"from_rank\": {}, \"seconds\": 0.0}"
+    ],
+    "dedup": [],
+    "neon": [],
+    "strat": [
+     "[strat] applied: {\"group\": \"weak\", \"snapshot\": \"submission_pre_over {\"group\": \"weak\", \"snapshot\": \"submission_pre_overlay.csv\", \"molecules\": 80, \"weak\": 0, \"picked\": 0, \"changed\": 0, \"rank1_changed\": 0, \"missing\": 0, \"seconds\": 0.0}"
+    ],
+    "swap": [
+     "[c2a] commit dry run ok (submission.csv unchanged): would fire  {\"arm\": \"a\", \"rerun\": false, \"session_h\": 0.856, \"cap\": 15, \"lib_guard\": 0.825, \"molecules\": 80, \"e160\": {\"status\": \"applied\", \"n_v10_scored\": 80, \"n_v9_scored\": 80, \"n_cp_scored\": 80, \"n_v11_scored\": 80, \"n_ice_scored\": 74, \"n_gl_scored\": 73, \"n_pos_fused\": 75, \"n_neg_fused\": 5, \"n_5p_reranked\": 80}, \"stats\": {\"a\": {\"lists\": 5, \"no_isomer\": 2, \"with_isomer\": 3, \"no_agreement\": 2, \"eligible\": 1, \"fired\": 1}, \"b\": {\"lists\": 75, \"with_isomer\": 73, \"no_agreement\": 29, \"eligible\": 44, \"no_isomer\": 2, \"fired\": 15}, \"c\": {\"pre_file\": 1, \"post_file\": 1, \"eligible\": 0, \"fired\": 0}}, \"overlap\": {\"ab\": "
+    ]
+   }
+  },
+  "submission_17": {
+   "shipped": {
+    "changed_vs_ctrl": 0,
+    "rank1_vs_ctrl": 0,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [
+     "[p8_unlock] applied: {\"w\": 3.0, \"lib_guard\": 0.825, \"skip_weak\": true,  {\"w\": 3.0, \"lib_guard\": 0.825, \"skip_weak\": true, \"full\": false, \"xform\": false, \"only\": null, \"rerun\": true, \"stats\": {\"lists\": 80, \"lib_guarded\": 80}, \"changed\": 0, \"rank1_changed\": 0, \"from_rank\": {}, \"seconds\": 0.0}",
+     "[p9_unlock_weak] weak group: 0 lists",
+     "[p9_unlock_weak] applied: {\"w\": 3.0, \"lib_guard\": 0.825, \"skip_weak\": true,  {\"w\": 3.0, \"lib_guard\": 0.825, \"skip_weak\": true, \"full\": false, \"xform\": false, \"only\": 0, \"rerun\": true, \"stats\": {}, \"changed\": 0, \"rank1_changed\": 0, \"from_rank\": {}, \"seconds\": 0.0}"
+    ],
+    "dedup": [],
+    "neon": [],
+    "strat": [
+     "[strat] applied: {\"group\": \"weak\", \"snapshot\": \"submission_pre_over {\"group\": \"weak\", \"snapshot\": \"submission_pre_overlay.csv\", \"molecules\": 80, \"weak\": 0, \"picked\": 0, \"changed\": 0, \"rank1_changed\": 0, \"missing\": 0, \"seconds\": 0.0}"
+    ],
+    "swap": [
+     "[c2a] NO CHANGE (list kept): arm a: no molecule fired"
+    ]
+   },
+   "open": {
+    "changed_vs_ctrl": 20,
+    "rank1_vs_ctrl": 20,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [
+     "[p8_unlock] applied: {\"w\": 3.0, \"lib_guard\": null, \"skip_weak\": true, \" {\"w\": 3.0, \"lib_guard\": null, \"skip_weak\": true, \"full\": false, \"xform\": false, \"only\": null, \"rerun\": true, \"stats\": {\"lists\": 80, \"leader_kept\": 12, \"eligible\": 13, \"weak_skipped\": 53, \"no_isomer\": 2}, \"changed\": 13, \"rank1_changed\": 13, \"from_rank\": {\"4\": 1, \"5\": 4, \"3\": 4, \"6\": 2, \"2\": 2}, \"seconds\": 0.2}",
+     "[p9_unlock_weak] weak group: 53 lists",
+     "[p9_unlock_weak] applied: {\"w\": 3.0, \"lib_guard\": null, \"skip_weak\": true, \" {\"w\": 3.0, \"lib_guard\": null, \"skip_weak\": true, \"full\": false, \"xform\": false, \"only\": 53, \"rerun\": true, \"stats\": {\"lists\": 53, \"leader_kept\": 32, \"eligible\": 20, \"no_isomer\": 1}, \"changed\": 20, \"rank1_changed\": 20, \"from_rank\": {\"3\": 6, \"5\": 1, \"21\": 1, \"24\": 1, \"17\": 1, \"19\": 1, \"7\": 1, \"8\": 1, \"16\": 2, \"2\": 1, \"6\": 1, \"14\": 1, \"22\": 1, \"9\": 1}, \"seconds\": 0.4}"
+    ],
+    "dedup": [],
+    "neon": [],
+    "strat": [
+     "[strat] applied: {\"group\": \"weak\", \"snapshot\": \"submission_pre_over {\"group\": \"weak\", \"snapshot\": \"submission_pre_overlay.csv\", \"molecules\": 80, \"weak\": 53, \"picked\": 53, \"changed\": 53, \"rank1_changed\": 1, \"missing\": 0, \"seconds\": 0.0}"
+    ],
+    "swap": [
+     "[c2a] swap written: fires 1 | {\"arm\": \"a\", \"rerun\": true, \"sess {\"arm\": \"a\", \"rerun\": true, \"session_h\": 0.857, \"cap\": 15, \"lib_guard\": null, \"molecules\": 80, \"e160\": {\"status\": \"applied\", \"n_v10_scored\": 80, \"n_v9_scored\": 80, \"n_cp_scored\": 80, \"n_v11_scored\": 80, \"n_ice_scored\": 74, \"n_gl_scored\": 73, \"n_pos_fused\": 75, \"n_neg_fused\": 5, \"n_5p_reranked\": 80}, \"stats\": {\"a\": {\"lists\": 5, \"no_isomer\": 2, \"with_isomer\": 3, \"no_agreement\": 2, \"eligible\": 1, \"fired\": 1}, \"b\": {\"lists\": 75, \"with_isomer\": 74, \"no_agreement\": 58, \"eligible\": 16, \"no_isomer\": 1, \"fired\": 15}, \"c\": {\"pre_file\": 1, \"post_file\": 1, \"eligible\": 0, \"fired\": 0}}, \"overlap\": {\"ab\": 0,"
+    ]
+   },
+   "strict": {
+    "changed_vs_ctrl": 0,
+    "rank1_vs_ctrl": 0,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [
+     "[p8_unlock] commit dry run (submission.csv unchanged): {\"w\": 3.0, \"lib_ {\"w\": 3.0, \"lib_guard\": 0.825, \"skip_weak\": true, \"full\": false, \"xform\": false, \"only\": null, \"rerun\": false, \"stats\": {\"lists\": 80, \"lib_guarded\": 80}, \"changed\": 0, \"rank1_changed\": 0, \"from_rank\": {}, \"seconds\": 0.0}",
+     "[p9_unlock_weak] weak group: 0 lists",
+     "[p9_unlock_weak] commit dry run (submission.csv unchanged): {\"w\": 3.0, \"lib_ {\"w\": 3.0, \"lib_guard\": 0.825, \"skip_weak\": true, \"full\": false, \"xform\": false, \"only\": 0, \"rerun\": false, \"stats\": {}, \"changed\": 0, \"rank1_changed\": 0, \"from_rank\": {}, \"seconds\": 0.0}"
+    ],
+    "dedup": [],
+    "neon": [],
+    "strat": [
+     "[strat] applied: {\"group\": \"weak\", \"snapshot\": \"submission_pre_over {\"group\": \"weak\", \"snapshot\": \"submission_pre_overlay.csv\", \"molecules\": 80, \"weak\": 0, \"picked\": 0, \"changed\": 0, \"rank1_changed\": 0, \"missing\": 0, \"seconds\": 0.0}"
+    ],
+    "swap": [
+     "[c2a] commit dry run ok (submission.csv unchanged): would fire  {\"arm\": \"a\", \"rerun\": false, \"session_h\": 0.857, \"cap\": 15, \"lib_guard\": 0.825, \"molecules\": 80, \"e160\": {\"status\": \"applied\", \"n_v10_scored\": 80, \"n_v9_scored\": 80, \"n_cp_scored\": 80, \"n_v11_scored\": 80, \"n_ice_scored\": 74, \"n_gl_scored\": 73, \"n_pos_fused\": 75, \"n_neg_fused\": 5, \"n_5p_reranked\": 80}, \"stats\": {\"a\": {\"lists\": 5, \"no_isomer\": 2, \"with_isomer\": 3, \"no_agreement\": 2, \"eligible\": 1, \"fired\": 1}, \"b\": {\"lists\": 75, \"with_isomer\": 73, \"no_agreement\": 29, \"eligible\": 44, \"no_isomer\": 2, \"fired\": 15}, \"c\": {\"pre_file\": 1, \"post_file\": 1, \"eligible\": 0, \"fired\": 0}}, \"overlap\": {\"ab\": "
+    ]
+   }
+  },
+  "submission_18": {
+   "shipped": {
+    "changed_vs_ctrl": 0,
+    "rank1_vs_ctrl": 0,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [
+     "[p8_unlock] applied: {\"w\": 3.0, \"lib_guard\": 0.825, \"skip_weak\": true,  {\"w\": 3.0, \"lib_guard\": 0.825, \"skip_weak\": true, \"full\": false, \"xform\": true, \"only\": null, \"rerun\": true, \"stats\": {\"lists\": 80, \"lib_guarded\": 80}, \"changed\": 0, \"rank1_changed\": 0, \"from_rank\": {}, \"seconds\": 0.0}"
+    ],
+    "dedup": [],
+    "neon": [],
+    "strat": [
+     "[strat] applied: {\"group\": \"weak\", \"snapshot\": \"submission_pre_over {\"group\": \"weak\", \"snapshot\": \"submission_pre_overlay.csv\", \"molecules\": 80, \"weak\": 0, \"picked\": 0, \"changed\": 0, \"rank1_changed\": 0, \"missing\": 0, \"seconds\": 0.0}"
+    ],
+    "swap": [
+     "[c2a] NO CHANGE (list kept): arm a: no molecule fired"
+    ]
+   },
+   "open": {
+    "changed_vs_ctrl": 4,
+    "rank1_vs_ctrl": 4,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [
+     "[p8_unlock] applied: {\"w\": 3.0, \"lib_guard\": null, \"skip_weak\": true, \" {\"w\": 3.0, \"lib_guard\": null, \"skip_weak\": true, \"full\": false, \"xform\": true, \"only\": null, \"rerun\": true, \"stats\": {\"lists\": 80, \"leader_kept\": 12, \"eligible\": 15, \"weak_skipped\": 53}, \"changed\": 15, \"rank1_changed\": 15, \"from_rank\": {\"4\": 2, \"2\": 3, \"5\": 4, \"3\": 4, \"6\": 2}, \"seconds\": 0.2}"
+    ],
+    "dedup": [],
+    "neon": [],
+    "strat": [
+     "[strat] applied: {\"group\": \"weak\", \"snapshot\": \"submission_pre_over {\"group\": \"weak\", \"snapshot\": \"submission_pre_overlay.csv\", \"molecules\": 80, \"weak\": 53, \"picked\": 53, \"changed\": 53, \"rank1_changed\": 1, \"missing\": 0, \"seconds\": 0.0}"
+    ],
+    "swap": [
+     "[c2a] swap written: fires 1 | {\"arm\": \"a\", \"rerun\": true, \"sess {\"arm\": \"a\", \"rerun\": true, \"session_h\": 0.857, \"cap\": 15, \"lib_guard\": null, \"molecules\": 80, \"e160\": {\"status\": \"applied\", \"n_v10_scored\": 80, \"n_v9_scored\": 80, \"n_cp_scored\": 80, \"n_v11_scored\": 80, \"n_ice_scored\": 74, \"n_gl_scored\": 73, \"n_pos_fused\": 75, \"n_neg_fused\": 5, \"n_5p_reranked\": 80}, \"stats\": {\"a\": {\"lists\": 5, \"with_isomer\": 5, \"no_agreement\": 4, \"eligible\": 1, \"fired\": 1}, \"b\": {\"lists\": 75, \"with_isomer\": 74, \"no_agreement\": 41, \"eligible\": 33, \"no_isomer\": 1, \"fired\": 15}, \"c\": {\"pre_file\": 1, \"post_file\": 1, \"eligible\": 0, \"fired\": 0}}, \"overlap\": {\"ab\": 0, \"ac\": 0, \"bc\": "
+    ]
+   },
+   "strict": {
+    "changed_vs_ctrl": 0,
+    "rank1_vs_ctrl": 0,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [
+     "[p8_unlock] commit dry run (submission.csv unchanged): {\"w\": 3.0, \"lib_ {\"w\": 3.0, \"lib_guard\": 0.825, \"skip_weak\": true, \"full\": false, \"xform\": true, \"only\": null, \"rerun\": false, \"stats\": {\"lists\": 80, \"lib_guarded\": 80}, \"changed\": 0, \"rank1_changed\": 0, \"from_rank\": {}, \"seconds\": 0.0}"
+    ],
+    "dedup": [],
+    "neon": [],
+    "strat": [
+     "[strat] applied: {\"group\": \"weak\", \"snapshot\": \"submission_pre_over {\"group\": \"weak\", \"snapshot\": \"submission_pre_overlay.csv\", \"molecules\": 80, \"weak\": 0, \"picked\": 0, \"changed\": 0, \"rank1_changed\": 0, \"missing\": 0, \"seconds\": 0.0}"
+    ],
+    "swap": [
+     "[c2a] commit dry run ok (submission.csv unchanged): would fire  {\"arm\": \"a\", \"rerun\": false, \"session_h\": 0.858, \"cap\": 15, \"lib_guard\": 0.825, \"molecules\": 80, \"e160\": {\"status\": \"applied\", \"n_v10_scored\": 80, \"n_v9_scored\": 80, \"n_cp_scored\": 80, \"n_v11_scored\": 80, \"n_ice_scored\": 74, \"n_gl_scored\": 73, \"n_pos_fused\": 75, \"n_neg_fused\": 5, \"n_5p_reranked\": 80}, \"stats\": {\"a\": {\"lists\": 5, \"no_isomer\": 2, \"with_isomer\": 3, \"no_agreement\": 2, \"eligible\": 1, \"fired\": 1}, \"b\": {\"lists\": 75, \"with_isomer\": 73, \"no_agreement\": 29, \"eligible\": 44, \"no_isomer\": 2, \"fired\": 15}, \"c\": {\"pre_file\": 1, \"post_file\": 1, \"eligible\": 0, \"fired\": 0}}, \"overlap\": {\"ab\": "
+    ]
+   }
+  },
+  "submission_19": {
+   "shipped": {
+    "changed_vs_ctrl": 0,
+    "rank1_vs_ctrl": 0,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [
+     "[p8_unlock] applied: {\"w\": 3.0, \"lib_guard\": 0.825, \"skip_weak\": true,  {\"w\": 3.0, \"lib_guard\": 0.825, \"skip_weak\": true, \"full\": false, \"xform\": false, \"only\": null, \"rerun\": true, \"stats\": {\"lists\": 80, \"lib_guarded\": 80}, \"changed\": 0, \"rank1_changed\": 0, \"from_rank\": {}, \"seconds\": 0.0}"
+    ],
+    "dedup": [],
+    "neon": [],
+    "strat": [
+     "[strat] applied: {\"group\": \"weak\", \"snapshot\": \"submission_pre_over {\"group\": \"weak\", \"snapshot\": \"submission_pre_overlay.csv\", \"molecules\": 80, \"weak\": 0, \"picked\": 0, \"changed\": 0, \"rank1_changed\": 0, \"missing\": 0, \"seconds\": 0.0}"
+    ],
+    "swap": [
+     "[c2a] NO CHANGE (list kept): arm a: no molecule fired"
+    ]
+   },
+   "open": {
+    "changed_vs_ctrl": 1,
+    "rank1_vs_ctrl": 1,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [
+     "[p8_unlock] applied: {\"w\": 3.0, \"lib_guard\": null, \"skip_weak\": true, \" {\"w\": 3.0, \"lib_guard\": null, \"skip_weak\": true, \"full\": false, \"xform\": false, \"only\": null, \"rerun\": true, \"stats\": {\"lists\": 80, \"leader_kept\": 12, \"eligible\": 13, \"weak_skipped\": 53, \"no_isomer\": 2}, \"changed\": 13, \"rank1_changed\": 13, \"from_rank\": {\"4\": 1, \"5\": 4, \"3\": 4, \"6\": 2, \"2\": 2}, \"seconds\": 0.2}"
+    ],
+    "dedup": [],
+    "neon": [],
+    "strat": [
+     "[strat] applied: {\"group\": \"weak\", \"snapshot\": \"submission_pre_over {\"group\": \"weak\", \"snapshot\": \"submission_pre_overlay.csv\", \"molecules\": 80, \"weak\": 53, \"picked\": 53, \"changed\": 53, \"rank1_changed\": 1, \"missing\": 0, \"seconds\": 0.0}"
+    ],
+    "swap": [
+     "[c2a] NO CHANGE (list kept): arm a: no molecule fired"
+    ]
+   },
+   "strict": {
+    "changed_vs_ctrl": 0,
+    "rank1_vs_ctrl": 0,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [
+     "[p8_unlock] commit dry run (submission.csv unchanged): {\"w\": 3.0, \"lib_ {\"w\": 3.0, \"lib_guard\": 0.825, \"skip_weak\": true, \"full\": false, \"xform\": false, \"only\": null, \"rerun\": false, \"stats\": {\"lists\": 80, \"lib_guarded\": 80}, \"changed\": 0, \"rank1_changed\": 0, \"from_rank\": {}, \"seconds\": 0.0}"
+    ],
+    "dedup": [],
+    "neon": [],
+    "strat": [
+     "[strat] applied: {\"group\": \"weak\", \"snapshot\": \"submission_pre_over {\"group\": \"weak\", \"snapshot\": \"submission_pre_overlay.csv\", \"molecules\": 80, \"weak\": 0, \"picked\": 0, \"changed\": 0, \"rank1_changed\": 0, \"missing\": 0, \"seconds\": 0.0}"
+    ],
+    "swap": [
+     "[c2a] commit dry run ok (submission.csv unchanged): would fire  {\"arm\": \"a\", \"rerun\": false, \"session_h\": 0.858, \"cap\": 0, \"lib_guard\": 0.825, \"molecules\": 80, \"e160\": {\"status\": \"applied\", \"n_v10_scored\": 80, \"n_v9_scored\": 80, \"n_cp_scored\": 80, \"n_v11_scored\": 80, \"n_ice_scored\": 74, \"n_gl_scored\": 73, \"n_pos_fused\": 75, \"n_neg_fused\": 5, \"n_5p_reranked\": 80}, \"stats\": {\"a\": {\"lists\": 5, \"no_isomer\": 2, \"with_isomer\": 3, \"no_agreement\": 2, \"eligible\": 1, \"fired\": 0}, \"b\": {\"lists\": 75, \"with_isomer\": 73, \"no_agreement\": 29, \"eligible\": 44, \"no_isomer\": 2, \"fired\": 0}, \"c\": {\"pre_file\": 1, \"post_file\": 1, \"eligible\": 0, \"fired\": 0}}, \"overlap\": {\"ab\": 0,"
+    ]
+   }
+  },
+  "submission_20": {
+   "shipped": {
+    "changed_vs_ctrl": 0,
+    "rank1_vs_ctrl": 0,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [
+     "[p8_unlock] applied: {\"w\": 6.0, \"lib_guard\": 0.95, \"skip_weak\": true, \" {\"w\": 6.0, \"lib_guard\": 0.95, \"skip_weak\": true, \"full\": true, \"xform\": false, \"only\": null, \"rerun\": true, \"stats\": {\"lists\": 80, \"lib_guarded\": 80}, \"changed\": 0, \"rank1_changed\": 0, \"from_rank\": {}, \"seconds\": 0.0}",
+     "[p9_unlock_weak] weak group: 0 lists",
+     "[p9_unlock_weak] applied: {\"w\": 6.0, \"lib_guard\": 0.95, \"skip_weak\": true, \" {\"w\": 6.0, \"lib_guard\": 0.95, \"skip_weak\": true, \"full\": true, \"xform\": false, \"only\": 0, \"rerun\": true, \"stats\": {}, \"changed\": 0, \"rank1_changed\": 0, \"from_rank\": {}, \"seconds\": 0.0}"
+    ],
+    "dedup": [],
+    "neon": [],
+    "strat": [
+     "[strat] applied: {\"group\": \"weak\", \"snapshot\": \"submission_pre_over {\"group\": \"weak\", \"snapshot\": \"submission_pre_overlay.csv\", \"molecules\": 80, \"weak\": 0, \"picked\": 0, \"changed\": 0, \"rank1_changed\": 0, \"missing\": 0, \"seconds\": 0.0}"
+    ],
+    "swap": [
+     "[c2a] NO CHANGE (list kept): arm a: no molecule fired"
+    ]
+   },
+   "open": {
+    "changed_vs_ctrl": 80,
+    "rank1_vs_ctrl": 30,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [
+     "[p8_unlock] applied: {\"w\": 6.0, \"lib_guard\": null, \"skip_weak\": true, \" {\"w\": 6.0, \"lib_guard\": null, \"skip_weak\": true, \"full\": true, \"xform\": false, \"only\": null, \"rerun\": true, \"stats\": {\"lists\": 80, \"leader_kept\": 12, \"reordered\": 27, \"eligible\": 15, \"weak_skipped\": 53, \"no_isomer\": 2}, \"changed\": 27, \"rank1_changed\": 15, \"from_rank\": {\"4\": 1, \"5\": 6, \"3\": 4, \"6\": 2, \"2\": 2}, \"seconds\": 0.2}",
+     "[p9_unlock_weak] weak group: 53 lists",
+     "[p9_unlock_weak] applied: {\"w\": 6.0, \"lib_guard\": null, \"skip_weak\": true, \" {\"w\": 6.0, \"lib_guard\": null, \"skip_weak\": true, \"full\": true, \"xform\": false, \"only\": 53, \"rerun\": true, \"stats\": {\"lists\": 53, \"leader_kept\": 25, \"reordered\": 53, \"eligible\": 28, \"no_isomer\": 1}, \"changed\": 53, \"rank1_changed\": 28, \"from_rank\": {\"24\": 2, \"5\": 1, \"3\": 4, \"21\": 1, \"17\": 2, \"19\": 1, \"12\": 1, \"2\": 5, \"4\": 1, \"23\": 1, \"7\": 1, \"8\": 1, \"16\": 2, \"6\": 2, \"25\": 1, \"22\": 1, \"9\": 1}, \"seconds\": 0.4}"
+    ],
+    "dedup": [],
+    "neon": [],
+    "strat": [
+     "[strat] applied: {\"group\": \"weak\", \"snapshot\": \"submission_pre_over {\"group\": \"weak\", \"snapshot\": \"submission_pre_overlay.csv\", \"molecules\": 80, \"weak\": 53, \"picked\": 53, \"changed\": 53, \"rank1_changed\": 1, \"missing\": 0, \"seconds\": 0.0}"
+    ],
+    "swap": [
+     "[c2a] NO CHANGE (list kept): arm a: no molecule fired"
+    ]
+   },
+   "strict": {
+    "changed_vs_ctrl": 0,
+    "rank1_vs_ctrl": 0,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [
+     "[p8_unlock] commit dry run (submission.csv unchanged): {\"w\": 6.0, \"lib_ {\"w\": 6.0, \"lib_guard\": 0.95, \"skip_weak\": true, \"full\": true, \"xform\": false, \"only\": null, \"rerun\": false, \"stats\": {\"lists\": 80, \"lib_guarded\": 80}, \"changed\": 0, \"rank1_changed\": 0, \"from_rank\": {}, \"seconds\": 0.0}",
+     "[p9_unlock_weak] weak group: 0 lists",
+     "[p9_unlock_weak] commit dry run (submission.csv unchanged): {\"w\": 6.0, \"lib_ {\"w\": 6.0, \"lib_guard\": 0.95, \"skip_weak\": true, \"full\": true, \"xform\": false, \"only\": 0, \"rerun\": false, \"stats\": {}, \"changed\": 0, \"rank1_changed\": 0, \"from_rank\": {}, \"seconds\": 0.0}"
+    ],
+    "dedup": [],
+    "neon": [],
+    "strat": [
+     "[strat] applied: {\"group\": \"weak\", \"snapshot\": \"submission_pre_over {\"group\": \"weak\", \"snapshot\": \"submission_pre_overlay.csv\", \"molecules\": 80, \"weak\": 0, \"picked\": 0, \"changed\": 0, \"rank1_changed\": 0, \"missing\": 0, \"seconds\": 0.0}"
+    ],
+    "swap": [
+     "[c2a] commit dry run ok (submission.csv unchanged): would fire  {\"arm\": \"a\", \"rerun\": false, \"session_h\": 0.859, \"cap\": 15, \"lib_guard\": 0.825, \"molecules\": 80, \"e160\": {\"status\": \"applied\", \"n_v10_scored\": 80, \"n_v9_scored\": 80, \"n_cp_scored\": 80, \"n_v11_scored\": 80, \"n_ice_scored\": 74, \"n_gl_scored\": 73, \"n_pos_fused\": 75, \"n_neg_fused\": 5, \"n_5p_reranked\": 80}, \"stats\": {\"a\": {\"lists\": 5, \"no_isomer\": 2, \"with_isomer\": 3, \"no_agreement\": 2, \"eligible\": 1, \"fired\": 1}, \"b\": {\"lists\": 75, \"with_isomer\": 73, \"no_agreement\": 29, \"eligible\": 44, \"no_isomer\": 2, \"fired\": 15}, \"c\": {\"pre_file\": 1, \"post_file\": 1, \"eligible\": 0, \"fired\": 0}}, \"overlap\": {\"ab\": "
+    ]
+   }
+  },
+  "submission_21": {
+   "shipped": {
+    "changed_vs_ctrl": 0,
+    "rank1_vs_ctrl": 0,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [
+     "[p8_unlock] applied: {\"w\": 3.0, \"lib_guard\": 0.825, \"skip_weak\": true,  {\"w\": 3.0, \"lib_guard\": 0.825, \"skip_weak\": true, \"full\": false, \"xform\": false, \"only\": null, \"rerun\": true, \"stats\": {\"lists\": 80, \"lib_guarded\": 80}, \"changed\": 0, \"rank1_changed\": 0, \"from_rank\": {}, \"seconds\": 0.0}"
+    ],
+    "dedup": [],
+    "neon": [
+     "[neon17_cell39] live rerun: {\"status\": \"no active molecules (all shielded o {\"status\": \"no active molecules (all shielded or <3 cands): submission unchanged\", \"alpha_jn\": 0.45, \"w_log\": 0.31, \"rrf_alpha\": 0.25, \"lib_shield_tau\": 0.8, \"keep1\": true, \"device\": \"cuda\", \"lib_shield_entries\": 80, \"n_sub_mols\": 80, \"n_lib_shielded\": 80, \"n_active\": 0, \"seconds\": 0.1}"
+    ],
+    "strat": [
+     "[strat] applied: {\"group\": \"weak\", \"snapshot\": \"submission_pre_over {\"group\": \"weak\", \"snapshot\": \"submission_pre_overlay.csv\", \"molecules\": 80, \"weak\": 0, \"picked\": 0, \"changed\": 0, \"rank1_changed\": 0, \"missing\": 0, \"seconds\": 0.0}"
+    ],
+    "swap": [
+     "[c2a] NO CHANGE (list kept): arm a: no molecule fired"
+    ]
+   },
+   "open": {
+    "changed_vs_ctrl": 80,
+    "rank1_vs_ctrl": 0,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [
+     "[p8_unlock] applied: {\"w\": 3.0, \"lib_guard\": null, \"skip_weak\": true, \" {\"w\": 3.0, \"lib_guard\": null, \"skip_weak\": true, \"full\": false, \"xform\": false, \"only\": null, \"rerun\": true, \"stats\": {\"lists\": 80, \"leader_kept\": 12, \"eligible\": 13, \"weak_skipped\": 53, \"no_isomer\": 2}, \"changed\": 13, \"rank1_changed\": 13, \"from_rank\": {\"4\": 1, \"5\": 4, \"3\": 4, \"6\": 2, \"2\": 2}, \"seconds\": 0.2}"
+    ],
+    "dedup": [],
+    "neon": [
+     "[neon17_cell39] live rerun: {\"status\": \"written\", \"alpha_jn\": 0.45, \"w_log\" {\"status\": \"written\", \"alpha_jn\": 0.45, \"w_log\": 0.31, \"rrf_alpha\": 0.25, \"lib_shield_tau\": 9.9, \"keep1\": true, \"device\": \"cuda\", \"lib_shield_entries\": 80, \"n_sub_mols\": 80, \"n_lib_shielded\": 0, \"n_active\": 80, \"fp_stats\": {\"total_unique\": 1999, \"pool_hit\": 484, \"rdkit_ok\": 1515, \"rdkit_fail\": 0}, \"fp_seconds\": 4.8, \"graph_feat_seconds\": 1.75, \"graph_valid\": 1999, \"graph_fail\": 0, \"n_single_specs\": 236, \"n_merged_specs\": 75, \"crossattn_ckpt\": \"cross_attn_v3.pt\", \"fragdiff_ckpt\": \"fragdiff_v2.pt\", \"molgraph_ckpt\": \"molgraph_2d_v2.pt\", \"isoset_ckpt\": \"isoset_crossattn_v2.pt\", \"atompeak_ckpt\": \"a",
+     "[neon17_12arch_fdb] COMPLETE: {\"status\": \"written\", \"alpha_jn\": 0.45, \"w_log\":  {\"status\": \"written\", \"alpha_jn\": 0.45, \"w_log\": 0.31, \"rrf_alpha\": 0.25, \"lib_shield_tau\": 9.9, \"keep1\": true, \"device\": \"cuda\", \"lib_shield_entries\": 80, \"n_sub_mols\": 80, \"n_lib_shielded\": 0, \"n_active\": 80, \"fp_stats\": {\"total_unique\": 1999, \"pool_hit\": 484, \"rdkit_ok\": 1515, \"rdkit_fail\": 0}, \"fp_seconds\": 4.8, \"graph_feat_seconds\": 1.75, \"graph_valid\": 1999, \"graph_fail\": 0, \"n_single_specs\": 236, \"n_merged_specs\": 75, \"crossattn_ckpt\": \"cross_attn_v3.pt\", \"fragdiff_ckpt\": \"fragdiff_v2.pt\", \"molgraph_ckpt\": \"molgraph_2d_v2.pt\", \"isoset_ckpt\": \"isoset_crossattn_v2.pt\", \"atompeak_ckpt\": \"a"
+    ],
+    "strat": [
+     "[strat] applied: {\"group\": \"weak\", \"snapshot\": \"submission_pre_over {\"group\": \"weak\", \"snapshot\": \"submission_pre_overlay.csv\", \"molecules\": 80, \"weak\": 53, \"picked\": 53, \"changed\": 53, \"rank1_changed\": 1, \"missing\": 0, \"seconds\": 0.0}"
+    ],
+    "swap": [
+     "[c2a] swap written: fires 1 | {\"arm\": \"a\", \"rerun\": true, \"sess {\"arm\": \"a\", \"rerun\": true, \"session_h\": 0.859, \"cap\": 15, \"lib_guard\": null, \"molecules\": 80, \"e160\": {\"status\": \"applied\", \"n_v10_scored\": 80, \"n_v9_scored\": 80, \"n_cp_scored\": 80, \"n_v11_scored\": 80, \"n_ice_scored\": 74, \"n_gl_scored\": 73, \"n_pos_fused\": 75, \"n_neg_fused\": 5, \"n_5p_reranked\": 80}, \"stats\": {\"a\": {\"lists\": 5, \"no_isomer\": 2, \"with_isomer\": 3, \"no_agreement\": 2, \"eligible\": 1, \"fired\": 1}, \"b\": {\"lists\": 75, \"with_isomer\": 74, \"no_agreement\": 41, \"eligible\": 33, \"no_isomer\": 1, \"fired\": 15}, \"c\": {\"pre_file\": 1, \"post_file\": 1, \"eligible\": 0, \"fired\": 0}}, \"overlap\": {\"ab\": 0,"
+    ]
+   },
+   "strict": {
+    "changed_vs_ctrl": 0,
+    "rank1_vs_ctrl": 0,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [
+     "[p8_unlock] commit dry run (submission.csv unchanged): {\"w\": 3.0, \"lib_ {\"w\": 3.0, \"lib_guard\": 0.825, \"skip_weak\": true, \"full\": false, \"xform\": false, \"only\": null, \"rerun\": false, \"stats\": {\"lists\": 80, \"lib_guarded\": 80}, \"changed\": 0, \"rank1_changed\": 0, \"from_rank\": {}, \"seconds\": 0.0}"
+    ],
+    "dedup": [],
+    "neon": [
+     "[neon17_cell39] commit dry run: {\"status\": \"no active molecules (all shield {\"status\": \"no active molecules (all shielded or <3 cands): submission unchanged\", \"alpha_jn\": 0.45, \"w_log\": 0.31, \"rrf_alpha\": 0.25, \"lib_shield_tau\": 0.8, \"keep1\": true, \"device\": \"cuda\", \"lib_shield_entries\": 80, \"n_sub_mols\": 80, \"n_lib_shielded\": 80, \"n_active\": 0, \"seconds\": 0.06, \"commit_selftest\": {\"status\": \"written\", \"device\": \"cuda\", \"models_used\": {\"em_fpformer\": 0.19, \"specconv\": 0.15, \"cross_attn\": 0.1, \"isoset_crossattn\": 0.07, \"molgraph_2d\": 0.07, \"atompeak_bridge\": 0.11, \"fragdiff_emformer\": 0.21, \"fragdiff_bridge\": 0.1}, \"crossattn_ckpt\": \"cross_attn_v3.pt\", \"fragdiff_ckpt\":",
+     "[neon17_12arch_fdb] COMPLETE: {\"status\": \"written\", \"alpha_jn\": 0.45, \"w_log\":  {\"status\": \"written\", \"alpha_jn\": 0.45, \"w_log\": 0.31, \"rrf_alpha\": 0.25, \"lib_shield_tau\": 0.8, \"keep1\": true, \"device\": \"cuda\", \"lib_shield_entries\": 0, \"n_sub_mols\": 4, \"n_lib_shielded\": 0, \"n_active\": 4, \"fp_stats\": {\"total_unique\": 100, \"pool_hit\": 36, \"rdkit_ok\": 64, \"rdkit_fail\": 0}, \"fp_seconds\": 0.61, \"graph_feat_seconds\": 0.09, \"graph_valid\": 100, \"graph_fail\": 0, \"n_single_specs\": 18, \"n_merged_specs\": 6, \"crossattn_ckpt\": \"cross_attn_v3.pt\", \"fragdiff_ckpt\": \"fragdiff_v2.pt\", \"molgraph_ckpt\": \"molgraph_2d_v2.pt\", \"isoset_ckpt\": \"isoset_crossattn_v2.pt\", \"atompeak_ckpt\": \"atompeak_b"
+    ],
+    "strat": [
+     "[strat] applied: {\"group\": \"weak\", \"snapshot\": \"submission_pre_over {\"group\": \"weak\", \"snapshot\": \"submission_pre_overlay.csv\", \"molecules\": 80, \"weak\": 0, \"picked\": 0, \"changed\": 0, \"rank1_changed\": 0, \"missing\": 0, \"seconds\": 0.0}"
+    ],
+    "swap": [
+     "[c2a] commit dry run ok (submission.csv unchanged): would fire  {\"arm\": \"a\", \"rerun\": false, \"session_h\": 0.864, \"cap\": 15, \"lib_guard\": 0.825, \"molecules\": 80, \"e160\": {\"status\": \"applied\", \"n_v10_scored\": 80, \"n_v9_scored\": 80, \"n_cp_scored\": 80, \"n_v11_scored\": 80, \"n_ice_scored\": 74, \"n_gl_scored\": 73, \"n_pos_fused\": 75, \"n_neg_fused\": 5, \"n_5p_reranked\": 80}, \"stats\": {\"a\": {\"lists\": 5, \"no_isomer\": 2, \"with_isomer\": 3, \"no_agreement\": 2, \"eligible\": 1, \"fired\": 1}, \"b\": {\"lists\": 75, \"with_isomer\": 73, \"no_agreement\": 29, \"eligible\": 44, \"no_isomer\": 2, \"fired\": 15}, \"c\": {\"pre_file\": 1, \"post_file\": 1, \"eligible\": 0, \"fired\": 0}}, \"overlap\": {\"ab\": "
+    ]
+   }
+  },
+  "submission_22": {
+   "shipped": {
+    "changed_vs_ctrl": 0,
+    "rank1_vs_ctrl": 0,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [
+     "[p8_unlock] applied: {\"w\": 3.0, \"lib_guard\": 0.825, \"skip_weak\": true,  {\"w\": 3.0, \"lib_guard\": 0.825, \"skip_weak\": true, \"full\": false, \"xform\": false, \"only\": null, \"rerun\": true, \"stats\": {\"lists\": 80, \"lib_guarded\": 80}, \"changed\": 0, \"rank1_changed\": 0, \"from_rank\": {}, \"seconds\": 0.0}"
+    ],
+    "dedup": [],
+    "neon": [
+     "[neon17_cell39] live rerun: {\"status\": \"no active molecules (all shielded o {\"status\": \"no active molecules (all shielded or <3 cands): submission unchanged\", \"alpha_jn\": 0.45, \"w_log\": 0.62, \"rrf_alpha\": 0.25, \"lib_shield_tau\": 0.8, \"keep1\": true, \"device\": \"cuda\", \"lib_shield_entries\": 80, \"n_sub_mols\": 80, \"n_lib_shielded\": 80, \"n_active\": 0, \"seconds\": 0.06}"
+    ],
+    "strat": [
+     "[strat] applied: {\"group\": \"weak\", \"snapshot\": \"submission_pre_over {\"group\": \"weak\", \"snapshot\": \"submission_pre_overlay.csv\", \"molecules\": 80, \"weak\": 0, \"picked\": 0, \"changed\": 0, \"rank1_changed\": 0, \"missing\": 0, \"seconds\": 0.0}"
+    ],
+    "swap": [
+     "[c2a] NO CHANGE (list kept): arm a: no molecule fired"
+    ]
+   },
+   "open": {
+    "changed_vs_ctrl": 80,
+    "rank1_vs_ctrl": 0,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [
+     "[p8_unlock] applied: {\"w\": 3.0, \"lib_guard\": null, \"skip_weak\": true, \" {\"w\": 3.0, \"lib_guard\": null, \"skip_weak\": true, \"full\": false, \"xform\": false, \"only\": null, \"rerun\": true, \"stats\": {\"lists\": 80, \"leader_kept\": 12, \"eligible\": 13, \"weak_skipped\": 53, \"no_isomer\": 2}, \"changed\": 13, \"rank1_changed\": 13, \"from_rank\": {\"4\": 1, \"5\": 4, \"3\": 4, \"6\": 2, \"2\": 2}, \"seconds\": 0.2}"
+    ],
+    "dedup": [],
+    "neon": [
+     "[neon17_cell39] live rerun: {\"status\": \"written\", \"alpha_jn\": 0.45, \"w_log\" {\"status\": \"written\", \"alpha_jn\": 0.45, \"w_log\": 0.62, \"rrf_alpha\": 0.25, \"lib_shield_tau\": 9.9, \"keep1\": true, \"device\": \"cuda\", \"lib_shield_entries\": 80, \"n_sub_mols\": 80, \"n_lib_shielded\": 0, \"n_active\": 80, \"fp_stats\": {\"total_unique\": 1999, \"pool_hit\": 484, \"rdkit_ok\": 1515, \"rdkit_fail\": 0}, \"fp_seconds\": 4.72, \"graph_feat_seconds\": 1.73, \"graph_valid\": 1999, \"graph_fail\": 0, \"n_single_specs\": 236, \"n_merged_specs\": 75, \"crossattn_ckpt\": \"cross_attn_v3.pt\", \"fragdiff_ckpt\": \"fragdiff_v2.pt\", \"molgraph_ckpt\": \"molgraph_2d_v2.pt\", \"isoset_ckpt\": \"isoset_crossattn_v2.pt\", \"atompeak_ckpt\": \"",
+     "[neon17_12arch_fdb] COMPLETE: {\"status\": \"written\", \"alpha_jn\": 0.45, \"w_log\":  {\"status\": \"written\", \"alpha_jn\": 0.45, \"w_log\": 0.62, \"rrf_alpha\": 0.25, \"lib_shield_tau\": 9.9, \"keep1\": true, \"device\": \"cuda\", \"lib_shield_entries\": 80, \"n_sub_mols\": 80, \"n_lib_shielded\": 0, \"n_active\": 80, \"fp_stats\": {\"total_unique\": 1999, \"pool_hit\": 484, \"rdkit_ok\": 1515, \"rdkit_fail\": 0}, \"fp_seconds\": 4.72, \"graph_feat_seconds\": 1.73, \"graph_valid\": 1999, \"graph_fail\": 0, \"n_single_specs\": 236, \"n_merged_specs\": 75, \"crossattn_ckpt\": \"cross_attn_v3.pt\", \"fragdiff_ckpt\": \"fragdiff_v2.pt\", \"molgraph_ckpt\": \"molgraph_2d_v2.pt\", \"isoset_ckpt\": \"isoset_crossattn_v2.pt\", \"atompeak_ckpt\": \""
+    ],
+    "strat": [
+     "[strat] applied: {\"group\": \"weak\", \"snapshot\": \"submission_pre_over {\"group\": \"weak\", \"snapshot\": \"submission_pre_overlay.csv\", \"molecules\": 80, \"weak\": 53, \"picked\": 53, \"changed\": 53, \"rank1_changed\": 1, \"missing\": 0, \"seconds\": 0.0}"
+    ],
+    "swap": [
+     "[c2a] swap written: fires 1 | {\"arm\": \"a\", \"rerun\": true, \"sess {\"arm\": \"a\", \"rerun\": true, \"session_h\": 0.865, \"cap\": 15, \"lib_guard\": null, \"molecules\": 80, \"e160\": {\"status\": \"applied\", \"n_v10_scored\": 80, \"n_v9_scored\": 80, \"n_cp_scored\": 80, \"n_v11_scored\": 80, \"n_ice_scored\": 74, \"n_gl_scored\": 73, \"n_pos_fused\": 75, \"n_neg_fused\": 5, \"n_5p_reranked\": 80}, \"stats\": {\"a\": {\"lists\": 5, \"no_isomer\": 2, \"with_isomer\": 3, \"no_agreement\": 2, \"eligible\": 1, \"fired\": 1}, \"b\": {\"lists\": 75, \"with_isomer\": 74, \"no_agreement\": 41, \"eligible\": 33, \"no_isomer\": 1, \"fired\": 15}, \"c\": {\"pre_file\": 1, \"post_file\": 1, \"eligible\": 0, \"fired\": 0}}, \"overlap\": {\"ab\": 0,"
+    ]
+   },
+   "strict": {
+    "changed_vs_ctrl": 0,
+    "rank1_vs_ctrl": 0,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [
+     "[p8_unlock] commit dry run (submission.csv unchanged): {\"w\": 3.0, \"lib_ {\"w\": 3.0, \"lib_guard\": 0.825, \"skip_weak\": true, \"full\": false, \"xform\": false, \"only\": null, \"rerun\": false, \"stats\": {\"lists\": 80, \"lib_guarded\": 80}, \"changed\": 0, \"rank1_changed\": 0, \"from_rank\": {}, \"seconds\": 0.0}"
+    ],
+    "dedup": [],
+    "neon": [
+     "[neon17_cell39] commit dry run: {\"status\": \"no active molecules (all shield {\"status\": \"no active molecules (all shielded or <3 cands): submission unchanged\", \"alpha_jn\": 0.45, \"w_log\": 0.62, \"rrf_alpha\": 0.25, \"lib_shield_tau\": 0.8, \"keep1\": true, \"device\": \"cuda\", \"lib_shield_entries\": 80, \"n_sub_mols\": 80, \"n_lib_shielded\": 80, \"n_active\": 0, \"seconds\": 0.06, \"commit_selftest\": {\"status\": \"written\", \"device\": \"cuda\", \"models_used\": {\"em_fpformer\": 0.19, \"specconv\": 0.15, \"cross_attn\": 0.1, \"isoset_crossattn\": 0.07, \"molgraph_2d\": 0.07, \"atompeak_bridge\": 0.11, \"fragdiff_emformer\": 0.21, \"fragdiff_bridge\": 0.1}, \"crossattn_ckpt\": \"cross_attn_v3.pt\", \"fragdiff_ckpt\":",
+     "[neon17_12arch_fdb] COMPLETE: {\"status\": \"written\", \"alpha_jn\": 0.45, \"w_log\":  {\"status\": \"written\", \"alpha_jn\": 0.45, \"w_log\": 0.62, \"rrf_alpha\": 0.25, \"lib_shield_tau\": 0.8, \"keep1\": true, \"device\": \"cuda\", \"lib_shield_entries\": 0, \"n_sub_mols\": 4, \"n_lib_shielded\": 0, \"n_active\": 4, \"fp_stats\": {\"total_unique\": 100, \"pool_hit\": 36, \"rdkit_ok\": 64, \"rdkit_fail\": 0}, \"fp_seconds\": 0.61, \"graph_feat_seconds\": 0.1, \"graph_valid\": 100, \"graph_fail\": 0, \"n_single_specs\": 18, \"n_merged_specs\": 6, \"crossattn_ckpt\": \"cross_attn_v3.pt\", \"fragdiff_ckpt\": \"fragdiff_v2.pt\", \"molgraph_ckpt\": \"molgraph_2d_v2.pt\", \"isoset_ckpt\": \"isoset_crossattn_v2.pt\", \"atompeak_ckpt\": \"atompeak_br"
+    ],
+    "strat": [
+     "[strat] applied: {\"group\": \"weak\", \"snapshot\": \"submission_pre_over {\"group\": \"weak\", \"snapshot\": \"submission_pre_overlay.csv\", \"molecules\": 80, \"weak\": 0, \"picked\": 0, \"changed\": 0, \"rank1_changed\": 0, \"missing\": 0, \"seconds\": 0.0}"
+    ],
+    "swap": [
+     "[c2a] commit dry run ok (submission.csv unchanged): would fire  {\"arm\": \"a\", \"rerun\": false, \"session_h\": 0.869, \"cap\": 15, \"lib_guard\": 0.825, \"molecules\": 80, \"e160\": {\"status\": \"applied\", \"n_v10_scored\": 80, \"n_v9_scored\": 80, \"n_cp_scored\": 80, \"n_v11_scored\": 80, \"n_ice_scored\": 74, \"n_gl_scored\": 73, \"n_pos_fused\": 75, \"n_neg_fused\": 5, \"n_5p_reranked\": 80}, \"stats\": {\"a\": {\"lists\": 5, \"no_isomer\": 2, \"with_isomer\": 3, \"no_agreement\": 2, \"eligible\": 1, \"fired\": 1}, \"b\": {\"lists\": 75, \"with_isomer\": 73, \"no_agreement\": 29, \"eligible\": 44, \"no_isomer\": 2, \"fired\": 15}, \"c\": {\"pre_file\": 1, \"post_file\": 1, \"eligible\": 0, \"fired\": 0}}, \"overlap\": {\"ab\": "
+    ]
+   }
+  },
+  "submission_23": {
+   "shipped": {
+    "changed_vs_ctrl": 0,
+    "rank1_vs_ctrl": 0,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [
+     "[p8_unlock] applied: {\"w\": 3.0, \"lib_guard\": 0.825, \"skip_weak\": true,  {\"w\": 3.0, \"lib_guard\": 0.825, \"skip_weak\": true, \"full\": false, \"xform\": false, \"only\": null, \"rerun\": true, \"stats\": {\"lists\": 80, \"lib_guarded\": 80}, \"changed\": 0, \"rank1_changed\": 0, \"from_rank\": {}, \"seconds\": 0.0}"
+    ],
+    "dedup": [],
+    "neon": [
+     "[neon17_cell39] live rerun: {\"status\": \"no active molecules (all shielded o {\"status\": \"no active molecules (all shielded or <3 cands): submission unchanged\", \"alpha_jn\": 0.45, \"w_log\": 0.31, \"rrf_alpha\": 0.25, \"lib_shield_tau\": 0.8, \"keep1\": false, \"device\": \"cuda\", \"lib_shield_entries\": 80, \"n_sub_mols\": 80, \"n_lib_shielded\": 80, \"n_active\": 0, \"seconds\": 0.06}"
+    ],
+    "strat": [
+     "[strat] applied: {\"group\": \"weak\", \"snapshot\": \"submission_pre_over {\"group\": \"weak\", \"snapshot\": \"submission_pre_overlay.csv\", \"molecules\": 80, \"weak\": 0, \"picked\": 0, \"changed\": 0, \"rank1_changed\": 0, \"missing\": 0, \"seconds\": 0.0}"
+    ],
+    "swap": [
+     "[c2a] NO CHANGE (list kept): arm a: no molecule fired"
+    ]
+   },
+   "open": {
+    "changed_vs_ctrl": 80,
+    "rank1_vs_ctrl": 2,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [
+     "[p8_unlock] applied: {\"w\": 3.0, \"lib_guard\": null, \"skip_weak\": true, \" {\"w\": 3.0, \"lib_guard\": null, \"skip_weak\": true, \"full\": false, \"xform\": false, \"only\": null, \"rerun\": true, \"stats\": {\"lists\": 80, \"leader_kept\": 12, \"eligible\": 13, \"weak_skipped\": 53, \"no_isomer\": 2}, \"changed\": 13, \"rank1_changed\": 13, \"from_rank\": {\"4\": 1, \"5\": 4, \"3\": 4, \"6\": 2, \"2\": 2}, \"seconds\": 0.2}"
+    ],
+    "dedup": [],
+    "neon": [
+     "[neon17_cell39] live rerun: {\"status\": \"written\", \"alpha_jn\": 0.45, \"w_log\" {\"status\": \"written\", \"alpha_jn\": 0.45, \"w_log\": 0.31, \"rrf_alpha\": 0.25, \"lib_shield_tau\": 9.9, \"keep1\": false, \"device\": \"cuda\", \"lib_shield_entries\": 80, \"n_sub_mols\": 80, \"n_lib_shielded\": 0, \"n_active\": 80, \"fp_stats\": {\"total_unique\": 1999, \"pool_hit\": 484, \"rdkit_ok\": 1515, \"rdkit_fail\": 0}, \"fp_seconds\": 4.77, \"graph_feat_seconds\": 1.75, \"graph_valid\": 1999, \"graph_fail\": 0, \"n_single_specs\": 236, \"n_merged_specs\": 75, \"crossattn_ckpt\": \"cross_attn_v3.pt\", \"fragdiff_ckpt\": \"fragdiff_v2.pt\", \"molgraph_ckpt\": \"molgraph_2d_v2.pt\", \"isoset_ckpt\": \"isoset_crossattn_v2.pt\", \"atompeak_ckpt\": ",
+     "[neon17_12arch_fdb] COMPLETE: {\"status\": \"written\", \"alpha_jn\": 0.45, \"w_log\":  {\"status\": \"written\", \"alpha_jn\": 0.45, \"w_log\": 0.31, \"rrf_alpha\": 0.25, \"lib_shield_tau\": 9.9, \"keep1\": false, \"device\": \"cuda\", \"lib_shield_entries\": 80, \"n_sub_mols\": 80, \"n_lib_shielded\": 0, \"n_active\": 80, \"fp_stats\": {\"total_unique\": 1999, \"pool_hit\": 484, \"rdkit_ok\": 1515, \"rdkit_fail\": 0}, \"fp_seconds\": 4.77, \"graph_feat_seconds\": 1.75, \"graph_valid\": 1999, \"graph_fail\": 0, \"n_single_specs\": 236, \"n_merged_specs\": 75, \"crossattn_ckpt\": \"cross_attn_v3.pt\", \"fragdiff_ckpt\": \"fragdiff_v2.pt\", \"molgraph_ckpt\": \"molgraph_2d_v2.pt\", \"isoset_ckpt\": \"isoset_crossattn_v2.pt\", \"atompeak_ckpt\": "
+    ],
+    "strat": [
+     "[strat] applied: {\"group\": \"weak\", \"snapshot\": \"submission_pre_over {\"group\": \"weak\", \"snapshot\": \"submission_pre_overlay.csv\", \"molecules\": 80, \"weak\": 53, \"picked\": 53, \"changed\": 53, \"rank1_changed\": 1, \"missing\": 0, \"seconds\": 0.0}"
+    ],
+    "swap": [
+     "[c2a] swap written: fires 1 | {\"arm\": \"a\", \"rerun\": true, \"sess {\"arm\": \"a\", \"rerun\": true, \"session_h\": 0.871, \"cap\": 15, \"lib_guard\": null, \"molecules\": 80, \"e160\": {\"status\": \"applied\", \"n_v10_scored\": 80, \"n_v9_scored\": 80, \"n_cp_scored\": 80, \"n_v11_scored\": 80, \"n_ice_scored\": 74, \"n_gl_scored\": 73, \"n_pos_fused\": 75, \"n_neg_fused\": 5, \"n_5p_reranked\": 80}, \"stats\": {\"a\": {\"lists\": 5, \"no_isomer\": 2, \"with_isomer\": 3, \"no_agreement\": 2, \"eligible\": 1, \"fired\": 1}, \"b\": {\"lists\": 75, \"with_isomer\": 74, \"no_agreement\": 41, \"eligible\": 33, \"no_isomer\": 1, \"fired\": 15}, \"c\": {\"pre_file\": 1, \"post_file\": 1, \"eligible\": 0, \"fired\": 0}}, \"overlap\": {\"ab\": 0,"
+    ]
+   },
+   "strict": {
+    "changed_vs_ctrl": 0,
+    "rank1_vs_ctrl": 0,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [
+     "[p8_unlock] commit dry run (submission.csv unchanged): {\"w\": 3.0, \"lib_ {\"w\": 3.0, \"lib_guard\": 0.825, \"skip_weak\": true, \"full\": false, \"xform\": false, \"only\": null, \"rerun\": false, \"stats\": {\"lists\": 80, \"lib_guarded\": 80}, \"changed\": 0, \"rank1_changed\": 0, \"from_rank\": {}, \"seconds\": 0.0}"
+    ],
+    "dedup": [],
+    "neon": [
+     "[neon17_cell39] commit dry run: {\"status\": \"no active molecules (all shield {\"status\": \"no active molecules (all shielded or <3 cands): submission unchanged\", \"alpha_jn\": 0.45, \"w_log\": 0.31, \"rrf_alpha\": 0.25, \"lib_shield_tau\": 0.8, \"keep1\": false, \"device\": \"cuda\", \"lib_shield_entries\": 80, \"n_sub_mols\": 80, \"n_lib_shielded\": 80, \"n_active\": 0, \"seconds\": 0.07, \"commit_selftest\": {\"status\": \"written\", \"device\": \"cuda\", \"models_used\": {\"em_fpformer\": 0.19, \"specconv\": 0.15, \"cross_attn\": 0.1, \"isoset_crossattn\": 0.07, \"molgraph_2d\": 0.07, \"atompeak_bridge\": 0.11, \"fragdiff_emformer\": 0.21, \"fragdiff_bridge\": 0.1}, \"crossattn_ckpt\": \"cross_attn_v3.pt\", \"fragdiff_ckpt\"",
+     "[neon17_12arch_fdb] COMPLETE: {\"status\": \"written\", \"alpha_jn\": 0.45, \"w_log\":  {\"status\": \"written\", \"alpha_jn\": 0.45, \"w_log\": 0.31, \"rrf_alpha\": 0.25, \"lib_shield_tau\": 0.8, \"keep1\": false, \"device\": \"cuda\", \"lib_shield_entries\": 0, \"n_sub_mols\": 4, \"n_lib_shielded\": 0, \"n_active\": 4, \"fp_stats\": {\"total_unique\": 100, \"pool_hit\": 36, \"rdkit_ok\": 64, \"rdkit_fail\": 0}, \"fp_seconds\": 0.6, \"graph_feat_seconds\": 0.09, \"graph_valid\": 100, \"graph_fail\": 0, \"n_single_specs\": 18, \"n_merged_specs\": 6, \"crossattn_ckpt\": \"cross_attn_v3.pt\", \"fragdiff_ckpt\": \"fragdiff_v2.pt\", \"molgraph_ckpt\": \"molgraph_2d_v2.pt\", \"isoset_ckpt\": \"isoset_crossattn_v2.pt\", \"atompeak_ckpt\": \"atompeak_b"
+    ],
+    "strat": [
+     "[strat] applied: {\"group\": \"weak\", \"snapshot\": \"submission_pre_over {\"group\": \"weak\", \"snapshot\": \"submission_pre_overlay.csv\", \"molecules\": 80, \"weak\": 0, \"picked\": 0, \"changed\": 0, \"rank1_changed\": 0, \"missing\": 0, \"seconds\": 0.0}"
+    ],
+    "swap": [
+     "[c2a] commit dry run ok (submission.csv unchanged): would fire  {\"arm\": \"a\", \"rerun\": false, \"session_h\": 0.875, \"cap\": 15, \"lib_guard\": 0.825, \"molecules\": 80, \"e160\": {\"status\": \"applied\", \"n_v10_scored\": 80, \"n_v9_scored\": 80, \"n_cp_scored\": 80, \"n_v11_scored\": 80, \"n_ice_scored\": 74, \"n_gl_scored\": 73, \"n_pos_fused\": 75, \"n_neg_fused\": 5, \"n_5p_reranked\": 80}, \"stats\": {\"a\": {\"lists\": 5, \"no_isomer\": 2, \"with_isomer\": 3, \"no_agreement\": 2, \"eligible\": 1, \"fired\": 1}, \"b\": {\"lists\": 75, \"with_isomer\": 73, \"no_agreement\": 29, \"eligible\": 44, \"no_isomer\": 2, \"fired\": 15}, \"c\": {\"pre_file\": 1, \"post_file\": 1, \"eligible\": 0, \"fired\": 0}}, \"overlap\": {\"ab\": "
+    ]
+   }
+  },
+  "submission_24": {
+   "shipped": {
+    "changed_vs_ctrl": 0,
+    "rank1_vs_ctrl": 0,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [
+     "[p8_unlock] applied: {\"w\": 3.0, \"lib_guard\": 0.825, \"skip_weak\": true,  {\"w\": 3.0, \"lib_guard\": 0.825, \"skip_weak\": true, \"full\": false, \"xform\": false, \"only\": null, \"rerun\": true, \"stats\": {\"lists\": 80, \"lib_guarded\": 80}, \"changed\": 0, \"rank1_changed\": 0, \"from_rank\": {}, \"seconds\": 0.0}"
+    ],
+    "dedup": [],
+    "neon": [
+     "[neon17_cell39] live rerun: {\"status\": \"no active molecules (all shielded o {\"status\": \"no active molecules (all shielded or <3 cands): submission unchanged\", \"alpha_jn\": 0.45, \"w_log\": 0.62, \"rrf_alpha\": 0.25, \"lib_shield_tau\": 0.8, \"keep1\": false, \"device\": \"cuda\", \"lib_shield_entries\": 80, \"n_sub_mols\": 80, \"n_lib_shielded\": 80, \"n_active\": 0, \"seconds\": 0.05}"
+    ],
+    "strat": [
+     "[strat] applied: {\"group\": \"weak\", \"snapshot\": \"submission_pre_over {\"group\": \"weak\", \"snapshot\": \"submission_pre_overlay.csv\", \"molecules\": 80, \"weak\": 0, \"picked\": 0, \"changed\": 0, \"rank1_changed\": 0, \"missing\": 0, \"seconds\": 0.0}"
+    ],
+    "swap": [
+     "[c2a] NO CHANGE (list kept): arm a: no molecule fired"
+    ]
+   },
+   "open": {
+    "changed_vs_ctrl": 80,
+    "rank1_vs_ctrl": 9,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [
+     "[p8_unlock] applied: {\"w\": 3.0, \"lib_guard\": null, \"skip_weak\": true, \" {\"w\": 3.0, \"lib_guard\": null, \"skip_weak\": true, \"full\": false, \"xform\": false, \"only\": null, \"rerun\": true, \"stats\": {\"lists\": 80, \"leader_kept\": 12, \"eligible\": 13, \"weak_skipped\": 53, \"no_isomer\": 2}, \"changed\": 13, \"rank1_changed\": 13, \"from_rank\": {\"4\": 1, \"5\": 4, \"3\": 4, \"6\": 2, \"2\": 2}, \"seconds\": 0.2}"
+    ],
+    "dedup": [],
+    "neon": [
+     "[neon17_cell39] live rerun: {\"status\": \"written\", \"alpha_jn\": 0.45, \"w_log\" {\"status\": \"written\", \"alpha_jn\": 0.45, \"w_log\": 0.62, \"rrf_alpha\": 0.25, \"lib_shield_tau\": 9.9, \"keep1\": false, \"device\": \"cuda\", \"lib_shield_entries\": 80, \"n_sub_mols\": 80, \"n_lib_shielded\": 0, \"n_active\": 80, \"fp_stats\": {\"total_unique\": 1999, \"pool_hit\": 484, \"rdkit_ok\": 1515, \"rdkit_fail\": 0}, \"fp_seconds\": 4.77, \"graph_feat_seconds\": 1.72, \"graph_valid\": 1999, \"graph_fail\": 0, \"n_single_specs\": 236, \"n_merged_specs\": 75, \"crossattn_ckpt\": \"cross_attn_v3.pt\", \"fragdiff_ckpt\": \"fragdiff_v2.pt\", \"molgraph_ckpt\": \"molgraph_2d_v2.pt\", \"isoset_ckpt\": \"isoset_crossattn_v2.pt\", \"atompeak_ckpt\": ",
+     "[neon17_12arch_fdb] COMPLETE: {\"status\": \"written\", \"alpha_jn\": 0.45, \"w_log\":  {\"status\": \"written\", \"alpha_jn\": 0.45, \"w_log\": 0.62, \"rrf_alpha\": 0.25, \"lib_shield_tau\": 9.9, \"keep1\": false, \"device\": \"cuda\", \"lib_shield_entries\": 80, \"n_sub_mols\": 80, \"n_lib_shielded\": 0, \"n_active\": 80, \"fp_stats\": {\"total_unique\": 1999, \"pool_hit\": 484, \"rdkit_ok\": 1515, \"rdkit_fail\": 0}, \"fp_seconds\": 4.77, \"graph_feat_seconds\": 1.72, \"graph_valid\": 1999, \"graph_fail\": 0, \"n_single_specs\": 236, \"n_merged_specs\": 75, \"crossattn_ckpt\": \"cross_attn_v3.pt\", \"fragdiff_ckpt\": \"fragdiff_v2.pt\", \"molgraph_ckpt\": \"molgraph_2d_v2.pt\", \"isoset_ckpt\": \"isoset_crossattn_v2.pt\", \"atompeak_ckpt\": "
+    ],
+    "strat": [
+     "[strat] applied: {\"group\": \"weak\", \"snapshot\": \"submission_pre_over {\"group\": \"weak\", \"snapshot\": \"submission_pre_overlay.csv\", \"molecules\": 80, \"weak\": 53, \"picked\": 53, \"changed\": 53, \"rank1_changed\": 1, \"missing\": 0, \"seconds\": 0.0}"
+    ],
+    "swap": [
+     "[c2a] swap written: fires 1 | {\"arm\": \"a\", \"rerun\": true, \"sess {\"arm\": \"a\", \"rerun\": true, \"session_h\": 0.876, \"cap\": 15, \"lib_guard\": null, \"molecules\": 80, \"e160\": {\"status\": \"applied\", \"n_v10_scored\": 80, \"n_v9_scored\": 80, \"n_cp_scored\": 80, \"n_v11_scored\": 80, \"n_ice_scored\": 74, \"n_gl_scored\": 73, \"n_pos_fused\": 75, \"n_neg_fused\": 5, \"n_5p_reranked\": 80}, \"stats\": {\"a\": {\"lists\": 5, \"no_isomer\": 2, \"with_isomer\": 3, \"no_agreement\": 2, \"eligible\": 1, \"fired\": 1}, \"b\": {\"lists\": 75, \"with_isomer\": 74, \"no_agreement\": 41, \"eligible\": 33, \"no_isomer\": 1, \"fired\": 15}, \"c\": {\"pre_file\": 1, \"post_file\": 1, \"eligible\": 0, \"fired\": 0}}, \"overlap\": {\"ab\": 0,"
+    ]
+   },
+   "strict": {
+    "changed_vs_ctrl": 0,
+    "rank1_vs_ctrl": 0,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [
+     "[p8_unlock] commit dry run (submission.csv unchanged): {\"w\": 3.0, \"lib_ {\"w\": 3.0, \"lib_guard\": 0.825, \"skip_weak\": true, \"full\": false, \"xform\": false, \"only\": null, \"rerun\": false, \"stats\": {\"lists\": 80, \"lib_guarded\": 80}, \"changed\": 0, \"rank1_changed\": 0, \"from_rank\": {}, \"seconds\": 0.0}"
+    ],
+    "dedup": [],
+    "neon": [
+     "[neon17_cell39] commit dry run: {\"status\": \"no active molecules (all shield {\"status\": \"no active molecules (all shielded or <3 cands): submission unchanged\", \"alpha_jn\": 0.45, \"w_log\": 0.62, \"rrf_alpha\": 0.25, \"lib_shield_tau\": 0.8, \"keep1\": false, \"device\": \"cuda\", \"lib_shield_entries\": 80, \"n_sub_mols\": 80, \"n_lib_shielded\": 80, \"n_active\": 0, \"seconds\": 0.07, \"commit_selftest\": {\"status\": \"written\", \"device\": \"cuda\", \"models_used\": {\"em_fpformer\": 0.19, \"specconv\": 0.15, \"cross_attn\": 0.1, \"isoset_crossattn\": 0.07, \"molgraph_2d\": 0.07, \"atompeak_bridge\": 0.11, \"fragdiff_emformer\": 0.21, \"fragdiff_bridge\": 0.1}, \"crossattn_ckpt\": \"cross_attn_v3.pt\", \"fragdiff_ckpt\"",
+     "[neon17_12arch_fdb] COMPLETE: {\"status\": \"written\", \"alpha_jn\": 0.45, \"w_log\":  {\"status\": \"written\", \"alpha_jn\": 0.45, \"w_log\": 0.62, \"rrf_alpha\": 0.25, \"lib_shield_tau\": 0.8, \"keep1\": false, \"device\": \"cuda\", \"lib_shield_entries\": 0, \"n_sub_mols\": 4, \"n_lib_shielded\": 0, \"n_active\": 4, \"fp_stats\": {\"total_unique\": 100, \"pool_hit\": 36, \"rdkit_ok\": 64, \"rdkit_fail\": 0}, \"fp_seconds\": 0.62, \"graph_feat_seconds\": 0.09, \"graph_valid\": 100, \"graph_fail\": 0, \"n_single_specs\": 18, \"n_merged_specs\": 6, \"crossattn_ckpt\": \"cross_attn_v3.pt\", \"fragdiff_ckpt\": \"fragdiff_v2.pt\", \"molgraph_ckpt\": \"molgraph_2d_v2.pt\", \"isoset_ckpt\": \"isoset_crossattn_v2.pt\", \"atompeak_ckpt\": \"atompeak_"
+    ],
+    "strat": [
+     "[strat] applied: {\"group\": \"weak\", \"snapshot\": \"submission_pre_over {\"group\": \"weak\", \"snapshot\": \"submission_pre_overlay.csv\", \"molecules\": 80, \"weak\": 0, \"picked\": 0, \"changed\": 0, \"rank1_changed\": 0, \"missing\": 0, \"seconds\": 0.0}"
+    ],
+    "swap": [
+     "[c2a] commit dry run ok (submission.csv unchanged): would fire  {\"arm\": \"a\", \"rerun\": false, \"session_h\": 0.88, \"cap\": 15, \"lib_guard\": 0.825, \"molecules\": 80, \"e160\": {\"status\": \"applied\", \"n_v10_scored\": 80, \"n_v9_scored\": 80, \"n_cp_scored\": 80, \"n_v11_scored\": 80, \"n_ice_scored\": 74, \"n_gl_scored\": 73, \"n_pos_fused\": 75, \"n_neg_fused\": 5, \"n_5p_reranked\": 80}, \"stats\": {\"a\": {\"lists\": 5, \"no_isomer\": 2, \"with_isomer\": 3, \"no_agreement\": 2, \"eligible\": 1, \"fired\": 1}, \"b\": {\"lists\": 75, \"with_isomer\": 73, \"no_agreement\": 29, \"eligible\": 44, \"no_isomer\": 2, \"fired\": 15}, \"c\": {\"pre_file\": 1, \"post_file\": 1, \"eligible\": 0, \"fired\": 0}}, \"overlap\": {\"ab\": 0"
+    ]
+   }
+  },
+  "submission_25": {
+   "shipped": {
+    "changed_vs_ctrl": 0,
+    "rank1_vs_ctrl": 0,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [
+     "[p8_unlock] applied: {\"w\": 6.0, \"lib_guard\": 0.825, \"skip_weak\": true,  {\"w\": 6.0, \"lib_guard\": 0.825, \"skip_weak\": true, \"full\": false, \"xform\": false, \"only\": null, \"rerun\": true, \"stats\": {\"lists\": 80, \"lib_guarded\": 80}, \"changed\": 0, \"rank1_changed\": 0, \"from_rank\": {}, \"seconds\": 0.0}"
+    ],
+    "dedup": [],
+    "neon": [
+     "[neon17_cell39] live rerun: {\"status\": \"no active molecules (all shielded o {\"status\": \"no active molecules (all shielded or <3 cands): submission unchanged\", \"alpha_jn\": 0.45, \"w_log\": 0.31, \"rrf_alpha\": 0.25, \"lib_shield_tau\": 0.8, \"keep1\": true, \"device\": \"cuda\", \"lib_shield_entries\": 80, \"n_sub_mols\": 80, \"n_lib_shielded\": 80, \"n_active\": 0, \"seconds\": 0.07}"
+    ],
+    "strat": [
+     "[strat] applied: {\"group\": \"weak\", \"snapshot\": \"submission_pre_over {\"group\": \"weak\", \"snapshot\": \"submission_pre_overlay.csv\", \"molecules\": 80, \"weak\": 0, \"picked\": 0, \"changed\": 0, \"rank1_changed\": 0, \"missing\": 0, \"seconds\": 0.0}"
+    ],
+    "swap": [
+     "[c2a] NO CHANGE (list kept): arm a: no molecule fired"
+    ]
+   },
+   "open": {
+    "changed_vs_ctrl": 80,
+    "rank1_vs_ctrl": 2,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [
+     "[p8_unlock] applied: {\"w\": 6.0, \"lib_guard\": null, \"skip_weak\": true, \" {\"w\": 6.0, \"lib_guard\": null, \"skip_weak\": true, \"full\": false, \"xform\": false, \"only\": null, \"rerun\": true, \"stats\": {\"lists\": 80, \"leader_kept\": 10, \"eligible\": 15, \"weak_skipped\": 53, \"no_isomer\": 2}, \"changed\": 15, \"rank1_changed\": 15, \"from_rank\": {\"4\": 1, \"5\": 6, \"3\": 4, \"6\": 2, \"2\": 2}, \"seconds\": 0.2}"
+    ],
+    "dedup": [],
+    "neon": [
+     "[neon17_cell39] live rerun: {\"status\": \"written\", \"alpha_jn\": 0.45, \"w_log\" {\"status\": \"written\", \"alpha_jn\": 0.45, \"w_log\": 0.31, \"rrf_alpha\": 0.25, \"lib_shield_tau\": 9.9, \"keep1\": true, \"device\": \"cuda\", \"lib_shield_entries\": 80, \"n_sub_mols\": 80, \"n_lib_shielded\": 0, \"n_active\": 80, \"fp_stats\": {\"total_unique\": 1999, \"pool_hit\": 484, \"rdkit_ok\": 1515, \"rdkit_fail\": 0}, \"fp_seconds\": 4.7, \"graph_feat_seconds\": 1.76, \"graph_valid\": 1999, \"graph_fail\": 0, \"n_single_specs\": 236, \"n_merged_specs\": 75, \"crossattn_ckpt\": \"cross_attn_v3.pt\", \"fragdiff_ckpt\": \"fragdiff_v2.pt\", \"molgraph_ckpt\": \"molgraph_2d_v2.pt\", \"isoset_ckpt\": \"isoset_crossattn_v2.pt\", \"atompeak_ckpt\": \"a",
+     "[neon17_12arch_fdb] COMPLETE: {\"status\": \"written\", \"alpha_jn\": 0.45, \"w_log\":  {\"status\": \"written\", \"alpha_jn\": 0.45, \"w_log\": 0.31, \"rrf_alpha\": 0.25, \"lib_shield_tau\": 9.9, \"keep1\": true, \"device\": \"cuda\", \"lib_shield_entries\": 80, \"n_sub_mols\": 80, \"n_lib_shielded\": 0, \"n_active\": 80, \"fp_stats\": {\"total_unique\": 1999, \"pool_hit\": 484, \"rdkit_ok\": 1515, \"rdkit_fail\": 0}, \"fp_seconds\": 4.7, \"graph_feat_seconds\": 1.76, \"graph_valid\": 1999, \"graph_fail\": 0, \"n_single_specs\": 236, \"n_merged_specs\": 75, \"crossattn_ckpt\": \"cross_attn_v3.pt\", \"fragdiff_ckpt\": \"fragdiff_v2.pt\", \"molgraph_ckpt\": \"molgraph_2d_v2.pt\", \"isoset_ckpt\": \"isoset_crossattn_v2.pt\", \"atompeak_ckpt\": \"a"
+    ],
+    "strat": [
+     "[strat] applied: {\"group\": \"weak\", \"snapshot\": \"submission_pre_over {\"group\": \"weak\", \"snapshot\": \"submission_pre_overlay.csv\", \"molecules\": 80, \"weak\": 53, \"picked\": 53, \"changed\": 53, \"rank1_changed\": 1, \"missing\": 0, \"seconds\": 0.0}"
+    ],
+    "swap": [
+     "[c2a] NO CHANGE (list kept): arm a: no molecule fired"
+    ]
+   },
+   "strict": {
+    "changed_vs_ctrl": 0,
+    "rank1_vs_ctrl": 0,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [
+     "[p8_unlock] commit dry run (submission.csv unchanged): {\"w\": 6.0, \"lib_ {\"w\": 6.0, \"lib_guard\": 0.825, \"skip_weak\": true, \"full\": false, \"xform\": false, \"only\": null, \"rerun\": false, \"stats\": {\"lists\": 80, \"lib_guarded\": 80}, \"changed\": 0, \"rank1_changed\": 0, \"from_rank\": {}, \"seconds\": 0.0}"
+    ],
+    "dedup": [],
+    "neon": [
+     "[neon17_cell39] commit dry run: {\"status\": \"no active molecules (all shield {\"status\": \"no active molecules (all shielded or <3 cands): submission unchanged\", \"alpha_jn\": 0.45, \"w_log\": 0.31, \"rrf_alpha\": 0.25, \"lib_shield_tau\": 0.8, \"keep1\": true, \"device\": \"cuda\", \"lib_shield_entries\": 80, \"n_sub_mols\": 80, \"n_lib_shielded\": 80, \"n_active\": 0, \"seconds\": 0.06, \"commit_selftest\": {\"status\": \"written\", \"device\": \"cuda\", \"models_used\": {\"em_fpformer\": 0.19, \"specconv\": 0.15, \"cross_attn\": 0.1, \"isoset_crossattn\": 0.07, \"molgraph_2d\": 0.07, \"atompeak_bridge\": 0.11, \"fragdiff_emformer\": 0.21, \"fragdiff_bridge\": 0.1}, \"crossattn_ckpt\": \"cross_attn_v3.pt\", \"fragdiff_ckpt\":",
+     "[neon17_12arch_fdb] COMPLETE: {\"status\": \"written\", \"alpha_jn\": 0.45, \"w_log\":  {\"status\": \"written\", \"alpha_jn\": 0.45, \"w_log\": 0.31, \"rrf_alpha\": 0.25, \"lib_shield_tau\": 0.8, \"keep1\": true, \"device\": \"cuda\", \"lib_shield_entries\": 0, \"n_sub_mols\": 4, \"n_lib_shielded\": 0, \"n_active\": 4, \"fp_stats\": {\"total_unique\": 100, \"pool_hit\": 36, \"rdkit_ok\": 64, \"rdkit_fail\": 0}, \"fp_seconds\": 0.6, \"graph_feat_seconds\": 0.09, \"graph_valid\": 100, \"graph_fail\": 0, \"n_single_specs\": 18, \"n_merged_specs\": 6, \"crossattn_ckpt\": \"cross_attn_v3.pt\", \"fragdiff_ckpt\": \"fragdiff_v2.pt\", \"molgraph_ckpt\": \"molgraph_2d_v2.pt\", \"isoset_ckpt\": \"isoset_crossattn_v2.pt\", \"atompeak_ckpt\": \"atompeak_br"
+    ],
+    "strat": [
+     "[strat] applied: {\"group\": \"weak\", \"snapshot\": \"submission_pre_over {\"group\": \"weak\", \"snapshot\": \"submission_pre_overlay.csv\", \"molecules\": 80, \"weak\": 0, \"picked\": 0, \"changed\": 0, \"rank1_changed\": 0, \"missing\": 0, \"seconds\": 0.0}"
+    ],
+    "swap": [
+     "[c2a] commit dry run ok (submission.csv unchanged): would fire  {\"arm\": \"a\", \"rerun\": false, \"session_h\": 0.886, \"cap\": 15, \"lib_guard\": 0.825, \"molecules\": 80, \"e160\": {\"status\": \"applied\", \"n_v10_scored\": 80, \"n_v9_scored\": 80, \"n_cp_scored\": 80, \"n_v11_scored\": 80, \"n_ice_scored\": 74, \"n_gl_scored\": 73, \"n_pos_fused\": 75, \"n_neg_fused\": 5, \"n_5p_reranked\": 80}, \"stats\": {\"a\": {\"lists\": 5, \"no_isomer\": 2, \"with_isomer\": 3, \"no_agreement\": 2, \"eligible\": 1, \"fired\": 1}, \"b\": {\"lists\": 75, \"with_isomer\": 73, \"no_agreement\": 29, \"eligible\": 44, \"no_isomer\": 2, \"fired\": 15}, \"c\": {\"pre_file\": 1, \"post_file\": 1, \"eligible\": 0, \"fired\": 0}}, \"overlap\": {\"ab\": "
+    ]
+   }
+  },
+  "submission_26": {
+   "shipped": {
+    "changed_vs_ctrl": 0,
+    "rank1_vs_ctrl": 0,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [
+     "[p8_unlock] applied: {\"w\": 3.0, \"lib_guard\": 0.825, \"skip_weak\": true,  {\"w\": 3.0, \"lib_guard\": 0.825, \"skip_weak\": true, \"full\": false, \"xform\": false, \"only\": null, \"rerun\": true, \"stats\": {\"lists\": 80, \"lib_guarded\": 80}, \"changed\": 0, \"rank1_changed\": 0, \"from_rank\": {}, \"seconds\": 0.0}"
+    ],
+    "dedup": [
+     "[p8-dedup] applied: {\"rerun\": true, \"shared_leaders\": 0, \"lists_in_sha {\"rerun\": true, \"shared_leaders\": 0, \"lists_in_shared\": 0, \"changed\": 0, \"seconds\": 0.4}"
+    ],
+    "neon": [
+     "[neon17_cell39] live rerun: {\"status\": \"no active molecules (all shielded o {\"status\": \"no active molecules (all shielded or <3 cands): submission unchanged\", \"alpha_jn\": 0.45, \"w_log\": 0.31, \"rrf_alpha\": 0.25, \"lib_shield_tau\": 0.8, \"keep1\": true, \"device\": \"cuda\", \"lib_shield_entries\": 80, \"n_sub_mols\": 80, \"n_lib_shielded\": 80, \"n_active\": 0, \"seconds\": 0.06}"
+    ],
+    "strat": [
+     "[strat] applied: {\"group\": \"weak\", \"snapshot\": \"submission_pre_over {\"group\": \"weak\", \"snapshot\": \"submission_pre_overlay.csv\", \"molecules\": 80, \"weak\": 0, \"picked\": 0, \"changed\": 0, \"rank1_changed\": 0, \"missing\": 0, \"seconds\": 0.0}"
+    ],
+    "swap": [
+     "[c2a] NO CHANGE (list kept): arm a: no molecule fired"
+    ]
+   },
+   "open": {
+    "changed_vs_ctrl": 80,
+    "rank1_vs_ctrl": 0,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [
+     "[p8_unlock] applied: {\"w\": 3.0, \"lib_guard\": null, \"skip_weak\": true, \" {\"w\": 3.0, \"lib_guard\": null, \"skip_weak\": true, \"full\": false, \"xform\": false, \"only\": null, \"rerun\": true, \"stats\": {\"lists\": 80, \"leader_kept\": 12, \"eligible\": 13, \"weak_skipped\": 53, \"no_isomer\": 2}, \"changed\": 13, \"rank1_changed\": 13, \"from_rank\": {\"4\": 1, \"5\": 4, \"3\": 4, \"6\": 2, \"2\": 2}, \"seconds\": 0.2}"
+    ],
+    "dedup": [
+     "[p8-dedup] applied: {\"rerun\": true, \"shared_leaders\": 0, \"lists_in_sha {\"rerun\": true, \"shared_leaders\": 0, \"lists_in_shared\": 0, \"changed\": 0, \"seconds\": 0.4}"
+    ],
+    "neon": [
+     "[neon17_cell39] live rerun: {\"status\": \"written\", \"alpha_jn\": 0.45, \"w_log\" {\"status\": \"written\", \"alpha_jn\": 0.45, \"w_log\": 0.31, \"rrf_alpha\": 0.25, \"lib_shield_tau\": 9.9, \"keep1\": true, \"device\": \"cuda\", \"lib_shield_entries\": 80, \"n_sub_mols\": 80, \"n_lib_shielded\": 0, \"n_active\": 80, \"fp_stats\": {\"total_unique\": 1999, \"pool_hit\": 484, \"rdkit_ok\": 1515, \"rdkit_fail\": 0}, \"fp_seconds\": 4.8, \"graph_feat_seconds\": 1.74, \"graph_valid\": 1999, \"graph_fail\": 0, \"n_single_specs\": 236, \"n_merged_specs\": 75, \"crossattn_ckpt\": \"cross_attn_v3.pt\", \"fragdiff_ckpt\": \"fragdiff_v2.pt\", \"molgraph_ckpt\": \"molgraph_2d_v2.pt\", \"isoset_ckpt\": \"isoset_crossattn_v2.pt\", \"atompeak_ckpt\": \"a",
+     "[neon17_12arch_fdb] COMPLETE: {\"status\": \"written\", \"alpha_jn\": 0.45, \"w_log\":  {\"status\": \"written\", \"alpha_jn\": 0.45, \"w_log\": 0.31, \"rrf_alpha\": 0.25, \"lib_shield_tau\": 9.9, \"keep1\": true, \"device\": \"cuda\", \"lib_shield_entries\": 80, \"n_sub_mols\": 80, \"n_lib_shielded\": 0, \"n_active\": 80, \"fp_stats\": {\"total_unique\": 1999, \"pool_hit\": 484, \"rdkit_ok\": 1515, \"rdkit_fail\": 0}, \"fp_seconds\": 4.8, \"graph_feat_seconds\": 1.74, \"graph_valid\": 1999, \"graph_fail\": 0, \"n_single_specs\": 236, \"n_merged_specs\": 75, \"crossattn_ckpt\": \"cross_attn_v3.pt\", \"fragdiff_ckpt\": \"fragdiff_v2.pt\", \"molgraph_ckpt\": \"molgraph_2d_v2.pt\", \"isoset_ckpt\": \"isoset_crossattn_v2.pt\", \"atompeak_ckpt\": \"a"
+    ],
+    "strat": [
+     "[strat] applied: {\"group\": \"weak\", \"snapshot\": \"submission_pre_over {\"group\": \"weak\", \"snapshot\": \"submission_pre_overlay.csv\", \"molecules\": 80, \"weak\": 53, \"picked\": 53, \"changed\": 53, \"rank1_changed\": 1, \"missing\": 0, \"seconds\": 0.0}"
+    ],
+    "swap": [
+     "[c2a] swap written: fires 1 | {\"arm\": \"a\", \"rerun\": true, \"sess {\"arm\": \"a\", \"rerun\": true, \"session_h\": 0.887, \"cap\": 15, \"lib_guard\": null, \"molecules\": 80, \"e160\": {\"status\": \"applied\", \"n_v10_scored\": 80, \"n_v9_scored\": 80, \"n_cp_scored\": 80, \"n_v11_scored\": 80, \"n_ice_scored\": 74, \"n_gl_scored\": 73, \"n_pos_fused\": 75, \"n_neg_fused\": 5, \"n_5p_reranked\": 80}, \"stats\": {\"a\": {\"lists\": 5, \"no_isomer\": 2, \"with_isomer\": 3, \"no_agreement\": 2, \"eligible\": 1, \"fired\": 1}, \"b\": {\"lists\": 75, \"with_isomer\": 74, \"no_agreement\": 41, \"eligible\": 33, \"no_isomer\": 1, \"fired\": 15}, \"c\": {\"pre_file\": 1, \"post_file\": 1, \"eligible\": 0, \"fired\": 0}}, \"overlap\": {\"ab\": 0,"
+    ]
+   },
+   "strict": {
+    "changed_vs_ctrl": 0,
+    "rank1_vs_ctrl": 0,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [
+     "[p8_unlock] commit dry run (submission.csv unchanged): {\"w\": 3.0, \"lib_ {\"w\": 3.0, \"lib_guard\": 0.825, \"skip_weak\": true, \"full\": false, \"xform\": false, \"only\": null, \"rerun\": false, \"stats\": {\"lists\": 80, \"lib_guarded\": 80}, \"changed\": 0, \"rank1_changed\": 0, \"from_rank\": {}, \"seconds\": 0.0}"
+    ],
+    "dedup": [
+     "[p8-dedup] commit dry run (submission.csv unchanged): {\"rerun\": false, {\"rerun\": false, \"shared_leaders\": 0, \"lists_in_shared\": 0, \"changed\": 0, \"seconds\": 0.4}"
+    ],
+    "neon": [
+     "[neon17_cell39] commit dry run: {\"status\": \"no active molecules (all shield {\"status\": \"no active molecules (all shielded or <3 cands): submission unchanged\", \"alpha_jn\": 0.45, \"w_log\": 0.31, \"rrf_alpha\": 0.25, \"lib_shield_tau\": 0.8, \"keep1\": true, \"device\": \"cuda\", \"lib_shield_entries\": 80, \"n_sub_mols\": 80, \"n_lib_shielded\": 80, \"n_active\": 0, \"seconds\": 0.06, \"commit_selftest\": {\"status\": \"written\", \"device\": \"cuda\", \"models_used\": {\"em_fpformer\": 0.19, \"specconv\": 0.15, \"cross_attn\": 0.1, \"isoset_crossattn\": 0.07, \"molgraph_2d\": 0.07, \"atompeak_bridge\": 0.11, \"fragdiff_emformer\": 0.21, \"fragdiff_bridge\": 0.1}, \"crossattn_ckpt\": \"cross_attn_v3.pt\", \"fragdiff_ckpt\":",
+     "[neon17_12arch_fdb] COMPLETE: {\"status\": \"written\", \"alpha_jn\": 0.45, \"w_log\":  {\"status\": \"written\", \"alpha_jn\": 0.45, \"w_log\": 0.31, \"rrf_alpha\": 0.25, \"lib_shield_tau\": 0.8, \"keep1\": true, \"device\": \"cuda\", \"lib_shield_entries\": 0, \"n_sub_mols\": 4, \"n_lib_shielded\": 0, \"n_active\": 4, \"fp_stats\": {\"total_unique\": 100, \"pool_hit\": 36, \"rdkit_ok\": 64, \"rdkit_fail\": 0}, \"fp_seconds\": 0.63, \"graph_feat_seconds\": 0.1, \"graph_valid\": 100, \"graph_fail\": 0, \"n_single_specs\": 18, \"n_merged_specs\": 6, \"crossattn_ckpt\": \"cross_attn_v3.pt\", \"fragdiff_ckpt\": \"fragdiff_v2.pt\", \"molgraph_ckpt\": \"molgraph_2d_v2.pt\", \"isoset_ckpt\": \"isoset_crossattn_v2.pt\", \"atompeak_ckpt\": \"atompeak_br"
+    ],
+    "strat": [
+     "[strat] applied: {\"group\": \"weak\", \"snapshot\": \"submission_pre_over {\"group\": \"weak\", \"snapshot\": \"submission_pre_overlay.csv\", \"molecules\": 80, \"weak\": 0, \"picked\": 0, \"changed\": 0, \"rank1_changed\": 0, \"missing\": 0, \"seconds\": 0.0}"
+    ],
+    "swap": [
+     "[c2a] commit dry run ok (submission.csv unchanged): would fire  {\"arm\": \"a\", \"rerun\": false, \"session_h\": 0.891, \"cap\": 15, \"lib_guard\": 0.825, \"molecules\": 80, \"e160\": {\"status\": \"applied\", \"n_v10_scored\": 80, \"n_v9_scored\": 80, \"n_cp_scored\": 80, \"n_v11_scored\": 80, \"n_ice_scored\": 74, \"n_gl_scored\": 73, \"n_pos_fused\": 75, \"n_neg_fused\": 5, \"n_5p_reranked\": 80}, \"stats\": {\"a\": {\"lists\": 5, \"no_isomer\": 2, \"with_isomer\": 3, \"no_agreement\": 2, \"eligible\": 1, \"fired\": 1}, \"b\": {\"lists\": 75, \"with_isomer\": 73, \"no_agreement\": 29, \"eligible\": 44, \"no_isomer\": 2, \"fired\": 15}, \"c\": {\"pre_file\": 1, \"post_file\": 1, \"eligible\": 0, \"fired\": 0}}, \"overlap\": {\"ab\": "
+    ]
+   }
+  },
+  "submission_27": {
+   "shipped": {
+    "changed_vs_ctrl": 0,
+    "rank1_vs_ctrl": 0,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [
+     "[p8_unlock] applied: {\"w\": 1000.0, \"lib_guard\": 0.825, \"skip_weak\": tru {\"w\": 1000.0, \"lib_guard\": 0.825, \"skip_weak\": true, \"full\": true, \"xform\": false, \"only\": null, \"rerun\": true, \"stats\": {\"lists\": 80, \"lib_guarded\": 80}, \"changed\": 0, \"rank1_changed\": 0, \"from_rank\": {}, \"seconds\": 0.0}"
+    ],
+    "dedup": [],
+    "neon": [],
+    "strat": [
+     "[strat] applied: {\"group\": \"weak\", \"snapshot\": \"submission_pre_over {\"group\": \"weak\", \"snapshot\": \"submission_pre_overlay.csv\", \"molecules\": 80, \"weak\": 0, \"picked\": 0, \"changed\": 0, \"rank1_changed\": 0, \"missing\": 0, \"seconds\": 0.0}"
+    ],
+    "swap": [
+     "[c2a] NO CHANGE (list kept): arm a: no molecule fired"
+    ]
+   },
+   "open": {
+    "changed_vs_ctrl": 27,
+    "rank1_vs_ctrl": 9,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [
+     "[p8_unlock] applied: {\"w\": 1000.0, \"lib_guard\": null, \"skip_weak\": true {\"w\": 1000.0, \"lib_guard\": null, \"skip_weak\": true, \"full\": true, \"xform\": false, \"only\": null, \"rerun\": true, \"stats\": {\"lists\": 80, \"leader_kept\": 7, \"reordered\": 27, \"eligible\": 20, \"weak_skipped\": 53, \"no_isomer\": 2}, \"changed\": 27, \"rank1_changed\": 20, \"from_rank\": {\"4\": 3, \"12\": 1, \"5\": 7, \"3\": 3, \"6\": 5, \"2\": 1}, \"seconds\": 0.3}"
+    ],
+    "dedup": [],
+    "neon": [],
+    "strat": [
+     "[strat] applied: {\"group\": \"weak\", \"snapshot\": \"submission_pre_over {\"group\": \"weak\", \"snapshot\": \"submission_pre_overlay.csv\", \"molecules\": 80, \"weak\": 53, \"picked\": 53, \"changed\": 53, \"rank1_changed\": 1, \"missing\": 0, \"seconds\": 0.0}"
+    ],
+    "swap": [
+     "[c2a] NO CHANGE (list kept): arm a: no molecule fired"
+    ]
+   },
+   "strict": {
+    "changed_vs_ctrl": 0,
+    "rank1_vs_ctrl": 0,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [
+     "[p8_unlock] commit dry run (submission.csv unchanged): {\"w\": 1000.0, \"l {\"w\": 1000.0, \"lib_guard\": 0.825, \"skip_weak\": true, \"full\": true, \"xform\": false, \"only\": null, \"rerun\": false, \"stats\": {\"lists\": 80, \"lib_guarded\": 80}, \"changed\": 0, \"rank1_changed\": 0, \"from_rank\": {}, \"seconds\": 0.0}"
+    ],
+    "dedup": [],
+    "neon": [],
+    "strat": [
+     "[strat] applied: {\"group\": \"weak\", \"snapshot\": \"submission_pre_over {\"group\": \"weak\", \"snapshot\": \"submission_pre_overlay.csv\", \"molecules\": 80, \"weak\": 0, \"picked\": 0, \"changed\": 0, \"rank1_changed\": 0, \"missing\": 0, \"seconds\": 0.0}"
+    ],
+    "swap": [
+     "[c2a] commit dry run ok (submission.csv unchanged): would fire  {\"arm\": \"a\", \"rerun\": false, \"session_h\": 0.893, \"cap\": 0, \"lib_guard\": 0.825, \"molecules\": 80, \"e160\": {\"status\": \"applied\", \"n_v10_scored\": 80, \"n_v9_scored\": 80, \"n_cp_scored\": 80, \"n_v11_scored\": 80, \"n_ice_scored\": 74, \"n_gl_scored\": 73, \"n_pos_fused\": 75, \"n_neg_fused\": 5, \"n_5p_reranked\": 80}, \"stats\": {\"a\": {\"lists\": 5, \"no_isomer\": 2, \"with_isomer\": 3, \"no_agreement\": 2, \"eligible\": 1, \"fired\": 0}, \"b\": {\"lists\": 75, \"with_isomer\": 73, \"no_agreement\": 29, \"eligible\": 44, \"no_isomer\": 2, \"fired\": 0}, \"c\": {\"pre_file\": 1, \"post_file\": 1, \"eligible\": 0, \"fired\": 0}}, \"overlap\": {\"ab\": 0,"
+    ]
+   }
+  },
+  "submission_28": {
+   "shipped": {
+    "changed_vs_ctrl": 0,
+    "rank1_vs_ctrl": 0,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [
+     "[p8_unlock] applied: {\"w\": 6.0, \"lib_guard\": 0.95, \"skip_weak\": true, \" {\"w\": 6.0, \"lib_guard\": 0.95, \"skip_weak\": true, \"full\": true, \"xform\": false, \"only\": null, \"rerun\": true, \"stats\": {\"lists\": 80, \"lib_guarded\": 80}, \"changed\": 0, \"rank1_changed\": 0, \"from_rank\": {}, \"seconds\": 0.0}",
+     "[p9_unlock_weak] weak group: 0 lists",
+     "[p9_unlock_weak] applied: {\"w\": 6.0, \"lib_guard\": 0.95, \"skip_weak\": true, \" {\"w\": 6.0, \"lib_guard\": 0.95, \"skip_weak\": true, \"full\": true, \"xform\": false, \"only\": 0, \"rerun\": true, \"stats\": {}, \"changed\": 0, \"rank1_changed\": 0, \"from_rank\": {}, \"seconds\": 0.0}"
+    ],
+    "dedup": [
+     "[p8-dedup] applied: {\"rerun\": true, \"shared_leaders\": 0, \"lists_in_sha {\"rerun\": true, \"shared_leaders\": 0, \"lists_in_shared\": 0, \"changed\": 0, \"seconds\": 0.4}"
+    ],
+    "neon": [
+     "[neon17_cell39] live rerun: {\"status\": \"no active molecules (all shielded o {\"status\": \"no active molecules (all shielded or <3 cands): submission unchanged\", \"alpha_jn\": 0.45, \"w_log\": 0.62, \"rrf_alpha\": 0.25, \"lib_shield_tau\": 0.8, \"keep1\": false, \"device\": \"cuda\", \"lib_shield_entries\": 80, \"n_sub_mols\": 80, \"n_lib_shielded\": 80, \"n_active\": 0, \"seconds\": 0.07}"
+    ],
+    "strat": [
+     "[strat] applied: {\"group\": \"weak\", \"snapshot\": \"submission_pre_over {\"group\": \"weak\", \"snapshot\": \"submission_pre_overlay.csv\", \"molecules\": 80, \"weak\": 0, \"picked\": 0, \"changed\": 0, \"rank1_changed\": 0, \"missing\": 0, \"seconds\": 0.0}"
+    ],
+    "swap": [
+     "[c2a] NO CHANGE (list kept): arm a: no molecule fired"
+    ]
+   },
+   "open": {
+    "changed_vs_ctrl": 80,
+    "rank1_vs_ctrl": 34,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [
+     "[p8_unlock] applied: {\"w\": 6.0, \"lib_guard\": null, \"skip_weak\": true, \" {\"w\": 6.0, \"lib_guard\": null, \"skip_weak\": true, \"full\": true, \"xform\": false, \"only\": null, \"rerun\": true, \"stats\": {\"lists\": 80, \"leader_kept\": 12, \"reordered\": 27, \"eligible\": 15, \"weak_skipped\": 53, \"no_isomer\": 2}, \"changed\": 27, \"rank1_changed\": 15, \"from_rank\": {\"4\": 1, \"5\": 6, \"3\": 4, \"6\": 2, \"2\": 2}, \"seconds\": 0.2}",
+     "[p9_unlock_weak] weak group: 53 lists",
+     "[p9_unlock_weak] applied: {\"w\": 6.0, \"lib_guard\": null, \"skip_weak\": true, \" {\"w\": 6.0, \"lib_guard\": null, \"skip_weak\": true, \"full\": true, \"xform\": false, \"only\": 53, \"rerun\": true, \"stats\": {\"lists\": 53, \"leader_kept\": 25, \"reordered\": 53, \"eligible\": 28, \"no_isomer\": 1}, \"changed\": 53, \"rank1_changed\": 28, \"from_rank\": {\"24\": 2, \"5\": 1, \"3\": 4, \"21\": 1, \"17\": 2, \"19\": 1, \"12\": 1, \"2\": 5, \"4\": 1, \"23\": 1, \"7\": 1, \"8\": 1, \"16\": 2, \"6\": 2, \"25\": 1, \"22\": 1, \"9\": 1}, \"seconds\": 0.4}"
+    ],
+    "dedup": [
+     "[p8-dedup] applied: {\"rerun\": true, \"shared_leaders\": 0, \"lists_in_sha {\"rerun\": true, \"shared_leaders\": 0, \"lists_in_shared\": 0, \"changed\": 0, \"seconds\": 0.5}"
+    ],
+    "neon": [
+     "[neon17_cell39] live rerun: {\"status\": \"written\", \"alpha_jn\": 0.45, \"w_log\" {\"status\": \"written\", \"alpha_jn\": 0.45, \"w_log\": 0.62, \"rrf_alpha\": 0.25, \"lib_shield_tau\": 9.9, \"keep1\": false, \"device\": \"cuda\", \"lib_shield_entries\": 80, \"n_sub_mols\": 80, \"n_lib_shielded\": 0, \"n_active\": 80, \"fp_stats\": {\"total_unique\": 1999, \"pool_hit\": 484, \"rdkit_ok\": 1515, \"rdkit_fail\": 0}, \"fp_seconds\": 4.71, \"graph_feat_seconds\": 1.74, \"graph_valid\": 1999, \"graph_fail\": 0, \"n_single_specs\": 236, \"n_merged_specs\": 75, \"crossattn_ckpt\": \"cross_attn_v3.pt\", \"fragdiff_ckpt\": \"fragdiff_v2.pt\", \"molgraph_ckpt\": \"molgraph_2d_v2.pt\", \"isoset_ckpt\": \"isoset_crossattn_v2.pt\", \"atompeak_ckpt\": ",
+     "[neon17_12arch_fdb] COMPLETE: {\"status\": \"written\", \"alpha_jn\": 0.45, \"w_log\":  {\"status\": \"written\", \"alpha_jn\": 0.45, \"w_log\": 0.62, \"rrf_alpha\": 0.25, \"lib_shield_tau\": 9.9, \"keep1\": false, \"device\": \"cuda\", \"lib_shield_entries\": 80, \"n_sub_mols\": 80, \"n_lib_shielded\": 0, \"n_active\": 80, \"fp_stats\": {\"total_unique\": 1999, \"pool_hit\": 484, \"rdkit_ok\": 1515, \"rdkit_fail\": 0}, \"fp_seconds\": 4.71, \"graph_feat_seconds\": 1.74, \"graph_valid\": 1999, \"graph_fail\": 0, \"n_single_specs\": 236, \"n_merged_specs\": 75, \"crossattn_ckpt\": \"cross_attn_v3.pt\", \"fragdiff_ckpt\": \"fragdiff_v2.pt\", \"molgraph_ckpt\": \"molgraph_2d_v2.pt\", \"isoset_ckpt\": \"isoset_crossattn_v2.pt\", \"atompeak_ckpt\": "
+    ],
+    "strat": [
+     "[strat] applied: {\"group\": \"weak\", \"snapshot\": \"submission_pre_over {\"group\": \"weak\", \"snapshot\": \"submission_pre_overlay.csv\", \"molecules\": 80, \"weak\": 53, \"picked\": 53, \"changed\": 53, \"rank1_changed\": 1, \"missing\": 0, \"seconds\": 0.0}"
+    ],
+    "swap": [
+     "[c2a] NO CHANGE (list kept): arm a: no molecule fired"
+    ]
+   },
+   "strict": {
+    "changed_vs_ctrl": 0,
+    "rank1_vs_ctrl": 0,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [
+     "[p8_unlock] commit dry run (submission.csv unchanged): {\"w\": 6.0, \"lib_ {\"w\": 6.0, \"lib_guard\": 0.95, \"skip_weak\": true, \"full\": true, \"xform\": false, \"only\": null, \"rerun\": false, \"stats\": {\"lists\": 80, \"lib_guarded\": 80}, \"changed\": 0, \"rank1_changed\": 0, \"from_rank\": {}, \"seconds\": 0.0}",
+     "[p9_unlock_weak] weak group: 0 lists",
+     "[p9_unlock_weak] commit dry run (submission.csv unchanged): {\"w\": 6.0, \"lib_ {\"w\": 6.0, \"lib_guard\": 0.95, \"skip_weak\": true, \"full\": true, \"xform\": false, \"only\": 0, \"rerun\": false, \"stats\": {}, \"changed\": 0, \"rank1_changed\": 0, \"from_rank\": {}, \"seconds\": 0.0}"
+    ],
+    "dedup": [
+     "[p8-dedup] commit dry run (submission.csv unchanged): {\"rerun\": false, {\"rerun\": false, \"shared_leaders\": 0, \"lists_in_shared\": 0, \"changed\": 0, \"seconds\": 0.4}"
+    ],
+    "neon": [
+     "[neon17_cell39] commit dry run: {\"status\": \"no active molecules (all shield {\"status\": \"no active molecules (all shielded or <3 cands): submission unchanged\", \"alpha_jn\": 0.45, \"w_log\": 0.62, \"rrf_alpha\": 0.25, \"lib_shield_tau\": 0.8, \"keep1\": false, \"device\": \"cuda\", \"lib_shield_entries\": 80, \"n_sub_mols\": 80, \"n_lib_shielded\": 80, \"n_active\": 0, \"seconds\": 0.06, \"commit_selftest\": {\"status\": \"written\", \"device\": \"cuda\", \"models_used\": {\"em_fpformer\": 0.19, \"specconv\": 0.15, \"cross_attn\": 0.1, \"isoset_crossattn\": 0.07, \"molgraph_2d\": 0.07, \"atompeak_bridge\": 0.11, \"fragdiff_emformer\": 0.21, \"fragdiff_bridge\": 0.1}, \"crossattn_ckpt\": \"cross_attn_v3.pt\", \"fragdiff_ckpt\"",
+     "[neon17_12arch_fdb] COMPLETE: {\"status\": \"written\", \"alpha_jn\": 0.45, \"w_log\":  {\"status\": \"written\", \"alpha_jn\": 0.45, \"w_log\": 0.62, \"rrf_alpha\": 0.25, \"lib_shield_tau\": 0.8, \"keep1\": false, \"device\": \"cuda\", \"lib_shield_entries\": 0, \"n_sub_mols\": 4, \"n_lib_shielded\": 0, \"n_active\": 4, \"fp_stats\": {\"total_unique\": 100, \"pool_hit\": 36, \"rdkit_ok\": 64, \"rdkit_fail\": 0}, \"fp_seconds\": 0.62, \"graph_feat_seconds\": 0.09, \"graph_valid\": 100, \"graph_fail\": 0, \"n_single_specs\": 18, \"n_merged_specs\": 6, \"crossattn_ckpt\": \"cross_attn_v3.pt\", \"fragdiff_ckpt\": \"fragdiff_v2.pt\", \"molgraph_ckpt\": \"molgraph_2d_v2.pt\", \"isoset_ckpt\": \"isoset_crossattn_v2.pt\", \"atompeak_ckpt\": \"atompeak_"
+    ],
+    "strat": [
+     "[strat] applied: {\"group\": \"weak\", \"snapshot\": \"submission_pre_over {\"group\": \"weak\", \"snapshot\": \"submission_pre_overlay.csv\", \"molecules\": 80, \"weak\": 0, \"picked\": 0, \"changed\": 0, \"rank1_changed\": 0, \"missing\": 0, \"seconds\": 0.0}"
+    ],
+    "swap": [
+     "[c2a] commit dry run ok (submission.csv unchanged): would fire  {\"arm\": \"a\", \"rerun\": false, \"session_h\": 0.898, \"cap\": 15, \"lib_guard\": 0.825, \"molecules\": 80, \"e160\": {\"status\": \"applied\", \"n_v10_scored\": 80, \"n_v9_scored\": 80, \"n_cp_scored\": 80, \"n_v11_scored\": 80, \"n_ice_scored\": 74, \"n_gl_scored\": 73, \"n_pos_fused\": 75, \"n_neg_fused\": 5, \"n_5p_reranked\": 80}, \"stats\": {\"a\": {\"lists\": 5, \"no_isomer\": 2, \"with_isomer\": 3, \"no_agreement\": 2, \"eligible\": 1, \"fired\": 1}, \"b\": {\"lists\": 75, \"with_isomer\": 73, \"no_agreement\": 29, \"eligible\": 44, \"no_isomer\": 2, \"fired\": 15}, \"c\": {\"pre_file\": 1, \"post_file\": 1, \"eligible\": 0, \"fired\": 0}}, \"overlap\": {\"ab\": "
+    ]
+   }
+  },
+  "submission_6": {
+   "shipped": {
+    "changed_vs_ctrl": 0,
+    "rank1_vs_ctrl": 0,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [
+     "[p8-unlock] applied: {\"w\": 3.0, \"lib_guard\": 0.825, \"skip_weak\": true,  {\"w\": 3.0, \"lib_guard\": 0.825, \"skip_weak\": true, \"rerun\": true, \"stats\": {\"lists\": 80, \"lib_guarded\": 80}, \"changed\": 0, \"from_rank\": {}, \"seconds\": 0.0}"
+    ],
+    "dedup": [],
+    "neon": [],
+    "strat": [
+     "[strat] applied: {\"group\": \"weak\", \"snapshot\": \"submission_pre_over {\"group\": \"weak\", \"snapshot\": \"submission_pre_overlay.csv\", \"molecules\": 80, \"weak\": 0, \"picked\": 0, \"changed\": 0, \"rank1_changed\": 0, \"missing\": 0, \"seconds\": 0.0}"
+    ],
+    "swap": [
+     "[c2a] NO CHANGE (list kept): arm a: no molecule fired"
+    ]
+   },
+   "open": {
+    "changed_vs_ctrl": 0,
+    "rank1_vs_ctrl": 0,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [
+     "[p8-unlock] applied: {\"w\": 3.0, \"lib_guard\": null, \"skip_weak\": true, \" {\"w\": 3.0, \"lib_guard\": null, \"skip_weak\": true, \"rerun\": true, \"stats\": {\"lists\": 80, \"leader_kept\": 12, \"eligible\": 13, \"weak_skipped\": 53, \"no_isomer\": 2}, \"changed\": 13, \"from_rank\": {\"4\": 1, \"5\": 4, \"3\": 4, \"6\": 2, \"2\": 2}, \"seconds\": 0.2}"
+    ],
+    "dedup": [],
+    "neon": [],
+    "strat": [
+     "[strat] applied: {\"group\": \"weak\", \"snapshot\": \"submission_pre_over {\"group\": \"weak\", \"snapshot\": \"submission_pre_overlay.csv\", \"molecules\": 80, \"weak\": 53, \"picked\": 53, \"changed\": 53, \"rank1_changed\": 1, \"missing\": 0, \"seconds\": 0.0}"
+    ],
+    "swap": [
+     "[c2a] swap written: fires 1 | {\"arm\": \"a\", \"rerun\": true, \"sess {\"arm\": \"a\", \"rerun\": true, \"session_h\": 0.854, \"cap\": 15, \"lib_guard\": null, \"molecules\": 80, \"e160\": {\"status\": \"applied\", \"n_v10_scored\": 80, \"n_v9_scored\": 80, \"n_cp_scored\": 80, \"n_v11_scored\": 80, \"n_ice_scored\": 74, \"n_gl_scored\": 73, \"n_pos_fused\": 75, \"n_neg_fused\": 5, \"n_5p_reranked\": 80}, \"stats\": {\"a\": {\"lists\": 5, \"no_isomer\": 2, \"with_isomer\": 3, \"no_agreement\": 2, \"eligible\": 1, \"fired\": 1}, \"b\": {\"lists\": 75, \"with_isomer\": 74, \"no_agreement\": 41, \"eligible\": 33, \"no_isomer\": 1, \"fired\": 15}, \"c\": {\"pre_file\": 1, \"post_file\": 1, \"eligible\": 0, \"fired\": 0}}, \"overlap\": {\"ab\": 0,"
+    ]
+   },
+   "strict": {
+    "changed_vs_ctrl": 0,
+    "rank1_vs_ctrl": 0,
+    "fail_markers": [],
+    "verify_ok": true,
+    "unlock": [
+     "[p8-unlock] commit dry run (submission.csv unchanged): {\"w\": 3.0, \"lib_ {\"w\": 3.0, \"lib_guard\": 0.825, \"skip_weak\": true, \"rerun\": false, \"stats\": {\"lists\": 80, \"lib_guarded\": 80}, \"changed\": 0, \"from_rank\": {}, \"seconds\": 0.0}"
+    ],
+    "dedup": [],
+    "neon": [],
+    "strat": [
+     "[strat] applied: {\"group\": \"weak\", \"snapshot\": \"submission_pre_over {\"group\": \"weak\", \"snapshot\": \"submission_pre_overlay.csv\", \"molecules\": 80, \"weak\": 0, \"picked\": 0, \"changed\": 0, \"rank1_changed\": 0, \"missing\": 0, \"seconds\": 0.0}"
+    ],
+    "swap": [
+     "[c2a] commit dry run ok (submission.csv unchanged): would fire  {\"arm\": \"a\", \"rerun\": false, \"session_h\": 0.854, \"cap\": 15, \"lib_guard\": 0.825, \"molecules\": 80, \"e160\": {\"status\": \"applied\", \"n_v10_scored\": 80, \"n_v9_scored\": 80, \"n_cp_scored\": 80, \"n_v11_scored\": 80, \"n_ice_scored\": 74, \"n_gl_scored\": 73, \"n_pos_fused\": 75, \"n_neg_fused\": 5, \"n_5p_reranked\": 80}, \"stats\": {\"a\": {\"lists\": 5, \"no_isomer\": 2, \"with_isomer\": 3, \"no_agreement\": 2, \"eligible\": 1, \"fired\": 1}, \"b\": {\"lists\": 75, \"with_isomer\": 73, \"no_agreement\": 29, \"eligible\": 44, \"no_isomer\": 2, \"fired\": 15}, \"c\": {\"pre_file\": 1, \"post_file\": 1, \"eligible\": 0, \"fired\": 0}}, \"overlap\": {\"ab\": "
+    ]
+   }
+  }
+ },
+ "log": [
+  {
+   "event": "cell",
+   "i": 4,
+   "s": 0.0,
+   "ok": true,
+   "t": 1796976824.7
+  },
+  {
+   "event": "cell",
+   "i": 5,
+   "s": 0.0,
+   "ok": true,
+   "t": 1796976824.7
+  },
+  {
+   "event": "cell",
+   "i": 6,
+   "s": 2.0,
+   "ok": true,
+   "t": 1796976826.7
+  },
+  {
+   "event": "cell",
+   "i": 7,
+   "s": 0.0,
+   "ok": true,
+   "t": 1796976826.8
+  },
+  {
+   "event": "cell",
+   "i": 8,
+   "s": 0.0,
+   "ok": true,
+   "t": 1796976826.8
+  },
+  {
+   "event": "cell",
+   "i": 9,
+   "s": 0.0,
+   "ok": true,
+   "t": 1796976826.9
+  },
+  {
+   "event": "cell",
+   "i": 10,
+   "s": 0.1,
+   "ok": true,
+   "t": 1796976827.0
+  },
+  {
+   "event": "cell",
+   "i": 11,
+   "s": 0.0,
+   "ok": true,
+   "t": 1796976827.1
+  },
+  {
+   "event": "cell",
+   "i": 12,
+   "s": 0.0,
+   "ok": true,
+   "t": 1796976827.1
+  },
+  {
+   "event": "cell",
+   "i": 13,
+   "s": 1595.4,
+   "ok": true,
+   "t": 1796978422.5
+  },
+  {
+   "event": "cell",
+   "i": 14,
+   "s": 4.7,
+   "ok": true,
+   "t": 1796978427.2
+  },
+  {
+   "event": "cell",
+   "i": 15,
+   "s": 0.0,
+   "ok": true,
+   "t": 1796978427.3
+  },
+  {
+   "event": "cell",
+   "i": 16,
+   "s": 0.0,
+   "ok": true,
+   "t": 1796978427.3
+  },
+  {
+   "event": "cell",
+   "i": 17,
+   "s": 2.7,
+   "ok": true,
+   "t": 1796978430.1
+  },
+  {
+   "event": "cell",
+   "i": 18,
+   "s": 0.4,
+   "ok": true,
+   "t": 1796978430.5
+  },
+  {
+   "event": "cell",
+   "i": 19,
+   "s": 368.1,
+   "ok": true,
+   "t": 1796978798.7
+  },
+  {
+   "event": "cell",
+   "i": 20,
+   "s": 0.1,
+   "ok": true,
+   "t": 1796978798.9
+  },
+  {
+   "event": "cell",
+   "i": 21,
+   "s": 17.9,
+   "ok": true,
+   "t": 1796978816.8
+  },
+  {
+   "event": "cell",
+   "i": 22,
+   "s": 233.9,
+   "ok": true,
+   "t": 1796979050.8
+  },
+  {
+   "event": "cell",
+   "i": 23,
+   "s": 15.0,
+   "ok": true,
+   "t": 1796979065.8
+  },
+  {
+   "event": "cell",
+   "i": 24,
+   "s": 81.6,
+   "ok": true,
+   "t": 1796979147.4
+  },
+  {
+   "event": "cell",
+   "i": 25,
+   "s": 18.1,
+   "ok": true,
+   "t": 1796979165.5
+  },
+  {
+   "event": "cell",
+   "i": 26,
+   "s": 101.8,
+   "ok": true,
+   "t": 1796979267.3
+  },
+  {
+   "event": "cell",
+   "i": 27,
+   "s": 74.5,
+   "ok": true,
+   "t": 1796979341.9
+  },
+  {
+   "event": "cell",
+   "i": 28,
+   "s": 2.2,
+   "ok": true,
+   "t": 1796979344.1
+  },
+  {
+   "event": "cell",
+   "i": 29,
+   "s": 0.0,
+   "ok": true,
+   "t": 1796979344.1
+  },
+  {
+   "event": "cell",
+   "i": 30,
+   "s": 0.0,
+   "ok": true,
+   "t": 1796979344.2
+  },
+  {
+   "event": "cell",
+   "i": 31,
+   "s": 0.6,
+   "ok": true,
+   "t": 1796979344.7
+  },
+  {
+   "event": "cell",
+   "i": 32,
+   "s": 1.5,
+   "ok": true,
+   "t": 1796979346.3
+  },
+  {
+   "event": "cell",
+   "i": 33,
+   "s": 0.0,
+   "ok": true,
+   "t": 1796979346.3
+  },
+  {
+   "event": "cell",
+   "i": 34,
+   "s": 0.0,
+   "ok": true,
+   "t": 1796979346.4
+  },
+  {
+   "event": "cell",
+   "i": 35,
+   "s": 0.3,
+   "ok": true,
+   "t": 1796979346.7
+  },
+  {
+   "event": "cell",
+   "i": 36,
+   "s": 122.1,
+   "ok": true,
+   "t": 1796979468.8
+  },
+  {
+   "event": "cell",
+   "i": 37,
+   "s": 240.7,
+   "ok": true,
+   "t": 1796979709.6
+  },
+  {
+   "event": "cell",
+   "i": 38,
+   "s": 0.1,
+   "ok": true,
+   "t": 1796979709.7
+  },
+  {
+   "event": "cell",
+   "i": 39,
+   "s": 0.0,
+   "ok": true,
+   "t": 1796979709.8
+  },
+  {
+   "event": "cell",
+   "i": 40,
+   "s": 186.9,
+   "ok": true,
+   "t": 1796979896.7
+  },
+  {
+   "event": "variant",
+   "name": "submission_6",
+   "mode": "shipped",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 0.2,
+   "t": 1796979897.0
+  },
+  {
+   "event": "variant",
+   "name": "submission_6",
+   "mode": "open",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 1.0,
+   "t": 1796979898.0
+  },
+  {
+   "event": "variant",
+   "name": "submission_6",
+   "mode": "strict",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 0.9,
+   "t": 1796979898.9
+  },
+  {
+   "event": "variant",
+   "name": "submission_13",
+   "mode": "shipped",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 0.4,
+   "t": 1796979899.4
+  },
+  {
+   "event": "variant",
+   "name": "submission_13",
+   "mode": "open",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 1.0,
+   "t": 1796979900.4
+  },
+  {
+   "event": "variant",
+   "name": "submission_13",
+   "mode": "strict",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 0.9,
+   "t": 1796979901.4
+  },
+  {
+   "event": "variant",
+   "name": "submission_14",
+   "mode": "shipped",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 0.2,
+   "t": 1796979901.6
+  },
+  {
+   "event": "variant",
+   "name": "submission_14",
+   "mode": "open",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 1.1,
+   "t": 1796979902.8
+  },
+  {
+   "event": "variant",
+   "name": "submission_14",
+   "mode": "strict",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 0.9,
+   "t": 1796979903.7
+  },
+  {
+   "event": "variant",
+   "name": "submission_15",
+   "mode": "shipped",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 0.2,
+   "t": 1796979904.0
+  },
+  {
+   "event": "variant",
+   "name": "submission_15",
+   "mode": "open",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 1.0,
+   "t": 1796979905.0
+  },
+  {
+   "event": "variant",
+   "name": "submission_15",
+   "mode": "strict",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 0.9,
+   "t": 1796979905.9
+  },
+  {
+   "event": "variant",
+   "name": "submission_16",
+   "mode": "shipped",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 0.2,
+   "t": 1796979906.2
+  },
+  {
+   "event": "variant",
+   "name": "submission_16",
+   "mode": "open",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 1.0,
+   "t": 1796979907.2
+  },
+  {
+   "event": "variant",
+   "name": "submission_16",
+   "mode": "strict",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 0.9,
+   "t": 1796979908.2
+  },
+  {
+   "event": "variant",
+   "name": "submission_17",
+   "mode": "shipped",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 0.3,
+   "t": 1796979908.5
+  },
+  {
+   "event": "variant",
+   "name": "submission_17",
+   "mode": "open",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 1.4,
+   "t": 1796979909.9
+  },
+  {
+   "event": "variant",
+   "name": "submission_17",
+   "mode": "strict",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 1.1,
+   "t": 1796979911.0
+  },
+  {
+   "event": "variant",
+   "name": "submission_18",
+   "mode": "shipped",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 0.2,
+   "t": 1796979911.3
+  },
+  {
+   "event": "variant",
+   "name": "submission_18",
+   "mode": "open",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 1.1,
+   "t": 1796979912.4
+  },
+  {
+   "event": "variant",
+   "name": "submission_18",
+   "mode": "strict",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 0.9,
+   "t": 1796979913.3
+  },
+  {
+   "event": "variant",
+   "name": "submission_19",
+   "mode": "shipped",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 0.2,
+   "t": 1796979913.6
+  },
+  {
+   "event": "variant",
+   "name": "submission_19",
+   "mode": "open",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 1.1,
+   "t": 1796979914.6
+  },
+  {
+   "event": "variant",
+   "name": "submission_19",
+   "mode": "strict",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 0.9,
+   "t": 1796979915.6
+  },
+  {
+   "event": "variant",
+   "name": "submission_20",
+   "mode": "shipped",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 0.3,
+   "t": 1796979915.9
+  },
+  {
+   "event": "variant",
+   "name": "submission_20",
+   "mode": "open",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 1.2,
+   "t": 1796979917.1
+  },
+  {
+   "event": "variant",
+   "name": "submission_20",
+   "mode": "strict",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 1.0,
+   "t": 1796979918.1
+  },
+  {
+   "event": "variant",
+   "name": "submission_21",
+   "mode": "shipped",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 0.4,
+   "t": 1796979918.5
+  },
+  {
+   "event": "variant",
+   "name": "submission_21",
+   "mode": "open",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 15.4,
+   "t": 1796979934.0
+  },
+  {
+   "event": "variant",
+   "name": "submission_21",
+   "mode": "strict",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 4.8,
+   "t": 1796979938.7
+  },
+  {
+   "event": "variant",
+   "name": "submission_22",
+   "mode": "shipped",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 0.3,
+   "t": 1796979939.1
+  },
+  {
+   "event": "variant",
+   "name": "submission_22",
+   "mode": "open",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 14.7,
+   "t": 1796979953.8
+  },
+  {
+   "event": "variant",
+   "name": "submission_22",
+   "mode": "strict",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 4.7,
+   "t": 1796979958.5
+  },
+  {
+   "event": "variant",
+   "name": "submission_23",
+   "mode": "shipped",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 0.4,
+   "t": 1796979958.9
+  },
+  {
+   "event": "variant",
+   "name": "submission_23",
+   "mode": "open",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 14.5,
+   "t": 1796979973.5
+  },
+  {
+   "event": "variant",
+   "name": "submission_23",
+   "mode": "strict",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 4.7,
+   "t": 1796979978.2
+  },
+  {
+   "event": "variant",
+   "name": "submission_24",
+   "mode": "shipped",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 0.3,
+   "t": 1796979978.6
+  },
+  {
+   "event": "variant",
+   "name": "submission_24",
+   "mode": "open",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 14.6,
+   "t": 1796979993.2
+  },
+  {
+   "event": "variant",
+   "name": "submission_24",
+   "mode": "strict",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 4.8,
+   "t": 1796979997.9
+  },
+  {
+   "event": "variant",
+   "name": "submission_25",
+   "mode": "shipped",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 0.3,
+   "t": 1796979998.3
+  },
+  {
+   "event": "variant",
+   "name": "submission_25",
+   "mode": "open",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 14.5,
+   "t": 1796980012.8
+  },
+  {
+   "event": "variant",
+   "name": "submission_25",
+   "mode": "strict",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 4.7,
+   "t": 1796980017.5
+  },
+  {
+   "event": "variant",
+   "name": "submission_26",
+   "mode": "shipped",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 0.8,
+   "t": 1796980018.3
+  },
+  {
+   "event": "variant",
+   "name": "submission_26",
+   "mode": "open",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 15.0,
+   "t": 1796980033.3
+  },
+  {
+   "event": "variant",
+   "name": "submission_26",
+   "mode": "strict",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 5.1,
+   "t": 1796980038.5
+  },
+  {
+   "event": "variant",
+   "name": "submission_27",
+   "mode": "shipped",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 0.2,
+   "t": 1796980038.7
+  },
+  {
+   "event": "variant",
+   "name": "submission_27",
+   "mode": "open",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 1.0,
+   "t": 1796980039.8
+  },
+  {
+   "event": "variant",
+   "name": "submission_27",
+   "mode": "strict",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 0.9,
+   "t": 1796980040.7
+  },
+  {
+   "event": "variant",
+   "name": "submission_28",
+   "mode": "shipped",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 0.8,
+   "t": 1796980041.5
+  },
+  {
+   "event": "variant",
+   "name": "submission_28",
+   "mode": "open",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 15.2,
+   "t": 1796980056.8
+  },
+  {
+   "event": "variant",
+   "name": "submission_28",
+   "mode": "strict",
+   "ok": true,
+   "fail_markers": [],
+   "err": null,
+   "s": 5.2,
+   "t": 1796980062.0
+  }
+ ]
+}
